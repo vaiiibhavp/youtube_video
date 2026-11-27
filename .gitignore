@@ -1,0 +1,5 @@
+# generated per build (large / reproducible)
+projects/*/voice/
+projects/*/out/
+.DS_Store
+node_modules/

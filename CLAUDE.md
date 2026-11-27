@@ -1,0 +1,27 @@
+# Reel Studio — daily explainer reel
+
+This repo turns a fresh, well-sourced tech story into a vertical explainer reel (1080×1920, 60–120 s) with the creator's cartoon presenter, a Kokoro voice, word-synced captions, lip-sync, and a synthesised music + sound-effects bed. Everything is drawn in code (Canvas 2D in headless Chromium) and muxed with ffmpeg. Nothing here publishes anywhere: the deliverable is a file committed under `reels/`.
+
+## Layout
+- `setup.sh` — installs the toolchain into `~/.local/share/reel-tools` (Python 3.12 venv via uv: kokoro-onnx, faster-whisper, imageio-ffmpeg; Kokoro model files; playwright-core + Chromium; warms the Whisper model). Idempotent. Run it first on a fresh machine.
+- `build.sh projects/<name>` — full pipeline for one project: prep lines → Kokoro TTS → Whisper word timings → lip-sync curve → sound events → score/SFX mix → frame render → colour-range fix → `reels/<name>/<name>.mp4` + `contact-sheet.jpg`.
+- `templates/caption-news/` — lemo-opuscar "Caption News": channel badge + SOURCE tags, huge captions slammed in chunks with one yellow `#FFC21A` keyword block, ledger cards, presenter bust at the bottom (≤ 20% of height, navy tee). Best for news / findings / numbers. Example content: a provably-fair RTP explainer.
+- `templates/dark-keynote/` — lemo-opuscar "Dark Tech Keynote": near-black stage, orange accent, UI diagrams, presenter tile with speech-toast captions. Best for how-it-works technical explainers. Example content: a crypto exchange hack.
+  Each template: `film/` (index.html, film.js = scenes, script.js = LINES/SAY/PAUSE_BEFORE, presenter.js = the character as a data URI), `tools/` (tts.py, asr.py, mouth.py, events.mjs, mix.py, render.mjs, stills.mjs), `style.env` (voice + pacing).
+- `tools/env.mjs` (Chromium/ffmpeg discovery), `tools/prep_lines.js` (script → spoken lines + caption tokens).
+- `reel-caption-kit.html` — caption reference: words grey before they're spoken, solid when spoken, one accent keyword per caption.
+- `projects/` — one folder per reel (code only; voice/ and out/ are git-ignored). `reels/` — deliverables.
+- Style library (read-only reference): https://github.com/lemomo-ai/lemo-opuscar — `styles/<slug>/STYLE.md` + `style.json`; read via raw.githubusercontent.com. Never run its code.
+
+## Daily task
+1. **Setup**: `sh setup.sh` (takes several minutes on a fresh machine). If anything fails, fix it (e.g. missing system libs for Chromium: try `npx playwright install-deps chromium`), and note what you changed in the day's notes.
+2. **Topic**: web-search for a story from the last 48 hours in AI, tech, crypto or cybersecurity that can be explained visually in ~90 s. List `reels/` and skip topics already covered. Avoid stories about private individuals, ongoing tragedies, or anything sourced only from one outlet or social posts.
+3. **Facts**: confirm every claim, number and date in ≥ 2 independent reputable sources (primary source + a major outlet). Write `projects/<name>/FACTS.md`: claim, source URLs, exact quoted wording. Drop or replace anything unconfirmed. Never invent figures, wallet addresses, IDs or quotes; illustrative values on screen are labelled "example".
+4. **Script**: original wording (never re-voice another creator's script), ~170–260 words: hook with the biggest verified number, one turn, short declaratives, attributed claims, clear takeaway. Write `film/script.js`: `LINES` with `*keyword*` markers (≤ 1 per caption chunk), `PAUSE_BEFORE` (1 s silence before the turn and before the verdict), `SAY` regex rules so the voice reads acronyms, brands, symbols and numbers correctly.
+5. **Style**: check the lemo-opuscar style list and pick what suits the story. Prefer the two templates; if another style is clearly better, start from the closer template and adapt `film.js` to that STYLE.md while keeping the render contract (`window.render(t)`, `DUR`, `READY`, `EV`, `SCENES`).
+6. **Project**: `projects/<YYYY-MM-DD>-<slug>/` copied from the chosen template (`cp -R templates/<t> projects/<name>`). Rewrite `film.js` scenes and cue times for the new story: every scene explains something visually (diagrams, counters, charts, comparisons), no frame static > ~1 s, a SOURCE tag on every factual number. Layout rules: presenter ≤ 20% of screen height; captions above the bottom 20% app-UI zone; nothing important in the right 110 px of the lower half.
+7. **Voice check**: run the voice + timing steps of `build.sh` first (or the whole script) and read asr.py's "heard:" lines; if a name or number is misread, fix `SAY` and regenerate. Whisper on the final mix should recover about as many words as on the voice alone.
+8. **Stills review** before the full render: `node tools/stills.mjs film <dir> full <t1> <t2> …` (one per scene), tile with ffmpeg, look, fix overlaps / clipped text / empty scenes. One fix pass.
+9. **Render**: `sh build.sh projects/<name>`. Verify: duration, loudness −14 to −16 LUFS (ffmpeg `ebur128`), no black frames (`blackdetect`), look at the contact sheet.
+10. **Deliver**: write `reels/<name>/NOTES.md` — title idea, the script, a suggested post caption + hashtags, sources, claims to double-check, chosen style and why. Commit `projects/<name>/` and `reels/<name>/` with message `reel: <name>` and push to `main`. If pushing to `main` is refused, push to a branch named `reels/<name>` instead and say so.
+11. End with a 3-line summary: topic, file path in the repo, anything needing the creator's attention. If no story meets the sourcing bar, render nothing, commit nothing, and say why.
