@@ -14,12 +14,44 @@ import sys
 
 import numpy as np
 import soundfile as sf
-from faster_whisper import WhisperModel
+import os
+
+try:  # Whisper (default); falls back to sherpa-onnx Parakeet when the Whisper model can't be fetched
+    from faster_whisper import WhisperModel
+    _model = WhisperModel("small.en", device="cpu", compute_type="int8")
+except Exception as _e:
+    _model = None
+    print("whisper unavailable (%s); using sherpa-onnx Parakeet" % type(_e).__name__)
+    import sherpa_onnx
+    _pk = os.path.expanduser("~/.local/share/reel-tools/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8")
+    _rec = sherpa_onnx.OfflineRecognizer.from_transducer(
+        encoder=f"{_pk}/encoder.int8.onnx", decoder=f"{_pk}/decoder.int8.onnx", joiner=f"{_pk}/joiner.int8.onnx",
+        tokens=f"{_pk}/tokens.txt", model_type="nemo_transducer", num_threads=4)
+
+
+class _W:
+    def __init__(self, word, start, end): self.word, self.start, self.end = word, start, end
+
+
+def transcribe_words(wav16):
+    """-> list of objects with .word/.start/.end (seconds), from Whisper or Parakeet."""
+    if _model is not None:
+        segs, _ = _model.transcribe(wav16, word_timestamps=True, beam_size=5, language="en")
+        return [w for s in segs for w in s.words]
+    st = _rec.create_stream(); st.accept_waveform(16000, wav16); _rec.decode_stream(st)
+    r = st.result; toks, ts = list(r.tokens), list(r.timestamps)
+    words = []
+    for i, (tk, t0) in enumerate(zip(toks, ts)):
+        t1 = ts[i + 1] if i + 1 < len(ts) else t0 + 0.25
+        if tk.startswith("\u2581") or tk.startswith(" ") or not words:
+            words.append(_W(tk.replace("\u2581", "").strip(), t0, t1))
+        else:
+            words[-1].word += tk; words[-1].end = t1
+    return [w for w in words if w.word]
 
 voice_dir, tokens_path, out_path = sys.argv[1:4]
 layout = json.load(open(f"{voice_dir}/layout.json"))
 script = json.load(open(tokens_path))
-model = WhisperModel("small.en", device="cpu", compute_type="int8")
 
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower().replace("*", ""))
 all_words = []
@@ -29,8 +61,7 @@ for i, toks in enumerate(script):
     wav, sr = sf.read(f"{voice_dir}/line_{i:02d}.wav", dtype="float32")
     n16 = int(len(wav) * 16000 / sr)
     wav16 = np.interp(np.linspace(0, len(wav) - 1, n16), np.arange(len(wav)), wav).astype(np.float32)
-    segs, _ = model.transcribe(wav16, word_timestamps=True, beam_size=5, language="en")
-    heard = [w for s in segs for w in s.words]
+    heard = transcribe_words(wav16)
     print(f"[{i:02d}] heard: {' '.join(w.word.strip() for w in heard)}")
     a, b = [norm(t) for t in toks], [norm(w.word) for w in heard]
     times = [None] * len(toks)
