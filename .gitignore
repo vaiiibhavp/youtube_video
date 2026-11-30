@@ -3,3 +3,4 @@ projects/*/voice/
 projects/*/out/
 .DS_Store
 node_modules/
+__pycache__/

@@ -1,0 +1,96 @@
+# Posts finished reels to Instagram and X. See docs/PUBLISHING.md.
+# Manual (default): Actions -> Publish reel -> Run workflow, with the reel's folder name.
+# Automatic: set the repository variable AUTO_PUBLISH=true and every reels/<name>/posts.json
+# that lands on main is posted. If your plan supports it, add a required reviewer to the
+# "social" environment so each automatic run waits for your Approve click.
+name: Publish reel
+
+on:
+  push:
+    branches: [main]
+    paths: ["reels/*/posts.json"]
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: "Reel folder name, e.g. 2026-11-28-igaming-deposit-journey"
+        required: true
+      platforms:
+        description: "Comma-separated: instagram,x"
+        default: "instagram,x"
+      force:
+        description: "Post again even if posted.json says it's done"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-reel
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    environment: social
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r tools/publish/requirements.txt
+
+      - name: Work out which reels to post
+        id: which
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_REEL: ${{ inputs.reel }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            case "$INPUT_REEL" in *[!A-Za-z0-9._-]*|"") echo "bad reel name"; exit 1;; esac
+            reels="$INPUT_REEL"
+          else
+            base="$BEFORE"; git cat-file -e "$base" 2>/dev/null || base="HEAD~1"
+            reels=$(git diff --name-only "$base" HEAD -- 'reels/*/posts.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          fi
+          echo "reels=$reels" >> "$GITHUB_OUTPUT"
+          echo "Reels: $reels"
+
+      - name: Post
+        env:
+          REELS: ${{ steps.which.outputs.reels }}
+          PLATFORMS: ${{ inputs.platforms || 'instagram,x' }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          X_HANDLE: ${{ vars.X_HANDLE }}
+        run: |
+          [ -n "$IG_API_VERSION" ] || unset IG_API_VERSION
+          status=0
+          for r in $REELS; do
+            python tools/publish/publish.py "reels/$r" --platforms "$PLATFORMS" $FORCE || status=1
+          done
+          exit $status
+
+      - name: Save posted.json
+        if: always()
+        env:
+          REELS: ${{ steps.which.outputs.reels }}
+        run: |
+          git add reels/*/posted.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git config user.name "reel-publisher"
+          git config user.email "reel-publisher@users.noreply.github.com"
+          git commit -m "posted: $REELS"
+          git pull --rebase origin main && git push origin HEAD:main

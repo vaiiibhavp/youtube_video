@@ -1,6 +1,6 @@
 # Reel Studio — daily explainer reel
 
-This repo turns a fresh, well-sourced tech story into a vertical explainer reel (1080×1920, 60–120 s) with the creator's cartoon presenter, a Kokoro voice, word-synced captions, lip-sync, and a synthesised music + sound-effects bed. Everything is drawn in code (Canvas 2D in headless Chromium) and muxed with ffmpeg. Nothing here publishes anywhere: the deliverable is a file committed under `reels/`.
+This repo turns a fresh, well-sourced tech story into a vertical explainer reel (1080×1920, 60–120 s) with the creator's cartoon presenter, a Kokoro voice, word-synced captions, lip-sync, and a synthesised music + sound-effects bed. Everything is drawn in code (Canvas 2D in headless Chromium) and muxed with ffmpeg. The daily job never publishes anything: its deliverable is files committed under `reels/`. Posting to Instagram and X is done only by the GitHub Action `.github/workflows/publish-reel.yml` (see `docs/PUBLISHING.md`), never by the job, and the job must never call the publisher without `--check` or `--dry-run`.
 
 ## Layout
 - `setup.sh` — installs the toolchain into `~/.local/share/reel-tools` (Python 3.12 venv via uv: kokoro-onnx, faster-whisper, imageio-ffmpeg; Kokoro model files; playwright-core + Chromium; warms the Whisper model). Idempotent. Run it first on a fresh machine.
@@ -45,5 +45,8 @@ This repo turns a fresh, well-sourced tech story into a vertical explainer reel 
    - **YouTube Shorts**: a title (≤ 60 characters, with the searchable keyword first) and a 2-line description with a sources link.
    - **Sensitive topics**: for gambling topics, add "18+ · educational, not gambling advice" to the Instagram caption, the X post and the YouTube description, and never present an operator as a recommendation. For security stories, say what's safe as clearly as what's at risk, and never mock victims.
    - **Time zone**: suggest a posting time in Europe/London and US Eastern.
+   - **Also write `reels/<name>/posts.json`**: the machine-readable copy the publisher posts verbatim. It must match `POSTS.md`:
+     `{"instagram": {"caption": "<full caption incl. hashtags>", "thumb_offset_ms": <ms of the best cover frame>}, "x": {"text": "<main post>", "replies": ["Sources: <link> <link>", "<optional takeaway>"]}}`
+     Pick `thumb_offset_ms` from a frame where the hook number is fully on screen, not mid-count. Then run `python3 tools/publish/publish.py reels/<name> --check` and fix every error and warning it prints.
 11. **Deliver**: write `reels/<name>/NOTES.md`: title idea, the script, sources, claims to double-check, chosen style and why (the post copy lives in `POSTS.md`). Commit `projects/<name>/` and `reels/<name>/` with message `reel: <name>` and push to `main`. If pushing to `main` is refused, push to a branch named `reels/<name>` instead and say so.
 12. End with a 3-line summary: topic, file path in the repo, anything needing the creator's attention. If no story meets the sourcing bar, render nothing, commit nothing, and say why.
