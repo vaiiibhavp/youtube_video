@@ -47,7 +47,7 @@
     else { est += (window.PAUSE_BEFORE || {})[li] || 0; L.words.forEach((w) => { w.t0 = est; est += 0.36; w.t1 = est - 0.03; }); est += 0.5; }
     L.t0 = L.words[0].t0; L.t1 = L.words[L.words.length - 1].t1; L.d = L.t1 - L.t0;
   });
-  const DUR = window.VO_DUR || lines[lines.length - 1].t1 + 5;
+  const DUR = window.VO_DUR || lines[lines.length - 1].t1 + 1.5;
   window.DUR = DUR;
   window.LINE_T = lines.map((l) => [l.t0, l.t1]);
   const wt = (i, word, frac = 0.5) => { const w = lines[i].words.find((x) => x.w.toLowerCase().replace(/[^a-z0-9$%.]/g, "").startsWith(word.toLowerCase())); return w ? w.t0 : lines[i].t0 + lines[i].d * frac; };

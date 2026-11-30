@@ -59,7 +59,7 @@
     }
     L.d = L.t1 - L.t0;
   });
-  const DUR = window.VO_DUR || lines[lines.length - 1].t1 + 2.6;
+  const DUR = window.VO_DUR || lines[lines.length - 1].t1 + 1.5;
   window.DUR = DUR;
   window.LINE_T = lines.map((l) => [l.t0, l.t1]);
   // time of the first word in line i matching a prefix (falls back to a fraction of the line)

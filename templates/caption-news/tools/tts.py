@@ -18,7 +18,7 @@ import re
 import os as _os
 LEAD = float(_os.environ.get("TTS_LEAD", 0.5))   # seconds before the first line
 GAP = float(_os.environ.get("TTS_GAP", 0.5))     # between lines
-TAIL = float(_os.environ.get("TTS_TAIL", 5.0))   # after the last line (end card)
+TAIL = float(_os.environ.get("TTS_TAIL", 1.5))   # after the last line (end card)
 SENT_GAP = 0.24                      # breath between sentences inside a line
 
 lines_path, out_dir = sys.argv[1], sys.argv[2]
