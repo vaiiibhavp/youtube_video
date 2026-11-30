@@ -30,5 +30,20 @@ This repo turns a fresh, well-sourced tech story into a vertical explainer reel 
 7. **Voice check**: run the voice + timing steps of `build.sh` first (or the whole script) and read asr.py's "heard:" lines; if a name or number is misread, fix `SAY` and regenerate. Whisper on the final mix should recover about as many words as on the voice alone.
 8. **Stills review** before the full render: `node tools/stills.mjs film <dir> full <t1> <t2> …` (one per scene), tile with ffmpeg, look, fix overlaps / clipped text / empty scenes. One fix pass.
 9. **Render**: `sh build.sh projects/<name>`. Verify: duration, loudness −14 to −16 LUFS (ffmpeg `ebur128`), no black frames (`blackdetect`), look at the contact sheet.
-10. **Deliver**: write `reels/<name>/NOTES.md` — title idea, the script, a suggested post caption + hashtags, sources, claims to double-check, chosen style and why. Commit `projects/<name>/` and `reels/<name>/` with message `reel: <name>` and push to `main`. If pushing to `main` is refused, push to a branch named `reels/<name>` instead and say so.
-11. End with a 3-line summary: topic, file path in the repo, anything needing the creator's attention. If no story meets the sourcing bar, render nothing, commit nothing, and say why.
+10. **Post copy**: write `reels/<name>/POSTS.md`, ready to paste. It's written for reach but must stay as accurate as the script: only claims that are in `FACTS.md`, hedged the same way ("reportedly", "according to …"). No invented urgency ("BREAKING" for a story more than a day old), no clickbait the video doesn't pay off, and no engagement bait such as "comment YES to …".
+   - **Instagram Reel caption**
+     - **Line 1** (≤ 125 characters, shown before "more"): the hook. Lead with the biggest verified number or the most surprising fact, in plain words, plus one emoji at most. Don't repeat the video's first line word for word.
+     - **Body**: 3–5 short lines, each one fact or step, with no links (Instagram links don't work in captions). Use the words people would search for (e.g. "data breach", "password manager", "online casino payments"), because Instagram search reads captions.
+     - **Ending**: a "save this" or "send this to …" line, naming who would want it, then one specific question that's easy to answer in comments (not "thoughts?").
+     - **Hashtags**: 3–5 relevant ones at the end, mixing one broad tag and two to four niche ones. No banned or generic tags (#fyp, #viral).
+     - **Extras**: 3 on-screen cover-text options (≤ 6 words each) and alt text (1–2 sentences describing the video).
+   - **X (Twitter)**
+     - **Main post** (≤ 280 characters, posted with the video uploaded natively): hook line, then 1–2 facts, and 0–1 hashtags. Put no link in the main post, because links reduce reach.
+     - **Reply 1**: "Sources:" followed by the 1–2 strongest primary links.
+     - **Reply 2** (optional): the takeaway or the single most useful action for the viewer.
+     - **Alternatives**: 2 extra hook lines to A/B test.
+   - **YouTube Shorts**: a title (≤ 60 characters, with the searchable keyword first) and a 2-line description with a sources link.
+   - **Sensitive topics**: for gambling topics, add "18+ · educational, not gambling advice" to the Instagram caption, the X post and the YouTube description, and never present an operator as a recommendation. For security stories, say what's safe as clearly as what's at risk, and never mock victims.
+   - **Time zone**: suggest a posting time in Europe/London and US Eastern.
+11. **Deliver**: write `reels/<name>/NOTES.md`: title idea, the script, sources, claims to double-check, chosen style and why (the post copy lives in `POSTS.md`). Commit `projects/<name>/` and `reels/<name>/` with message `reel: <name>` and push to `main`. If pushing to `main` is refused, push to a branch named `reels/<name>` instead and say so.
+12. End with a 3-line summary: topic, file path in the repo, anything needing the creator's attention. If no story meets the sourcing bar, render nothing, commit nothing, and say why.
