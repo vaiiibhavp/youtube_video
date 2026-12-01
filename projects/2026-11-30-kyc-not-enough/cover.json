@@ -1,0 +1,10 @@
+{
+  "kicker": "KYC",
+  "headline": ["KYC at signup", "isn't enough"],
+  "stat": "+76%",
+  "statColor": "red",
+  "statLabel": ["attack rate on gaming &", "gambling sites in 2025"],
+  "chips": ["Account takeover", "Synthetic identities", "Deepfakes"],
+  "source": "Source: LexisNexis Risk Solutions, Cybercrime Report 2026",
+  "tagline": ["Verified once.", "Attacked at", "every login."]
+}

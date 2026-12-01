@@ -2,7 +2,7 @@
 # Build one reel project end to end.
 #   sh build.sh projects/<YYYY-MM-DD-slug>
 # Reads <project>/style.env (VOICE, SPEED, TTS_LEAD, TTS_GAP, TTS_TAIL).
-# Output: reels/<project-name>/<project-name>.mp4 (+ contact-sheet.jpg)
+# Output: reels/<project-name>/<project-name>.mp4 (+ contact-sheet.jpg, cover.png, cover-grid-3x4.png)
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 P="$(cd "$1" && pwd)"; NAME="$(basename "$P")"
@@ -23,4 +23,5 @@ $FF -y -loglevel error -i out/raw.mp4 -vf "scale=in_range=pc:out_range=tv,format
   -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart "$ROOT/reels/$NAME/$NAME.mp4"
 rm -f out/raw.mp4
 $FF -y -loglevel error -i "$ROOT/reels/$NAME/$NAME.mp4" -vf "fps=1/8,scale=270:-1,tile=7x2:padding=6:color=black" -frames:v 1 "$ROOT/reels/$NAME/contact-sheet.jpg"
+node "$ROOT/tools/cover.mjs" "$P" "$ROOT/reels/$NAME"
 echo "done: reels/$NAME/$NAME.mp4"

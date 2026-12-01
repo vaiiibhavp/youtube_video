@@ -1,0 +1,10 @@
+{
+  "kicker": "Provably fair",
+  "headline": ["Provably fair", "isn't correct RTP"],
+  "stat": "2 checks",
+  "statColor": "honey",
+  "statLabel": ["verify the random result", "audit the payout logic"],
+  "chips": ["Server seed", "Payout code", "Separate audit"],
+  "source": "Example content: replace every field for the new story",
+  "tagline": ["Verify the result.", "Audit the", "payout logic."]
+}

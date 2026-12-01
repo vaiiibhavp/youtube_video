@@ -1,0 +1,10 @@
+{
+  "kicker": "Hack",
+  "headline": ["How the exchange", "got drained"],
+  "stat": "1 key",
+  "statColor": "red",
+  "statLabel": ["example: replace with the", "story's biggest verified number"],
+  "chips": ["Phishing", "Hot wallet", "Withdrawals"],
+  "source": "Example content: replace every field for the new story",
+  "tagline": ["One key.", "Every wallet", "drained."]
+}
