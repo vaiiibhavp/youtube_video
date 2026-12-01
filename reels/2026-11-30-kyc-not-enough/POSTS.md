@@ -25,6 +25,8 @@ Does your casino or betting app offer two-step login? Yes or no?
 2. Verified once. Attacked every login.
 3. KYC: a loop, not a gate
 
+**Cover image:** `cover.png` (1080×1920, upload as the Reel cover) and `cover-grid-3x4.png` (how it looks cropped in the profile grid). The source is `projects/2026-11-30-kyc-not-enough/cover/`, and it's re-rendered with `node tools/stills.mjs cover <out> full 0` from the project folder.
+
 **Alt text:** A cartoon presenter explains why one identity check at signup can't stop account takeover, synthetic identities and deepfakes, with animated charts of a 76% rise in attacks on gambling sites and a diagram of ongoing monitoring. It ends with advice to turn on two-step login.
 
 ## X (Twitter)
