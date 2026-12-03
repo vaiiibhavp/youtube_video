@@ -28,7 +28,7 @@
   });
   // badge + kicker pill
   [[0, 0, C.blue], [26, 0, C.acc], [0, 26, C.blue], [26, 26, C.blue]].forEach(([dx, dy, c]) => { rr(60 + dx, 300 + dy, 22, 22, 5); ctx.fillStyle = c; ctx.fill(); });
-  ctx.font = ui(700, 30); ctx.fillStyle = C.ink; ctx.fillText(J.brand || "Daily Explainer", 124, 338);
+  ctx.font = ui(700, 30); ctx.fillStyle = C.ink; ctx.fillText(J.brand || "Inside iGaming Tech", 124, 338);
   const kick = ("● " + (J.kicker || "") + " EXPLAINED").toUpperCase();
   ctx.font = mono(24); ctx.letterSpacing = "2px"; const kw = ctx.measureText(kick).width + 48;
   rr(W - 60 - kw, 296, kw, 54, 27); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.border; ctx.stroke();

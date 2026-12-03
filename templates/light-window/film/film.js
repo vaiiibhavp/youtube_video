@@ -24,7 +24,7 @@
     mono: (w, px) => `${w} ${px}px "JetBrains Mono", ui-monospace, Menlo, monospace`
   };
   // ---------- per-reel framing content (edit for each story) ----------
-  const BRAND = "Daily Explainer";            // creator's channel name for the badge
+  const BRAND = "Inside iGaming Tech";        // creator's channel name for the badge
   const KICKER = "PAYMENTS EXPLAINED";        // pill top-right
   const WIN_TITLE = "PAYMENTS.HTML";          // browser-window title
   // one two-line headline per scene (line 2 is the accent line); <= ~16 chars per line reads best
