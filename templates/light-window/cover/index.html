@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Light Window Cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@800&family=JetBrains+Mono:wght@500&display=swap">
+<style>html,body{margin:0;background:#F3F0EA}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Instagram Reel cover in the Light Window look. Reads ../cover.json (kicker, headline[2], stat, statLabel[2], chips[3], source, tagline[3]).
+// Key content sits in y 280-1640 so the 3:4 profile-grid crop (y 240-1680) keeps it. Sets window.READY when drawn.
+(async function () {
+  const W = 1080, H = 1920, ctx = document.getElementById("c").getContext("2d");
+  const C = { stage: "#F3F0EA", ink: "#141519", t2: "#55585F", t3: "#9A9CA2", acc: "#FF6A13", blue: "#3B7BF6", ok: "#23A26D", border: "rgba(20,22,30,0.10)" };
+  const head = (px) => `800 ${px}px "Inter Tight", Inter, Arial, sans-serif`, mono = (px) => `500 ${px}px "JetBrains Mono", monospace`, ui = (w, px) => `${w} ${px}px Inter, Arial, sans-serif`;
+  const J = await (await fetch("../cover.json")).json();
+  await document.fonts.load(head(80)); await document.fonts.load(mono(24)); await document.fonts.load(ui(700, 30)); await document.fonts.ready;
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const fit = (s, px, maxW, f = head) => { ctx.font = f(px); while (ctx.measureText(s).width > maxW && px > 30) { px -= 2; ctx.font = f(px); } return px; };
+  // ground + pixel mosaic
+  ctx.fillStyle = C.stage; ctx.fillRect(0, 0, W, H);
+  let n = 0;
+  [[960, 200, 5, 4], [60, 760, 2, 6], [1030, 1100, 2, 5], [120, 1780, 7, 4], [860, 1790, 8, 4]].forEach(([cx, cy, cw, ch]) => {
+    for (let i = 0; i < cw; i++) for (let j = 0; j < ch; j++) { const r = rnd(++n * 3.7); if (r < 0.45) continue; const a = 0.15 + 0.55 * rnd(n * 5.3); ctx.fillStyle = rnd(n * 9.1) > 0.92 ? `rgba(255,106,19,${a + 0.2})` : `rgba(59,123,246,${a})`; ctx.fillRect(cx + (i - cw / 2) * 30, cy + (j - ch / 2) * 30, 24, 24); }
+  });
+  // badge + kicker pill
+  [[0, 0, C.blue], [26, 0, C.acc], [0, 26, C.blue], [26, 26, C.blue]].forEach(([dx, dy, c]) => { rr(60 + dx, 300 + dy, 22, 22, 5); ctx.fillStyle = c; ctx.fill(); });
+  ctx.font = ui(700, 30); ctx.fillStyle = C.ink; ctx.fillText(J.brand || "Daily Explainer", 124, 338);
+  const kick = ("● " + (J.kicker || "") + " EXPLAINED").toUpperCase();
+  ctx.font = mono(24); ctx.letterSpacing = "2px"; const kw = ctx.measureText(kick).width + 48;
+  rr(W - 60 - kw, 296, kw, 54, 27); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.border; ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.textBaseline = "middle"; ctx.fillText(kick, W - 60 - kw + 24, 324); ctx.fillStyle = C.acc; ctx.fillText("●", W - 60 - kw + 24, 324);
+  ctx.letterSpacing = "0px"; ctx.textBaseline = "alphabetic";
+  // headline: line 1 ink, line 2 orange
+  ctx.letterSpacing = "-3px";
+  let px = Math.min(fit(J.headline[0], 112, W - 120), fit(J.headline[1], 112, W - 120));
+  ctx.font = head(px); ctx.fillStyle = C.ink; ctx.fillText(J.headline[0], 56, 480);
+  ctx.fillStyle = C.acc; ctx.fillText(J.headline[1], 56, 480 + px * 1.0);
+  ctx.letterSpacing = "0px";
+  // browser window with the stat
+  const wy = 640, wh = 640;
+  ctx.save(); ctx.shadowColor = "rgba(30,30,45,0.16)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; rr(40, wy, 1000, wh, 30); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+  rr(40, wy, 1000, wh, 30); ctx.lineWidth = 2; ctx.strokeStyle = C.border; ctx.stroke();
+  ["#FF5F57", "#FEBC2E", "#28C840"].forEach((c, i) => { ctx.beginPath(); ctx.arc(76 + i * 28, wy + 29, 8, 0, 7); ctx.fillStyle = c; ctx.fill(); });
+  ctx.font = mono(22); ctx.fillStyle = C.t2; ctx.letterSpacing = "2px"; ctx.fillText((J.window || (J.kicker || "story") + ".html").toUpperCase(), 172, wy + 37); ctx.letterSpacing = "0px";
+  ctx.fillStyle = C.border; ctx.fillRect(40, wy + 58, 1000, 2);
+  ctx.save(); rr(42, wy + 60, 996, wh - 62, 28); ctx.clip(); ctx.fillStyle = "#FBFAF7"; ctx.fillRect(40, wy + 60, 1000, wh);
+  for (let gx = 60; gx < 1040; gx += 40) { ctx.fillStyle = "rgba(20,22,30,0.035)"; ctx.fillRect(gx, wy + 60, 1, wh); }
+  for (let gy = wy + 80; gy < wy + wh; gy += 40) { ctx.fillStyle = "rgba(20,22,30,0.035)"; ctx.fillRect(40, gy, 1000, 1); }
+  ctx.restore();
+  ctx.letterSpacing = "-6px"; const sp = fit(J.stat, 300, 900); ctx.font = head(sp); ctx.fillStyle = J.statColor === "red" ? "#E5484D" : C.acc; ctx.textAlign = "center"; ctx.fillText(J.stat, 540, wy + 330); ctx.letterSpacing = "0px";
+  ctx.font = ui(600, 40); ctx.fillStyle = C.ink; (J.statLabel || []).forEach((s, i) => ctx.fillText(s, 540, wy + 430 + i * 54));
+  ctx.font = mono(22); ctx.fillStyle = C.t3; ctx.letterSpacing = "2px"; ctx.fillText((J.source || "").toUpperCase(), 540, wy + wh - 40); ctx.letterSpacing = "0px"; ctx.textAlign = "left";
+  // pills (chips)
+  let x = 60; ctx.font = mono(26);
+  (J.chips || []).forEach((s) => { const w = ctx.measureText(s).width + 76; if (x + w > W - 60) return; rr(x, 1320, w, 62, 16); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.border; ctx.stroke(); ctx.beginPath(); ctx.arc(x + 28, 1351, 8, 0, 7); ctx.fillStyle = C.acc; ctx.fill(); ctx.fillStyle = C.ink; ctx.textBaseline = "middle"; ctx.fillText(s, x + 50, 1352); ctx.textBaseline = "alphabetic"; x += w + 14; });
+  // tagline (loop line) as dark chips
+  x = 60; ctx.font = ui(700, 34);
+  (J.tagline || []).forEach((s, i) => { const w = ctx.measureText(s).width + 48; rr(x, 1420, w, 70, 16); ctx.fillStyle = i === J.tagline.length - 1 ? C.acc : C.ink; ctx.fill(); ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(s, x + 24, 1456); ctx.textBaseline = "alphabetic"; x += w + 12; });
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
