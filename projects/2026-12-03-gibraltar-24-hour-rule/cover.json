@@ -1,0 +1,10 @@
+{
+  "kicker": "Safer gambling",
+  "headline": ["New limit rule:", "Wait 24 hours"],
+  "stat": "24h",
+  "statColor": "honey",
+  "statLabel": ["wait before a raised deposit", "limit applies · Gibraltar code"],
+  "chips": ["Signup limits", "VIP sign-off", "Failure reports"],
+  "source": "Source: Gibraltar Safer Gambling Code §6.1.8",
+  "tagline": ["Lower it now.", "Raise it", "tomorrow."]
+}

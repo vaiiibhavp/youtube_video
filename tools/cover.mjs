@@ -21,6 +21,8 @@ const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on("pageerror", (e) => console.error("PAGE ERROR", e.message));
 if (fs.existsSync(custom)) {
+  // file:// pages cannot fetch() ../cover.json in Chromium, so hand it over before the page loads
+  if (fs.existsSync(json)) await page.addInitScript((j) => { window.COVER_JSON = j; }, JSON.parse(fs.readFileSync(json, "utf8")));
   await page.goto(pathToFileURL(path.resolve(custom)).href);
 } else {
   await page.goto(pathToFileURL(path.join(here, "cover/index.html")).href);

@@ -15,7 +15,7 @@
   const W = 1080, H = 1920, ctx = document.getElementById("c").getContext("2d");
   const C = { stage: "#F3F0EA", ink: "#141519", t2: "#55585F", t3: "#9A9CA2", acc: "#FF6A13", blue: "#3B7BF6", ok: "#23A26D", border: "rgba(20,22,30,0.10)" };
   const head = (px) => `800 ${px}px "Inter Tight", Inter, Arial, sans-serif`, mono = (px) => `500 ${px}px "JetBrains Mono", monospace`, ui = (w, px) => `${w} ${px}px Inter, Arial, sans-serif`;
-  const J = await (await fetch("../cover.json")).json();
+  const J = window.COVER_JSON || await (await fetch("../cover.json")).json();
   await document.fonts.load(head(80)); await document.fonts.load(mono(24)); await document.fonts.load(ui(700, 30)); await document.fonts.ready;
   const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
   const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
