@@ -113,7 +113,7 @@
   Q.catch = wt(5, "catch", 0.05); Q.inno = wt(5, "innocent", 0.4); Q.fam = wt(5, "Families", 0.55); Q.flat = wt(5, "Flatmates", 0.8);
   Q.score = wt(6, "score", 0.15); Q.tog = wt(6, "together", 0.35); Q.high = wt(6, "high", 0.55); Q.person = wt(6, "person", 0.75); Q.ban = wt(6, "ban", 0.95);
   Q.prot = wt(7, "protection", 0.1); Q.y18 = wt(7, "2018", 0.2); Q.watch = wt(7, "watchdog", 0.4); Q.withd = wt(7, "withdraw", 0.6); Q.dep = wt(7, "deposit", 0.75); Q.first7 = wt(7, "first", 0.95);
-  Q.restr = wt(8, "restriction", 0.2); Q.clear = wt(8, "clear", 0.3); Q.vague = wt(8, "Vague", 0.55); Q.keep = wt(8, "keep", 0.85);
+  Q.restr = wt(8, "restriction", 0.2); Q.terms = lines[8].t0 + 0.05; Q.clear = wt(8, "clear", 0.3); Q.vague = wt(8, "Vague", 0.55); Q.keep = wt(8, "keep", 0.85);
   Q.ceil = wt(9, "ceiling", 0.3); Q.cheat = wt(9, "cheats", 0.5); Q.data = wt(9, "data", 0.7);
   Q.claim = lines[10].t0; Q.check = wt(10, "Check", 0.3); Q.wnum = wt(10, "wagering", 0.5); Q.one = wt(10, "one", 0.85);
   Q.last = lines[11].t0; Q.read = wt(11, "Read", 0.7); Q.end = lines[11].t1;
@@ -130,7 +130,7 @@
   ev(lines[5].t0 - 0.5, "freeze", { dur: 0.7 }); ev(Q.catch, "hit"); ev(Q.inno, "chime"); ev(Q.fam, "pop"); ev(Q.flat, "pop");
   ev(Q.score, "tick"); ev(Q.tog, "rise", { dur: 0.6 }); ev(Q.high, "alert"); ev(Q.person, "lock"); ev(Q.ban, "stamp");
   ev(Q.prot, "pop"); ev(Q.y18, "stamp"); ev(Q.withd, "drawer"); ev(Q.dep, "chime");
-  ev(Q.clear, "pop"); ev(Q.clear + 0.3, "tick"); ev(Q.clear + 0.6, "tick"); ev(Q.vague, "alarm", { dur: 0.6 }); ev(Q.keep, "stamp");
+  ev(Q.terms, "pop"); ev(Q.terms + 0.5, "tick"); ev(Q.terms + 1.0, "tick"); ev(Q.clear, "chime"); ev(Q.vague, "alarm", { dur: 0.6 }); ev(Q.keep, "stamp");
   ev(lines[9].t0 - 0.5, "freeze", { dur: 0.7 }); ev(lines[9].t0, "hit"); ev(Q.ceil, "lock"); ev(Q.data, "chime");
   ev(Q.claim, "whoosh"); ev(Q.wnum, "pop"); ev(Q.one, "lock");
   ev(Q.last, "whoosh"); ev(Q.read, "chord");
@@ -503,6 +503,21 @@
       const p = pop(t, S.t0 + 0.05, 0.4);
       ctx.save(); ctx.globalAlpha = clamp(p);
       const gp = pop(t, Q.abuse - 0.2, 0.4);
+      // before the turn to abuse: a simple, fair offer (fades out as the abuser appears)
+      const sp = pop(t, S.t0 + 0.1, 0.4) * (1 - seg(t, Q.abuse - 0.5, Q.abuse - 0.2));
+      if (sp > 0) {
+        ctx.save(); ctx.globalAlpha *= clamp(sp);
+        panel(190, 420, 700, 480, 32, 1, 1, C.ok);
+        label("simpler offer · example", 540, 490, C.ok, 1, "center");
+        txt("£10 bonus", 540, 600, F.num(80), C.t1, "center");
+        [["10× wagering", 0.3], ["one product", 0.6], ["clear terms", 0.9]].forEach(([s2, d], i) => {
+          const q = pop(t, S.t0 + 0.4 + d, 0.3); if (q <= 0) return;
+          icon("check", 330, 676 + i * 70, 0.5, C.ok, clamp(q)); txt(s2, 370, 690 + i * 70, F.ui(600, 34), C.t1, "left", clamp(q));
+        });
+        icon("user", 540, 1080 + Math.sin(t * 3) * 4, 1.0, C.ok);
+        txt("genuine player", 540, 1170, F.mono(500, 24), C.ok, "center");
+        ctx.restore();
+      }
       // the one person
       ctx.save(); ctx.globalAlpha *= clamp(gp);
       panel(390, 270, 300, 260, 30, 1, 1, C.red);
@@ -683,9 +698,9 @@
       ctx.fillStyle = C.acc; ctx.fillRect(150, 260, 780, 12);
       txt("Bonus terms", 200, 350, F.head(48), C.t1);
       label("illustrative", 880, 345, C.t3, 1, "right");
-      const clr = [["Wagering: 10× the bonus", 0], ["Max stake with bonus: £5", 0.3], ["One bonus per person", 0.6]];
+      const clr = [["Wagering: 10× the bonus", 0], ["Max stake with bonus: £5", 0.5], ["One bonus per person", 1.0]];
       clr.forEach(([s, d], i) => {
-        const cp = pop(t, Q.clear + d, 0.3); if (cp <= 0) return;
+        const cp = pop(t, Q.terms + d, 0.3); if (cp <= 0) return;
         ctx.save(); ctx.globalAlpha *= clamp(cp);
         rr(200, 400 + i * 110, 680, 86, 16); ctx.fillStyle = "rgba(35,162,109,0.10)"; ctx.fill();
         icon("check", 250, 443 + i * 110, 0.6, C.ok); txt(s, 300, 455 + i * 110, F.ui(600, 32), C.t1);

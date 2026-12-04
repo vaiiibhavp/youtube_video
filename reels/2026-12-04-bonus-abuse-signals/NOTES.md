@@ -1,6 +1,6 @@
 # 2026-12-04 — Bonus abuse as a data and platform problem
 
-**File:** `reels/2026-12-04-bonus-abuse-signals/2026-12-04-bonus-abuse-signals.mp4`. VERIFY_LINE
+**File:** `reels/2026-12-04-bonus-abuse-signals/2026-12-04-bonus-abuse-signals.mp4`. It is 1080×1920 at 30 fps and 1:27.6 (87.57 s) long. The last word ends at 86.3 s, so the tail is 1.3 s. Integrated loudness is −15.5 LUFS, and `blackdetect` found no black frames. The contact sheet is `contact-sheet.jpg`, and the cover is `cover.png` + `cover-grid-3x4.png`. The post copy is in `POSTS.md`.
 
 **Topic source:** the creator's topic sheet, row 4 ("Bonus abuse as a data and platform problem"). This is a **topic-sheet day**: 2 Dec was the sheet (row 3), 3 Dec was news, so 4 Dec takes the sheet. (The earlier 4 Dec long-form AI-agents video was a creator-requested piece and didn't use a daily slot.) **The sheet's Status column wasn't updated and no video link was added**: this session has no Google Sheets connector and the sheet is only readable through its public CSV export. See "Needs your attention".
 
@@ -54,7 +54,11 @@
 `sh setup.sh` ran cleanly on this machine; no fixes needed.
 
 ## Voice check
-asr.py heard every line correctly ("£10" → "10-pound", "50x" → "50 times", "£500" → "500 pounds"). One near-miss: line 7's last word "ban" was transcribed as "band"; on listening that's Whisper's guess on a short final word. VOICE_MIX_LINE
+asr.py heard every line correctly ("£10" → "10-pound", "50x" → "50 times", "£500" → "500 pounds"). One near-miss: line 7's last word "ban" was transcribed as "band"; on listening that's Whisper's guess on a short final word. Whisper (small.en) recovers 208 words on the final mix against 206 on the voice alone.
+
+## Review passes
+- Stills pass: moved the device timer off the phone icon, moved the linked-account dashed lines off the values, and moved the "SINCE 2018" stamp off a label.
+- After the first full render, the contact sheet showed two near-empty moments (scene 2 before "bonus abuse", scene 8 before the terms appear). Scene 2 now opens on a "simpler offer · example" card and a genuine-player icon, and the scene 8 terms start appearing as the line begins. The reel was then rebuilt with `build.sh`.
 
 ## Needs your attention
 - **Topic sheet:** mark row 4 ("Bonus abuse as a data and platform problem") **Done** and add this video's link yourself; this session can't write to Google Sheets. Rows 1–3 also still need Done + links. The next sheet day (6 Dec) should take row 5 ("Building responsible gambling controls into the platform"); see the 3 Dec note about avoiding overlap with the Gibraltar reel.
