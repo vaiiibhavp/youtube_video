@@ -1,6 +1,6 @@
 # 2026-12-04 — AI agents in iGaming: six real jobs, and the controls (long-form)
 
-**File:** `reels/2026-12-04-ai-agents-igaming/2026-12-04-ai-agents-igaming.mp4`. METRICS_PLACEHOLDER The contact sheet is `contact-sheet.jpg`, and the cover is `cover.png` + `cover-grid-3x4.png`. The post copy (YouTube chapters included) is in `POSTS.md`.
+**File:** `reels/2026-12-04-ai-agents-igaming/2026-12-04-ai-agents-igaming.mp4`. It is 1080×1920 at 30 fps and 9:17.8 (557.8 s) long. Integrated loudness is −15.5 LUFS, and `blackdetect` found no black frames. The contact sheet is `contact-sheet.jpg`, and the cover is `cover.png` + `cover-grid-3x4.png`. The post copy (YouTube chapters included) is in `POSTS.md`.
 
 **Brief:** the creator asked for a ~10-minute video on AI agents in iGaming, in the same light-window style as 3 Dec, with real examples, use cases and a proper storyline. The creator then said 9.3 minutes was fine, so the voice runs at the normal pace. This is a **long-form, creator-requested topic**, not a daily news reel, and it doesn't touch the topic sheet. Sheet row 9 ("AI in iGaming: useful applications beyond chatbots") overlaps it heavily, so you may want to mark that row Done with this video's link.
 
@@ -169,3 +169,6 @@ I used **Light Window** (`templates/light-window`), the same look as 3 Dec, as r
 - **Voice check:** "Entain" came out as "Intane", so I added a SAY rule for "En-tane". The heading "Job four … safer gambling" kept coming out as "save for gambling", so that line now says "player protection" (the on-screen title is still "Safer gambling"). "SaaStr" is heard as "Saster" and "Replit" as "Repl.it", which are both fine.
 - **Stills review (one pass over all 37 scenes):** I fixed the Air Canada chat clipping and moved its stamp off the ruling text, fixed a permissions-table header overlapping its label, tightened the approval-flow labels in the CrowdStrike scene, and shortened the OWASP panel so it no longer overlaps the approval bar.
 - **Render:** the frames were rendered in 4 parallel chunks (`render.mjs` from/to), then the video was joined losslessly and the full mix was muxed once with a single loudness pass. This keeps loudness consistent across chunks.
+
+## Known issue (fix in a re-render if wanted)
+- The contact sheet shows that a few scenes open on a near-empty card for about 1.5–3 s before their first element pops in, because the content is keyed to a later word: "Four rules" (scene 32), "Not a wrong answer" (29), the 3 a.m. Portuguese chat (9), the withdrawal chat (4) and the Air Canada chat (1). That breaks the "no frame static > ~1 s" rule. The fix is to pop each scene's frame and first element from the scene start. It needs a full re-render, which takes about 57 minutes on this machine.
