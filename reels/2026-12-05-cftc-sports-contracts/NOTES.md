@@ -2,7 +2,7 @@
 
 **Title idea:** "Injury bets? Likely no." The US CFTC's new rule on sports prediction markets, in 90 seconds.
 
-**File:** `reels/2026-12-05-cftc-sports-contracts/2026-12-05-cftc-sports-contracts.mp4`. __VERIFY__
+**File:** `reels/2026-12-05-cftc-sports-contracts/2026-12-05-cftc-sports-contracts.mp4`. It is 1080×1920 at 30 fps and 88.0 s long. The last word ends at 86.8 s, so the tail is 1.2 s. Integrated loudness is −15.5 LUFS, and `blackdetect` found no black frames. Whisper (small.en) recovered 207 words from the final mix; on the voice alone it matched 195 of the script's words. The contact sheet is `contact-sheet.jpg`, and the cover is `cover.png` + `cover-grid-3x4.png`. The post copy is in `POSTS.md`.
 
 **Topic source:** a **news day**. 4 Dec was a topic-sheet day (row 4), so 5 Dec is news. The story is the US Commodity Futures Trading Commission's final rule on event contracts involving "enumerated activities", approved on **Friday 4 December 2026** (CFTC release 9334-26). It's within 24 hours, it's iGaming-adjacent (sports prediction markets vs state gambling law), it's confirmed by the CFTC release and rule text plus Reuters, CNBC and Decrypt, and it isn't covered in `reels/`. A candidate I considered and dropped: DoorDash's breach disclosure (3 Dec), which was a weaker fit for the channel and had no confirmed affected-user count. The sheet wasn't touched; see "Needs your attention".
 
@@ -50,7 +50,9 @@ I used **Light Window** (`templates/light-window`), the default look with no pre
 
 - **Setup:** `sh setup.sh` completed cleanly with no fixes needed.
 - **Stills review (one pass):** I removed duplicate person icons behind the Sports/Gaming nodes, changed "bans insider trading" to "enforces trading bans" to match the rule's "trading prohibitions", moved the SUED stamp off its date line, moved "days" off the 60-day timeline, faded the magnifier off the "Official final score" answer, renamed the verdict headline "Five bets: likely no.", enlarged the end-card chips to 26 px, and brought content in earlier on scenes 3, 4 and 7, which had opened on near-empty cards.
+- **Contact-sheet fix (after the first full render):** scene 2 sat on an empty grid for about 2 s before "terrorism", and the lower halves of scenes 7 and 8 were empty for about 1.5 s. The five activity tiles now enter dimmed at the scene start and light up as each is spoken, and the tug-of-war and the 60-day timeline enter at the scene start. The reel was then rebuilt with `build.sh`.
 
 ## Needs your attention
 - **Topic sheet:** not touched (news day). This session can't write to Google Sheets. Rows 1–4 still need **Done** plus video links. The next sheet day (6 Dec) should take row 5 ("Building responsible gambling controls into the platform").
 - **CNBC disclosure:** CNBC has a commercial relationship with Kalshi. Every CNBC claim used here is also in Reuters or the CFTC's own text.
+- **Publish dry runs:** both stopped before checking anything because the secrets aren't set in this build environment. Instagram said "IG_USER_ID and IG_ACCESS_TOKEN must be set" and YouTube said "YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN must be set". The captions and tokens weren't validated here. The 11:00 publish task runs its own dry run before posting.
