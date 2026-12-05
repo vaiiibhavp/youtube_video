@@ -16,7 +16,9 @@ if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_US
 }
 
 const API = "v21.0";
-const GRAPH = `https://graph.instagram.com/${API}`;
+// Instagram-login tokens ("IG…") use graph.instagram.com; Facebook-login tokens ("EAA…") use graph.facebook.com.
+const FB_TOKEN = String(process.env.IG_ACCESS_TOKEN || "").startsWith("EAA");
+const GRAPH = FB_TOKEN ? `https://graph.facebook.com/${API}` : `https://graph.instagram.com/${API}`;
 const RUPLOAD = `https://rupload.facebook.com/ig-api-upload/${API}`;
 const [dirArg, ...flags] = process.argv.slice(2);
 const PUBLISH = flags.includes("--publish");
@@ -50,9 +52,10 @@ async function api(method, url, params = {}) {
 }
 
 const size = fs.statSync(video).size;
-const me = await api("GET", `${GRAPH}/me`, { fields: "user_id,username" });
-console.log(`account: @${me.username} (${me.user_id})`);
-if (String(me.user_id) !== String(IG_USER_ID)) die(`token belongs to ${me.user_id}, but IG_USER_ID is ${IG_USER_ID}`);
+const me = await api("GET", `${GRAPH}/${IG_USER_ID}`, { fields: "id,username" });
+console.log(`account: @${me.username} (${me.id}) via ${FB_TOKEN ? "Facebook" : "Instagram"} login token`);
+if (String(me.id) !== String(IG_USER_ID)) die(`IG_USER_ID ${IG_USER_ID} resolved to ${me.id}`);
+if (process.env.IG_EXPECT_USERNAME && me.username !== process.env.IG_EXPECT_USERNAME) die(`account is @${me.username}, expected @${process.env.IG_EXPECT_USERNAME}`);
 console.log(`video: ${path.relative(process.cwd(), video)} (${(size / 1e6).toFixed(1)} MB)`);
 console.log(`caption (${caption.length} chars):\n---\n${caption}\n---`);
 if (!PUBLISH) { console.log("dry run OK. Add --publish to post."); process.exit(0); }
