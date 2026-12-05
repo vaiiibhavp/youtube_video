@@ -1,0 +1,11 @@
+{
+  "kicker": "Prediction markets",
+  "window": "event-contracts.html",
+  "headline": ["Injury bets?", "Likely no."],
+  "stat": "5",
+  "statColor": "honey",
+  "statLabel": ["kinds of sports contract the CFTC", "calls likely contrary to public interest"],
+  "chips": ["Sports = gaming", "Scores likely OK", "Courts decide"],
+  "source": "Source: CFTC final rule, 4 Dec 2026",
+  "tagline": ["Five kinds", "of bet.", "One likely no."]
+}
