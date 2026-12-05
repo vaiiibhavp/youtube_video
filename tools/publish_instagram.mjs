@@ -60,18 +60,37 @@ console.log(`video: ${path.relative(process.cwd(), video)} (${(size / 1e6).toFix
 console.log(`caption (${caption.length} chars):\n---\n${caption}\n---`);
 if (!PUBLISH) { console.log("dry run OK. Add --publish to post."); process.exit(0); }
 
-// 1) container (resumable upload)
-const c = await api("POST", `${GRAPH}/${IG_USER_ID}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" });
-console.log("container:", c.id);
-// 2) upload the bytes
-const up = await fetch(c.uri || `${RUPLOAD}/${c.id}`, {   // use the upload URI Instagram returns (its API version may differ)
-  method: "POST",
-  headers: { Authorization: `OAuth ${IG_ACCESS_TOKEN}`, offset: "0", file_size: String(size), "Content-Type": "application/octet-stream" },
-  body: fs.readFileSync(video)
-});
-const uj = await up.json().catch(() => ({}));
-if (!up.ok || uj.success === false || uj.error) die(`upload -> ${up.status} ${JSON.stringify(uj)}${FB_TOKEN && /ProcessingFailed/.test(JSON.stringify(uj)) ? " (Instagram refused the upload for this Facebook-login token; generate an Instagram-login token, starting \"IG\", in the Meta app: Instagram API → API setup with Instagram login → Generate token)" : ""}`);
-console.log("uploaded");
+// Public-link mode: IG_MEDIA_BASE (e.g. https://raw.githubusercontent.com/vaiiibhavp/Video/main/reels) holds
+// <name>/<name>.mp4 and <name>/cover.png; Instagram fetches them by URL (also sets the Reel cover).
+// Otherwise the bytes go up with the resumable upload.
+const BASE = (process.env.IG_MEDIA_BASE || "").replace(/\/+$/, "");
+let c;
+if (BASE) {
+  const vurl = `${BASE}/${name}/${name}.mp4`, curl = `${BASE}/${name}/cover.png`;
+  let ok = false;
+  for (let i = 0; i < 12 && !ok; i++) {   // wait for the public copy (CDN can lag a push)
+    const h = await fetch(vurl, { method: "HEAD" }).catch(() => null);
+    ok = !!h && h.ok && Number(h.headers.get("content-length")) === size;
+    if (!ok) await new Promise((r) => setTimeout(r, 10000));
+  }
+  if (!ok) die(`public copy not found or size differs: ${vurl}`);
+  const hc = await fetch(curl, { method: "HEAD" }).catch(() => null);
+  const params = { media_type: "REELS", video_url: vurl, caption, share_to_feed: "true" };
+  if (hc && hc.ok) params.cover_url = curl;
+  c = await api("POST", `${GRAPH}/${IG_USER_ID}/media`, params);
+  console.log("container:", c.id, "(public link" + (params.cover_url ? " + cover" : "") + ")");
+} else {
+  c = await api("POST", `${GRAPH}/${IG_USER_ID}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" });
+  console.log("container:", c.id);
+  const up = await fetch(c.uri || `${RUPLOAD}/${c.id}`, {   // use the upload URI Instagram returns (its API version may differ)
+    method: "POST",
+    headers: { Authorization: `OAuth ${IG_ACCESS_TOKEN}`, offset: "0", file_size: String(size), "Content-Type": "application/octet-stream" },
+    body: fs.readFileSync(video)
+  });
+  const uj = await up.json().catch(() => ({}));
+  if (!up.ok || uj.success === false || uj.error) die(`upload -> ${up.status} ${JSON.stringify(uj)}${FB_TOKEN && /ProcessingFailed/.test(JSON.stringify(uj)) ? " (Instagram refused the upload for this Facebook-login token; set IG_MEDIA_BASE to a public media repo, or use an Instagram-login \"IG\" token)" : ""}`);
+  console.log("uploaded");
+}
 // 3) wait for processing
 let status = "";
 for (let i = 0; i < 60; i++) {

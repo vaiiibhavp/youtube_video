@@ -59,4 +59,4 @@ I used **Light Window** (`templates/light-window`), the default look with no pre
 
 ## Published
 - YouTube: https://www.youtube.com/shorts/AdAMwaktkVE (uploaded 5 Dec 2026, 17:21 UTC; thumbnail set). It stays private until the Google Cloud project passes YouTube's API audit.
-- Instagram: not posted. Instagram's upload server rejected the file (`ProcessingFailedError`) with the Facebook-login token. Needs an Instagram-login ("IG…") token.
+- Instagram: https://www.instagram.com/reel/Dgk16wioU0T/ (posted 5 Dec 2026, 17:43 UTC, with cover). The resumable upload was rejected for the Facebook-login token, so the video was fetched from the public media repo: https://raw.githubusercontent.com/vaiiibhavp/Video/main/reels/2026-12-05-cftc-sports-contracts/2026-12-05-cftc-sports-contracts.mp4

@@ -12,6 +12,10 @@ if [ -f .env.publish ]; then set -a; . ./.env.publish; set +a; fi
 command -v node >/dev/null || { echo "publish.sh: node (v22+) is required"; exit 1; }
 git pull -q --rebase --autostash origin main
 MODE="--publish"; [ "$1" = "--dry-run" ] && MODE=""
+# Instagram via the public media repo (needed for Facebook-login "EAA" tokens): set MEDIA_REPO_TOKEN or MEDIA_PUSH=1
+if [ -n "$MEDIA_REPO_TOKEN" ] || [ "$MEDIA_PUSH" = 1 ]; then
+  if [ -n "$MODE" ]; then export "$(sh tools/push_media.sh | tail -1)"; else export IG_MEDIA_BASE="https://raw.githubusercontent.com/${MEDIA_REPO:-vaiiibhavp/Video}/main/reels"; fi
+fi
 set +e
 sh tools/publish_ready.sh $MODE
 STATUS=$?
