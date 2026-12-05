@@ -3,3 +3,7 @@ projects/*/voice/
 projects/*/out/
 .DS_Store
 node_modules/
+
+# local publishing keys (never commit)
+.env.publish
+publish.log
