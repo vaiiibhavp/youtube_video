@@ -29,6 +29,8 @@ Chapters:
 
 Sources: Klarna https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/ · Air Canada ruling (CBC) https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416 · Entain ARC (Fortune) https://fortune.com/2021/09/30/draftkings-entain-gambling-addiction-data-analytics-arc/ · CrowdStrike (Microsoft) https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/ · Replit (The Register) https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident · OWASP LLM06 https://genai.owasp.org/llmrisk/llm062025-excessive-agency/ · EU AI Act Art. 50 https://artificialintelligenceact.eu/article/50/
 
+**Thumbnail:** `youtube-thumbnail.png` (1280×720). It's drawn from `projects/2026-12-04-ai-agents-igaming/thumbnail/index.html` and says "AI agents in iGaming · 6 REAL JOBS · …and when a human must take over", with an agent-to-human handoff and the 2.3M stat labelled "Klarna's own figure". If YouTube treats the vertical upload as a Short, use `cover.png` as the cover instead.
+
 ## Instagram (Reel teaser or carousel, link in bio to the full video)
 
 Klarna says its AI assistant handled 2.3 million chats in a month. So should an online casino let an AI agent touch your money? 🤖

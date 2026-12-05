@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Agents Thumbnail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  html,body{margin:0;background:#F3F0EA}
+  canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+// YouTube thumbnail (1280x720) in the Light Window look. Every number here is in FACTS.md.
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const C = { stage: "#F3F0EA", ink: "#141519", t2: "#55585F", t3: "#9A9CA2", acc: "#FF6A13", accDim: "rgba(255,106,19,0.14)", ok: "#23A26D", okDim: "rgba(35,162,109,0.14)", blue: "#3B7BF6", s3: "#F1EEE8", s4: "#E6E2DA" };
+const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+const txt = (s, x, y, font, col, align = "left", track = 0) => { ctx.save(); ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.letterSpacing = track + "px"; ctx.fillText(s, x, y); ctx.restore(); };
+const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function draw() {
+  ctx.fillStyle = C.stage; ctx.fillRect(0, 0, 1280, 720);
+  const g = ctx.createRadialGradient(900, 360, 0, 900, 360, 700); g.addColorStop(0, "rgba(255,255,255,0.8)"); g.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
+  // pixel mosaic
+  let n = 0; [[40, 640, 7, 3], [1150, 14, 5, 3], [640, 690, 5, 2]].forEach(([cx, cy, cw, ch]) => { for (let i = 0; i < cw; i++) for (let j = 0; j < ch; j++) { const r = rnd(++n * 3.7); if (r < 0.45) continue; ctx.fillStyle = rnd(n * 9.1) > 0.85 ? "rgba(255,106,19,0.6)" : `rgba(59,123,246,${0.15 + 0.5 * rnd(n * 5.3)})`; ctx.fillRect(cx + i * 26, cy + j * 26, 20, 20); } });
+  // badge
+  [[0, 0, C.blue], [22, 0, C.acc], [0, 22, C.blue], [22, 22, C.blue]].forEach(([dx, dy, c]) => { rr(52 + dx, 44 + dy, 18, 18, 4); ctx.fillStyle = c; ctx.fill(); });
+  txt("Inside iGaming Tech", 106, 76, "700 28px Inter", C.ink);
+  // headline
+  ctx.save(); ctx.letterSpacing = "-4px";
+  txt("AI agents", 48, 230, "800 122px 'Inter Tight'", C.ink);
+  txt("in iGaming", 48, 360, "800 122px 'Inter Tight'", C.acc);
+  ctx.restore();
+  // sub
+  rr(52, 410, 410, 74, 37); ctx.fillStyle = C.ink; ctx.fill();
+  txt("6 REAL JOBS", 257, 459, "500 32px 'JetBrains Mono'", "#fff", "center", 3);
+  txt("…and when a human", 56, 560, "700 46px Inter", C.ink);
+  txt("must take over", 56, 616, "700 46px Inter", C.ink);
+  // browser window card
+  const X = 720, Y = 120, W = 510, H = 520;
+  ctx.save(); ctx.shadowColor = "rgba(30,30,45,0.18)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; rr(X, Y, W, H, 28); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+  ["#FF5F57", "#FEBC2E", "#28C840"].forEach((c, i) => { ctx.beginPath(); ctx.arc(X + 34 + i * 26, Y + 30, 8, 0, 7); ctx.fillStyle = c; ctx.fill(); });
+  txt("AI-AGENTS.HTML", X + 120, Y + 38, "500 20px 'JetBrains Mono'", C.t2, "left", 2);
+  ctx.fillStyle = "rgba(20,22,30,0.1)"; ctx.fillRect(X, Y + 60, W, 2);
+  // chat: player -> agent -> handoff to human
+  rr(X + 160, Y + 90, 320, 66, 22); ctx.fillStyle = C.ink; ctx.fill();
+  txt("Where's my withdrawal?", X + 182, Y + 132, "600 24px Inter", "#fff");
+  // bot
+  const bx = X + 110, by = Y + 250;
+  ctx.lineWidth = 7; ctx.strokeStyle = C.acc; ctx.beginPath(); ctx.moveTo(bx, by - 56); ctx.lineTo(bx, by - 80); ctx.stroke();
+  ctx.beginPath(); ctx.arc(bx, by - 88, 10, 0, 7); ctx.fillStyle = C.acc; ctx.fill();
+  rr(bx - 70, by - 56, 140, 116, 34); ctx.fillStyle = "#fff"; ctx.fill(); ctx.stroke();
+  [-28, 28].forEach((dx) => { ctx.beginPath(); ctx.ellipse(bx + dx, by - 2, 12, 15, 0, 0, 7); ctx.fillStyle = C.acc; ctx.fill(); });
+  rr(bx - 24, by + 28, 48, 8, 4); ctx.fill();
+  // arrow bot -> human
+  ctx.setLineDash([14, 12]); ctx.lineWidth = 6; ctx.strokeStyle = C.ok; ctx.beginPath(); ctx.moveTo(bx + 90, by); ctx.lineTo(X + 330, by); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(X + 342, by); ctx.lineTo(X + 322, by - 14); ctx.lineTo(X + 322, by + 14); ctx.closePath(); ctx.fillStyle = C.ok; ctx.fill();
+  // human
+  const hx = X + 410, hy = by;
+  ctx.beginPath(); ctx.arc(hx, hy, 70, 0, 7); ctx.fillStyle = C.okDim; ctx.fill();
+  ctx.lineWidth = 7; ctx.strokeStyle = C.ok; ctx.beginPath(); ctx.arc(hx, hy - 18, 22, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(hx, hy + 48, 42, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+  txt("AGENT", bx, by + 100, "500 20px 'JetBrains Mono'", C.acc, "center", 2);
+  txt("HUMAN", hx, by + 100, "500 20px 'JetBrains Mono'", C.ok, "center", 2);
+  // stat row
+  rr(X + 30, Y + 390, W - 60, 104, 22); ctx.fillStyle = C.s3; ctx.fill();
+  txt("2.3M", X + 54, Y + 466, "800 62px 'Inter Tight'", C.acc);
+  txt("chats in one month", X + 230, Y + 436, "700 24px Inter", C.ink);
+  txt("Klarna's own figure", X + 230, Y + 470, "500 20px 'JetBrains Mono'", C.t3);
+  window.READY = true;
+}
+document.fonts.ready.then(() => Promise.all(["800 132px 'Inter Tight'", "700 46px Inter", "500 20px 'JetBrains Mono'"].map((f) => document.fonts.load(f)))).then(draw);
+</script>
+</body>
+</html>
