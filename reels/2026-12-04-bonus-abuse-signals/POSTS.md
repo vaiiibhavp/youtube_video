@@ -57,7 +57,14 @@ If you claim a UK bonus: check the wagering number (it can't be more than 10x), 
 
 **Description:**
 How a £10 bonus went from £500 to £100 of play, and how operators catch multi-accounting without banning real players. 18+ · educational, not gambling advice.
-Sources: https://www.gamblingcommission.gov.uk/news/article/gambling-promotions-to-be-safer-and-simpler
+
+Since 19 January 2026, the UK Gambling Commission caps bonus wagering at 10 times the bonus. Bonus abuse means one person opening many accounts to claim the same offer. Operators look at linked details, shared devices and shared payment cards. Each signal alone can be innocent, so they score the signals together and send high scores to a person to review. And since 2018, UK players can withdraw their own deposit without wagering it first.
+
+Sources:
+UK Gambling Commission: https://www.gamblingcommission.gov.uk/news/article/gambling-promotions-to-be-safer-and-simpler
+CMA (2018): https://www.gov.uk/government/news/gambling-sector-told-to-raise-its-game-after-cma-action
+
+#Shorts #iGaming #OnlineCasino #BonusAbuse #ResponsibleGambling
 
 ## When to post
 - Europe/London: Friday 5 Dec, 18:00–19:00 (UK audience, after work).
