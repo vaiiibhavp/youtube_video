@@ -496,12 +496,12 @@
       label("commodity exchange act · flagged by congress", 540, 330, C.t3, 1, "center");
       const items = [["Terrorism", "bomb", Q.a1], ["Assassination", "target", Q.a2], ["War", "flag", Q.a3], ["Gaming", "dice", Q.a4], ["Anything unlawful", "gavel", Q.a5]];
       items.forEach(([s, ic, at], i) => {
-        const a = pop(t, at - 0.2, 0.3);
-        const g = i === 3;
+        const a = pop(t, Math.min(at - 0.2, S.t0 + 0.25 + i * 0.12), 0.3);
+        const g = i === 3, said = t > at - 0.1;
         const col = i % 2, r = Math.floor(i / 2);
         const x = i === 4 ? 290 : 140 + col * 410, y = 380 + r * 250, w = i === 4 ? 500 : 390;
         if (a <= 0) return;
-        ctx.save(); ctx.globalAlpha *= clamp(a);
+        ctx.save(); ctx.globalAlpha *= clamp(a) * (said ? 1 : 0.35);
         const lit = g && t > Q.a4;
         rr(x, y, w, 210, 24); ctx.fillStyle = lit ? C.accDim : C.s2; ctx.fill(); ctx.lineWidth = lit ? 4 : 2; ctx.strokeStyle = lit ? C.acc : C.border; ctx.stroke();
         icon4(ic, x + w / 2, y + 80 + (lit ? Math.sin(t * 5) * 4 : 0), 0.9, lit ? C.acc : C.t1);
@@ -633,7 +633,7 @@
         ctx.restore();
       }
       // tug of war: CFTC/Kalshi vs states
-      const tp = pop(t, Q.fight - 0.3, 0.4);
+      const tp = pop(t, Math.min(Q.fight - 0.3, S.t0 + 0.5), 0.4);
       if (tp > 0) {
         ctx.save(); ctx.globalAlpha *= clamp(tp);
         const sh = Math.sin(t * 2.2) * 26;
@@ -673,7 +673,7 @@
         stamp("OBJECTS", 820, 360, C.red, seg(t, Q.obj - 0.1, Q.obj + 0.2), 0.1, 30);
       }
       // timeline: published -> 60 days -> in force
-      const lp = pop(t, Q.eff - 0.4, 0.4);
+      const lp = pop(t, Math.min(Q.eff - 0.4, S.t0 + 0.5), 0.4);
       if (lp > 0) {
         ctx.save(); ctx.globalAlpha *= clamp(lp);
         const x0 = 180, x1 = 900, y = 800;
