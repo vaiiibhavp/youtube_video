@@ -56,3 +56,7 @@ I used **Light Window** (`templates/light-window`), the default look with no pre
 - **Topic sheet:** not touched (news day). This session can't write to Google Sheets. Rows 1–4 still need **Done** plus video links. The next sheet day (6 Dec) should take row 5 ("Building responsible gambling controls into the platform").
 - **CNBC disclosure:** CNBC has a commercial relationship with Kalshi. Every CNBC claim used here is also in Reuters or the CFTC's own text.
 - **Publish dry runs:** both stopped before checking anything because the secrets aren't set in this build environment. Instagram said "IG_USER_ID and IG_ACCESS_TOKEN must be set" and YouTube said "YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN must be set". The captions and tokens weren't validated here. The 11:00 publish task runs its own dry run before posting.
+
+## Published
+- YouTube: https://www.youtube.com/shorts/AdAMwaktkVE (uploaded 5 Dec 2026, 17:21 UTC; thumbnail set). It stays private until the Google Cloud project passes YouTube's API audit.
+- Instagram: https://www.instagram.com/reel/Dgk16wioU0T/ (posted 5 Dec 2026, 17:43 UTC, with cover). The resumable upload was rejected for the Facebook-login token, so the video was fetched from the public media repo: https://raw.githubusercontent.com/vaiiibhavp/Video/main/reels/2026-12-05-cftc-sports-contracts/2026-12-05-cftc-sports-contracts.mp4

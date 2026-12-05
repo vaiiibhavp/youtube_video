@@ -1,0 +1,60 @@
+# Daily publish: posts reels the 04:00 build run marked ready (reels/<name>/READY-TO-PUBLISH)
+# to the creator's own Instagram and YouTube, then commits the PUBLISHED-*.json records.
+# Runs in GitHub Actions, so it always sees this repo; no Claude session is involved.
+# Secrets (repo Settings → Secrets and variables → Actions): IG_USER_ID, IG_ACCESS_TOKEN,
+# YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. A platform without its secrets is skipped.
+# Instagram fetches the video from the PUBLIC media repo (vaiiibhavp/Video) when MEDIA_REPO_TOKEN is set
+# (fine-grained token, Contents read/write on that repo only); otherwise it falls back to the resumable upload.
+# Schedule is UTC: 05:37 UTC = 11:07 IST (India, UTC+5:30). GitHub may start it a few minutes late.
+name: Publish ready reels
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Copy ready reels to the public media repo
+        env:
+          MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
+        run: |
+          if [ -z "$MEDIA_REPO_TOKEN" ]; then echo "MEDIA_REPO_TOKEN not set: Instagram will use the resumable upload"; exit 0; fi
+          sh tools/push_media.sh | tee media.log
+          grep '^IG_MEDIA_BASE=' media.log >> "$GITHUB_ENV"
+      - name: Publish
+        id: pub
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -o pipefail
+          sh tools/publish_ready.sh --publish 2>&1 | tee publish.log
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Publish results" >> "$GITHUB_STEP_SUMMARY"
+          grep '^RESULT' publish.log | sed 's/^RESULT /- /' >> "$GITHUB_STEP_SUMMARY" || echo "- (no results; see log)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit publish records
+        if: always()
+        run: |
+          git add reels/*/PUBLISHED-*.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          names=$(git diff --cached --name-only | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          git -c user.name="reel-publisher" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "published: ${names% }"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
