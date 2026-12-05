@@ -492,12 +492,13 @@
       for (let i = 0; i < ops; i++) {
         const a = -Math.PI / 2 + i * (Math.PI * 2 / ops) + Math.sin(t * 0.6) * 0.06;
         const ox = hx + Math.cos(a) * 170, oy = hy + 20 + Math.sin(a) * 150;
-        const q = pop(t, Q.op + i * 0.12, 0.3); if (q <= 0) continue;
-        arrow(ox, oy, hx, hy + 20, clamp(q), "rgba(255,178,62,0.55)", 3, false);
-        dot(ox, oy, 30 * clamp(q), C.s1); txt("op", ox, oy + 8, F.mono(500, 22), C.t1, "center", clamp(q));
+        const q0 = pop(t, S.t0 + 0.2 + i * 0.06, 0.3); if (q0 <= 0) continue;
+        const q = t < Q.op + i * 0.12 ? 0.35 * clamp(q0) : 1;
+        ctx.save(); ctx.globalAlpha = q; arrow(ox, oy, hx, hy + 20, clamp(q0), "rgba(255,178,62,0.55)", 3, false);
+        dot(ox, oy, 30 * clamp(q0), C.s1); txt("op", ox, oy + 8, F.mono(500, 22), C.t1, "center"); ctx.restore();
         if (t > Q.join) packet(ox, oy, hx, hy + 20, t + i * 0.3, 0.7, C.acc, C.accGlow, 1);
       }
-      if (pop(t, Q.op - 0.2, 0.3) > 0) { dot(hx, hy + 20, 46, C.acc, C.accGlow); padlock(hx, hy + 26, 0.42, 1, C.onAcc); }
+      if (pop(t, S.t0 + 0.15, 0.3) > 0) { dot(hx, hy + 20, 46, C.acc, C.accGlow); padlock(hx, hy + 26, 0.42, 1, C.onAcc); }
       txt("every GB-licensed online operator", 780, 900, F.mono(400, 22), C.n2, "center", seg(t, Q.lic, Q.lic + 0.4));
       const jp = pop(t, Q.join - 0.1, 0.4);
       if (jp > 0) { ctx.save(); ctx.globalAlpha = clamp(jp); panel(140, 1060, 800, 110, 26, 1, 1, C.acc); txt("Licence rule: participate in GAMSTOP", 540, 1128, F.ui(700, 34), C.t1, "center"); ctx.restore(); }
@@ -576,9 +577,9 @@
         const y = 550 + i * 96; rr(200, y, 680, 76, 18); ctx.fillStyle = C.s2; ctx.fill();
         txt(a, 226, y + 32, F.mono(400, 20), C.t3); txt(b, 226, y + 62, F.ui(600, 26), C.t1); icon("check", 840, y + 38, 0.45, C.ok);
       });
-      const pr = pop(t, Q.prompt - 0.1, 0.4);
+      const pr = pop(t, S.t0 + 0.3, 0.4), lit = t > Q.prompt - 0.1 ? 1 : 0.4;
       if (pr > 0) {
-        ctx.save(); ctx.globalAlpha *= clamp(pr);
+        ctx.save(); ctx.globalAlpha *= clamp(pr) * lit;
         rr(200, 760, 680, 220, 22); ctx.fillStyle = C.accDim; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.acc; ctx.stroke();
         txt("Set a deposit limit", 230, 812, F.ui(800, 34), C.t1);
         const opts = ["£50", "£100", "£250", "Custom"], sel = t > Q.set + 0.3 ? 1 : -1;
