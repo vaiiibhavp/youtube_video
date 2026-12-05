@@ -64,13 +64,13 @@ if (!PUBLISH) { console.log("dry run OK. Add --publish to post."); process.exit(
 const c = await api("POST", `${GRAPH}/${IG_USER_ID}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" });
 console.log("container:", c.id);
 // 2) upload the bytes
-const up = await fetch(`${RUPLOAD}/${c.id}`, {
+const up = await fetch(c.uri || `${RUPLOAD}/${c.id}`, {   // use the upload URI Instagram returns (its API version may differ)
   method: "POST",
   headers: { Authorization: `OAuth ${IG_ACCESS_TOKEN}`, offset: "0", file_size: String(size), "Content-Type": "application/octet-stream" },
   body: fs.readFileSync(video)
 });
 const uj = await up.json().catch(() => ({}));
-if (!up.ok || uj.success === false || uj.error) die(`upload -> ${up.status} ${JSON.stringify(uj)}`);
+if (!up.ok || uj.success === false || uj.error) die(`upload -> ${up.status} ${JSON.stringify(uj)}${FB_TOKEN && /ProcessingFailed/.test(JSON.stringify(uj)) ? " (Instagram refused the upload for this Facebook-login token; generate an Instagram-login token, starting \"IG\", in the Meta app: Instagram API → API setup with Instagram login → Generate token)" : ""}`);
 console.log("uploaded");
 // 3) wait for processing
 let status = "";
