@@ -2,7 +2,7 @@
 
 **Title idea:** "One sign-up. Every site locked." How British gambling platforms actually enforce self-exclusion, deposit limits and harm signals, in 85 seconds.
 
-**File:** `reels/2026-12-06-rg-controls-platform/2026-12-06-rg-controls-platform.mp4`. VERIFY_LINE
+**File:** `reels/2026-12-06-rg-controls-platform/2026-12-06-rg-controls-platform.mp4`. It is 1080×1920 at 30 fps and 84.4 s long. The last word ends at 83.2 s, so the tail is 1.2 s. Integrated loudness is −15.5 LUFS, and `blackdetect` found no black frames. Whisper (small.en) recovered 193 words from the final mix and 194 from the voice alone. The contact sheet is `contact-sheet.jpg`, and the cover is `cover.png` + `cover-grid-3x4.png`. The post copy is in `POSTS.md`.
 
 **Topic source:** a **topic-sheet day**, row 5 ("Building responsible gambling controls into the platform: limits, self-exclusion, behavioral signals, audit trails, and how these controls interact across brands and markets"). 5 Dec was news (the CFTC rule), so 6 Dec takes the sheet, as the 5 Dec notes planned. It's anchored on Great Britain's rules (GAMSTOP, RTS 12 financial limits, SR 3.4.3 customer interaction), with the July 2026 GAMSTOP figure as the hook. **Please mark row 5 Done** in the sheet; this session can only read it. The next sheet day (8 Dec) should take row 6 ("What 'real time' means in iGaming analytics").
 
@@ -22,7 +22,7 @@
 
 The voice is Kokoro am_fenrir at 0.95×. The SAY rules cover "600,000" ("six hundred thousand"), GAMSTOP ("Gam Stop"), "twenty twenty", "October twenty twenty-five", "twenty-four hours", and "sign up"/"log in" (said without hyphens).
 
-**Voice check (asr.py "heard" lines):** every line was heard as written. Whisper writes GAMSTOP as "Gamestop"/"game stop", which is the correct sound. "600,000" is heard as "600 ,000". No regeneration was needed. Voice-only match: ASR_VOICE.
+**Voice check (asr.py "heard" lines):** every line was heard as written. Whisper writes GAMSTOP as "Gamestop"/"game stop", which is the correct sound. "600,000" is heard as "600 ,000". No regeneration was needed. Whisper matched 16–22 script words per line on the voice alone, and all 12 lines were heard as written.
 
 ### Hook check
 - **Candidates:**
@@ -37,7 +37,7 @@ The voice is Kokoro am_fenrir at 0.95×. The SAY rules cover "600,000" ("six hun
 - **CTA:** "Gambling online? Set a deposit limit before you play, and send this to a friend who bets." It has 17 words, one concrete action (set a limit) and one engagement ask (send). On screen there's a "Deposit limit" toggle card plus a pulsing "↗ SEND TO A FRIEND WHO BETS" chip. ✓
 - **Loop line:** "One sign-up. Every site locked." It has 6 words and echoes the hook, so the replay flows into "Over 600,000 people…". ✓
 - **No new facts or numbers** in the ending, no unexplained jargon, no claims about named companies, no "thanks for watching" and no voiced follow. ✓
-- **Picture:** the verdict scene keeps moving (rotating 24 h ring, glowing padlock, a bobbing chip). The end card shows the takeaway plus "Follow for one of these every day" (on screen only). TAIL_LINE ✓
+- **Picture:** the verdict scene keeps moving (rotating 24 h ring, glowing padlock, a bobbing chip). The end card shows the takeaway plus "Follow for one of these every day" (on screen only). The video ends 1.2 s after the last word (`TTS_TAIL=1.0`). ✓
 
 ## Sources (details and quotes in `projects/2026-12-06-rg-controls-platform/FACTS.md`)
 - GAMSTOP H1 2026 data (16 Jul 2026): https://www.gamstop.co.uk/corporate/blog/biannual-data-2026 + GamblingNews (16 Jul 2026)
@@ -58,9 +58,9 @@ I used **Night Glow** (`templates/night-glow`). CLAUDE.md makes it the creator's
 
 - **Setup:** `sh setup.sh` completed cleanly with no fixes needed.
 - **Stills review (one pass):** I rebuilt the scene 1 hub-and-spoke (operators now ring the hub evenly instead of hanging below it and overlapping the label), removed the arrow that collided with "the promise" on the turn scene, and moved the "NO" stamp off the cashier button.
-REVIEW_LINE
+- **Contact-sheet fix (after the first full render):** scene 1's right half was empty for about 4 s before "operator", and scene 4's form had an empty gap until "prompt". The operator ring and the limit-prompt box now enter dimmed at the scene start and light up on their words. The reel was then rebuilt with `build.sh`.
 
 ## Needs your attention
 - **Topic sheet:** mark **row 5** ("Building responsible gambling controls into the platform") **Done**. The next sheet day should take row 6.
 - **Style switch:** this is the first night-glow reel. The scheduled prompt still names light-window. You may want to update the stored prompt so the two agree.
-DRYRUN_LINE
+- **Publish dry runs:** both stopped before checking anything because the secrets aren't set in this build environment. Instagram said "IG_USER_ID and IG_ACCESS_TOKEN must be set", and YouTube said "YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN must be set". I checked the POSTS.md fields offline against the publishers' own limits: the IG caption is 921 characters with 5 hashtags, and the YT title is 52 characters, with no `<` or `>` in the title or description. The 05:37 UTC GitHub Actions run does its own dry run before posting.
