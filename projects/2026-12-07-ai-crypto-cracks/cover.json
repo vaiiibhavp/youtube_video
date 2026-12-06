@@ -1,0 +1,10 @@
+{
+  "kicker": "Encryption",
+  "headline": ["AI found cracks", "in the padlock"],
+  "stat": "73%",
+  "statColor": "honey",
+  "statLabel": ["of human connections to Cloudflare", "already use post-quantum encryption"],
+  "chips": ["Not immediate", "Record now", "New locks"],
+  "source": "Source: Cloudflare, Dec 2026",
+  "tagline": ["Cracks in", "the maths.", "New locks coming."]
+}
