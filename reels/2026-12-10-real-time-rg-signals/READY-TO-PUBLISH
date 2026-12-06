@@ -1,0 +1,10 @@
+facts: PASS (4 claims in projects/2026-12-10-real-time-rg-signals/FACTS.md, each with >= 2 sources incl. the UK Gambling Commission's own statements; explainer values labelled example)
+duration: PASS (94.1 s; last word 92.7 s, tail 1.4 s)
+loudness: PASS (-15.6 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS (one regeneration for "16" heard as "60" in the verdict; all lines heard as written; Whisper 230 voice / 230 mix)
+stills review: PASS (one fix pass) + contact-sheet fix (scenes 6 and 8), rebuilt
+contact sheet: PASS
+cover: PASS ("16 min" from FACTS.md claim 1; inside 3:4 crop)
+posts: PASS (IG 946 chars, X 249 chars, YT title 55 chars, 18+ line on all three, no < or >)
+publish dry runs: NOT RUN HERE (IG/YT secrets not set in build env; Actions dry-runs before posting). NOTE: last Actions run reported IG secrets not set.

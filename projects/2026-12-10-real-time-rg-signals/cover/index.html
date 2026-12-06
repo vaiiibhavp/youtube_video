@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Night Glow Cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@800&family=JetBrains+Mono:wght@500&display=swap">
+<style>html,body{margin:0;background:#11143A}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Instagram Reel cover in the Night Glow look. Reads ../cover.json (kicker, headline[2], stat, statLabel[2], chips[3], source, tagline[3]).
+// Key content sits in y 280-1640 so the 3:4 profile-grid crop (y 240-1680) keeps it. Sets window.READY when drawn.
+(async function () {
+  const W = 1080, H = 1920, ctx = document.getElementById("c").getContext("2d");
+  const C = { n1: "#F5F2EA", n2: "#BEC2E0", n3: "#8A90BC", ink: "#151838", acc: "#FFB23E", glow: "rgba(255,178,62,0.55)", blue: "#5B7CFA", border: "rgba(255,255,255,0.14)", pastel: ["#8FB2FF", "#FF9A8B", "#7FE0B0", "#C3A6FF"] };
+  const head = (px) => `800 ${px}px "Inter Tight", Inter, Arial, sans-serif`, mono = (px) => `500 ${px}px "JetBrains Mono", monospace`, ui = (w, px) => `${w} ${px}px Inter, Arial, sans-serif`;
+  const J = window.COVER_JSON || await (await fetch("../cover.json")).json();
+  await document.fonts.load(head(80)); await document.fonts.load(mono(24)); await document.fonts.load(ui(700, 30)); await document.fonts.ready;
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const fit = (s, px, maxW, f = head) => { ctx.font = f(px); while (ctx.measureText(s).width > maxW && px > 30) { px -= 2; ctx.font = f(px); } return px; };
+  // night sky + stars
+  const g0 = ctx.createLinearGradient(0, 0, 0, H); g0.addColorStop(0, "#1C2158"); g0.addColorStop(0.55, "#121541"); g0.addColorStop(1, "#090B22");
+  ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
+  const g1 = ctx.createRadialGradient(540, 900, 0, 540, 900, 900); g1.addColorStop(0, "rgba(110,120,255,0.22)"); g1.addColorStop(1, "rgba(110,120,255,0)");
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+  for (let n = 1; n <= 90; n++) { const r = rnd(n * 9.1); ctx.fillStyle = r > 0.9 ? `rgba(255,178,62,${0.3 + 0.5 * rnd(n)})` : `rgba(220,225,255,${0.2 + 0.5 * rnd(n * 5.3)})`; ctx.beginPath(); ctx.arc(rnd(n * 3.1) * W, rnd(n * 7.7) * H, r > 0.9 ? 3 : 2, 0, 7); ctx.fill(); }
+  // badge (left) + 1-2-3 steps (right)
+  [[0, 0, C.blue], [26, 0, C.acc], [0, 26, C.blue], [26, 26, C.blue]].forEach(([dx, dy, c]) => { rr(60 + dx, 300 + dy, 22, 22, 5); ctx.fillStyle = c; ctx.fill(); });
+  ctx.font = ui(700, 30); ctx.fillStyle = C.n1; ctx.fillText(J.brand || "Inside iGaming Tech", 124, 338);
+  for (let i = 0; i < 3; i++) { const cx = W - 86 - (2 - i) * 64; ctx.beginPath(); ctx.arc(cx, 326, 26, 0, 7); ctx.fillStyle = C.acc; ctx.fill(); ctx.font = ui(700, 24); ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.fillText(String(i + 1), cx, 335); ctx.textAlign = "left"; }
+  // kicker status pill
+  const kick = (J.kicker || "").toUpperCase() + " EXPLAINED";
+  ctx.font = mono(24); ctx.letterSpacing = "2px"; const kw = ctx.measureText(kick).width + 76;
+  rr(60, 380, kw, 54, 27); ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.border; ctx.stroke();
+  ctx.beginPath(); ctx.arc(88, 407, 8, 0, 7); ctx.fillStyle = C.acc; ctx.fill();
+  ctx.fillStyle = C.n1; ctx.textBaseline = "middle"; ctx.fillText(kick, 108, 408); ctx.letterSpacing = "0px"; ctx.textBaseline = "alphabetic";
+  // headline: white + amber (glow)
+  ctx.letterSpacing = "-3px";
+  let px = Math.min(fit(J.headline[0], 112, W - 120), fit(J.headline[1], 112, W - 120));
+  ctx.font = head(px); ctx.fillStyle = C.n1; ctx.fillText(J.headline[0], 56, 560);
+  ctx.save(); ctx.shadowColor = C.glow; ctx.shadowBlur = 40; ctx.fillStyle = C.acc; ctx.fillText(J.headline[1], 56, 560 + px * 1.0); ctx.restore();
+  ctx.letterSpacing = "0px";
+  // hero stat: huge amber number with glow, white label
+  ctx.letterSpacing = "-6px"; const sp = fit(J.stat, 360, 900); ctx.font = head(sp); ctx.textAlign = "center";
+  ctx.save(); ctx.shadowColor = C.glow; ctx.shadowBlur = 70; ctx.fillStyle = J.statColor === "red" ? "#FF6B6B" : C.acc; ctx.fillText(J.stat, 540, 1060); ctx.restore(); ctx.letterSpacing = "0px";
+  ctx.font = ui(700, 42); ctx.fillStyle = C.n1; (J.statLabel || []).forEach((s, i) => ctx.fillText(s, 540, 1150 + i * 56));
+  ctx.font = mono(22); ctx.fillStyle = C.n3; ctx.letterSpacing = "2px"; ctx.fillText((J.source || "").toUpperCase(), 540, 1290); ctx.letterSpacing = "0px"; ctx.textAlign = "left";
+  // white pills with pastel dots
+  let x = 60; ctx.font = ui(700, 28);
+  (J.chips || []).forEach((s, i) => { const w = ctx.measureText(s).width + 90; if (x + w > W - 60) return; rr(x, 1340, w, 64, 32); ctx.fillStyle = "#fff"; ctx.fill(); ctx.beginPath(); ctx.arc(x + 32, 1372, 14, 0, 7); ctx.fillStyle = C.pastel[i % 4]; ctx.fill(); ctx.fillStyle = C.ink; ctx.textBaseline = "middle"; ctx.fillText(s, x + 58, 1373); ctx.textBaseline = "alphabetic"; x += w + 14; });
+  // tagline (loop line): white words, last one on an amber block
+  x = 60; ctx.font = ui(800, 40);
+  x = 40; (J.tagline || []).forEach((s, i) => { const last = i === J.tagline.length - 1, w = ctx.measureText(s).width + 40; if (last) { x += 8; rr(x, 1440, w, 72, 14); ctx.fillStyle = C.acc; ctx.fill(); } ctx.fillStyle = last ? C.ink : C.n1; ctx.textBaseline = "middle"; ctx.fillText(s, x + 20, 1477); ctx.textBaseline = "alphabetic"; x += ctx.measureText(s + " ").width; });
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

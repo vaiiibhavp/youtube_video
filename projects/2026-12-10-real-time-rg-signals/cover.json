@@ -1,0 +1,10 @@
+{
+  "kicker": "Real-time data",
+  "headline": ["16 minutes.", "No alert."],
+  "stat": "16 min",
+  "statColor": "honey",
+  "statLabel": ["for a new player to pass", "a £2,500 loss limit, unflagged"],
+  "chips": ["Events", "Latency", "Act fast"],
+  "source": "Source: UK Gambling Commission (Oct 2025)",
+  "tagline": ["16 minutes.", "Did anyone", "notice?"]
+}
