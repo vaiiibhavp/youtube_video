@@ -2,14 +2,19 @@
 # to the creator's own Instagram and YouTube, then commits the PUBLISHED-*.json records.
 # Runs in GitHub Actions, so it always sees this repo; no Claude session is involved.
 # Secrets (repo Settings → Secrets and variables → Actions): IG_USER_ID, IG_ACCESS_TOKEN,
-# YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. A platform without its secrets is skipped.
+# YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. A platform without its secrets is skipped
+# (and the run shows a warning so a skipped post isn't mistaken for a successful one).
 # Instagram fetches the video from the PUBLIC media repo (vaiiibhavp/Video) when MEDIA_REPO_TOKEN is set
 # (fine-grained token, Contents read/write on that repo only); otherwise it falls back to the resumable upload.
-# Schedule is UTC: 05:37 UTC = 11:07 IST (India, UTC+5:30). GitHub may start it a few minutes late.
+# Schedule is UTC: 05:37 UTC = 11:07 IST (India, UTC+5:30); 06:37 UTC = 12:07 IST is an automatic retry.
+# The retry only posts what is still missing: publish_ready.sh skips any platform that already has
+# a PUBLISHED-*.json record, and the concurrency group keeps two runs from overlapping.
+# GitHub may start either run a few minutes late.
 name: Publish ready reels
 on:
   schedule:
     - cron: "37 5 * * *"
+    - cron: "37 6 * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -50,6 +55,11 @@ jobs:
         run: |
           echo "### Publish results" >> "$GITHUB_STEP_SUMMARY"
           grep '^RESULT' publish.log | sed 's/^RESULT /- /' >> "$GITHUB_STEP_SUMMARY" || echo "- (no results; see log)" >> "$GITHUB_STEP_SUMMARY"
+          if grep -q 'secrets not set' publish.log; then
+            grep 'secrets not set' publish.log | sed 's/^RESULT //' | while read -r line; do echo "::warning title=Reel not posted::$line. Add the missing secrets in Settings → Secrets and variables → Actions."; done
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "> ⚠️ Some posts were skipped because secrets are missing. Add them in Settings → Secrets and variables → Actions." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Commit publish records
         if: always()
         run: |
