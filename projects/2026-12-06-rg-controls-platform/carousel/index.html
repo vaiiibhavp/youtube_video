@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RG Controls Carousel</title>
+<!-- Instagram carousel (1080x1350, 4:5) for the 2026-12-06 reel. Our own take on a cream "paper" list-carousel look:
+     dark-red cover, maroon serif numbered headlines, red brush strokes, hand-lettered card stacks drawn in CSS/SVG.
+     Render: node tools/carousel.mjs projects/2026-12-06-rg-controls-platform reels/2026-12-06-rg-controls-platform/carousel -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap">
+<style>
+  :root { --cream:#F5F0E6; --paper:#FBF8F2; --maroon:#6E0F14; --red:#D2232A; --ink:#2A1A1A; --soft:#6B5B57; --line:rgba(110,15,20,.18); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--cream); font-family: Inter, Arial, sans-serif; color: var(--ink); }
+  .slide::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(110,15,20,.035) 1px, transparent 1px); background-size: 6px 6px; pointer-events: none; }
+  /* footer: handle with rule (left), circled arrow (right) */
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .handle { display: flex; align-items: center; gap: 18px; font: 500 30px Inter; color: var(--maroon); }
+  .handle::before { content: ""; width: 70px; height: 2px; background: var(--maroon); }
+  .go { width: 74px; height: 74px; border: 3px solid var(--maroon); border-radius: 50%; display: grid; place-items: center; }
+  .count { font: 600 26px Inter; color: var(--soft); letter-spacing: 2px; }
+  /* headline */
+  h2 { position: absolute; left: 80px; top: 92px; font: 400 112px/0.92 "DM Serif Display", Georgia, serif; color: var(--maroon); letter-spacing: -2px; }
+  h2 .n { display: inline-block; margin-right: 10px; }
+  h2 .l2 { display: block; padding-left: 92px; }
+  .burst { position: absolute; }
+  .lede { position: absolute; left: 172px; top: 340px; width: 760px; font: 500 38px/1.32 Inter; color: var(--ink); }
+  .lede b { color: var(--red); font-weight: 800; }
+  .src { position: absolute; left: 172px; bottom: 150px; font: 500 22px Inter; color: var(--soft); letter-spacing: .5px; }
+  /* card stack */
+  .stack { position: absolute; left: 90px; top: 560px; width: 900px; height: 520px; }
+  .card { position: absolute; background: var(--paper); border-radius: 26px; box-shadow: 0 18px 40px rgba(60,20,10,.16), 0 2px 0 rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.05); }
+  .card.main { left: 0; top: 20px; width: 520px; height: 480px; transform: rotate(-3deg); padding: 44px 44px; z-index: 5; }
+  .card.s1 { left: 470px; top: 40px; width: 170px; height: 420px; transform: rotate(2deg); z-index: 4; }
+  .card.s2 { left: 610px; top: 52px; width: 160px; height: 400px; transform: rotate(3deg); z-index: 3; }
+  .card.s3 { left: 740px; top: 64px; width: 150px; height: 380px; transform: rotate(4deg); z-index: 2; }
+  .card .tag { position: absolute; top: 26px; left: 30px; font: 700 28px Kalam, cursive; color: var(--maroon); }
+  .card .tag::after { content: ""; display: block; width: 60px; height: 3px; background: var(--red); border-radius: 2px; margin-top: 2px; }
+  .card .ic { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+  .card .ar { position: absolute; bottom: 30px; right: 30px; }
+  .hand { font-family: Kalam, cursive; color: var(--ink); }
+  .ttl { font: 700 54px/1.02 Kalam, cursive; color: var(--ink); }
+  .ttl .red { color: var(--red); }
+  .hl { display: inline-block; background: var(--red); color: #fff; padding: 0 16px; border-radius: 10px; transform: rotate(-2deg); }
+  .yl { background: #FFD34D; padding: 0 10px; border-radius: 8px; }
+  ol.dots { list-style: none; margin-top: 22px; }
+  ol.dots li { display: flex; align-items: center; gap: 16px; font: 400 32px Kalam, cursive; color: var(--ink); margin: 8px 0; transform: rotate(-1deg); }
+  ol.dots li i { font-style: normal; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff; font: 700 18px Inter; display: grid; place-items: center; flex: none; }
+  .swipe { position: absolute; left: 44px; bottom: 34px; font: 400 28px Kalam, cursive; color: var(--maroon); }
+  /* cover */
+  .cover { background: radial-gradient(120% 90% at 70% 20%, #B3121A 0%, #7A0A10 45%, #3A0306 100%); color: #fff; }
+  .cover::before { background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); }
+  .badge { position: absolute; left: 80px; top: 80px; display: flex; align-items: center; gap: 16px; font: 700 32px Inter; }
+  .badge .sq { display: grid; grid-template-columns: 20px 20px; gap: 5px; }
+  .badge .sq span { width: 20px; height: 20px; border-radius: 5px; background: #fff; }
+  .badge .sq span:nth-child(2) { background: #FFB23E; }
+  .big { position: absolute; left: 70px; top: 180px; font: 900 400px/0.8 Inter; letter-spacing: -20px; color: #fff; text-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .ctitle { position: absolute; left: 80px; top: 560px; font: 900 118px/0.95 Inter; letter-spacing: -4px; }
+  .csub { position: absolute; left: 84px; top: 820px; font: 500 64px/1.05 Inter; letter-spacing: -1px; color: rgba(255,255,255,.88); }
+  .csub b { display: inline-block; font-weight: 900; color: #fff; border-bottom: 8px solid #FF3B3B; padding-bottom: 4px; }
+  .cstat { position: absolute; right: 80px; top: 330px; width: 380px; background: rgba(255,255,255,.96); color: var(--ink); border-radius: 28px; padding: 30px 34px; transform: rotate(3deg); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .cstat .v { font: 900 76px/1 Inter; color: var(--red); letter-spacing: -2px; }
+  .cstat .k { font: 600 26px/1.25 Inter; margin-top: 8px; }
+  .cstat .s { font: 500 19px Inter; color: var(--soft); margin-top: 12px; }
+  .cover .handle { color: #fff; } .cover .handle::before { background: #fff; }
+  .cover .handle::after { content: ""; width: 70px; height: 2px; background: #fff; }
+  .cover .foot { justify-content: center; }
+  .age { position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; font: 600 24px Inter; color: rgba(255,255,255,.7); letter-spacing: 1px; }
+  /* final */
+  .final h2 { top: 110px; }
+  .cta { position: absolute; left: 80px; right: 80px; top: 500px; background: var(--paper); border-radius: 30px; padding: 46px 50px; box-shadow: 0 18px 40px rgba(60,20,10,.14); }
+  .cta .row { display: flex; align-items: center; justify-content: space-between; font: 800 46px Inter; color: var(--ink); }
+  .tog { width: 120px; height: 64px; border-radius: 32px; background: #1FB57A; position: relative; }
+  .tog::after { content: ""; position: absolute; right: 7px; top: 7px; width: 50px; height: 50px; border-radius: 50%; background: #fff; }
+  .cta p { font: 500 32px/1.35 Inter; color: var(--soft); margin-top: 18px; }
+  .chips { position: absolute; left: 80px; right: 80px; top: 850px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .chip { font: 800 42px Inter; padding: 26px 42px; border-radius: 50px; background: var(--red); color: #fff; }
+  .chip.o { background: transparent; color: var(--maroon); border: 3px solid var(--maroon); }
+  .help { position: absolute; left: 80px; right: 80px; bottom: 160px; font: 500 24px/1.4 Inter; color: var(--soft); }
+</style>
+</head>
+<body>
+<!-- 1: cover -->
+<section class="slide cover">
+  <div class="badge"><div class="sq"><span></span><span></span><span></span><span></span></div>Inside iGaming Tech</div>
+  <div class="big">5</div>
+  <svg class="burst" style="left:330px;top:210px" width="200" height="200" viewBox="0 0 200 200"><g stroke="#FF3B3B" stroke-width="12" stroke-linecap="round" fill="none"><path d="M30 120 L110 40"/><path d="M60 150 L170 100"/><path d="M40 70 L80 20"/></g></svg>
+  <div class="cstat"><div class="v">614,738</div><div class="k">people on GAMSTOP Online</div><div class="s">Source: GAMSTOP, July 2026</div></div>
+  <div class="ctitle">Rules That<br>Lock Every</div>
+  <div class="csub">UK Gambling Site<br>After <b>One Sign-Up</b></div>
+  <svg style="position:absolute;left:640px;top:960px" width="220" height="140" viewBox="0 0 220 140"><path d="M10 30 C 60 130, 140 130, 190 60" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M160 50 L195 55 L185 90" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="age">18+ · EDUCATIONAL, NOT GAMBLING ADVICE</div>
+  <div class="foot"><div class="handle">@in_igaming_tech</div></div>
+</section>
+
+<!-- 2: one sign-up -->
+<section class="slide">
+  <h2><span class="n">1.</span>One Sign-Up,<span class="l2">Every Site</span></h2>
+  <svg class="burst" style="left:830px;top:120px" width="150" height="140" viewBox="0 0 150 140"><g stroke="#D2232A" stroke-width="9" stroke-linecap="round"><path d="M20 70 L130 30"/><path d="M30 100 L135 95"/><path d="M50 40 L95 5"/></g></svg>
+  <div class="lede">Since March 2020, every online operator licensed in Britain <b>must join GAMSTOP</b>. Sign up once and you're blocked from all of them.</div>
+  <div class="stack">
+    <div class="card main">
+      <div class="ttl"><span class="hl">GAMSTOP</span><br>One lock,<br><span class="red">every site.</span></div>
+      <ol class="dots"><li><i>01</i>Sign up once</li><li><i>02</i>All GB sites must join</li><li><i>03</i>Every site blocks you</li></ol>
+    </div>
+    <div class="card s1"><div class="tag">Site A</div><div class="ic">LOCK</div><div class="ar">ARROW</div></div>
+    <div class="card s2"><div class="tag">Site B</div><div class="ic">LOCK</div><div class="ar">ARROW</div></div>
+    <div class="card s3"><div class="tag">Site C</div><div class="ic">LOCK</div><div class="ar">ARROW</div></div>
+  </div>
+  <div class="src">Source: CMS Law-Now; Gambling Commission (LCCP SR 3.5.5). Site names are examples.</div>
+  <div class="foot"><div class="handle">@in_igaming_tech</div><div class="count">2 / 7</div><div class="go">GO</div></div>
+</section>
+
+<!-- 3: self-exclusion check -->
+<section class="slide">
+  <h2><span class="n">2.</span>The Lock Is<span class="l2">Checked Daily</span></h2>
+  <svg class="burst" style="left:900px;top:240px" width="130" height="130" viewBox="0 0 150 140"><g stroke="#D2232A" stroke-width="9" stroke-linecap="round"><path d="M20 70 L130 30"/><path d="M30 100 L135 95"/><path d="M50 40 L95 5"/></g></svg>
+  <div class="lede">Sites check GAMSTOP when you sign up, <b>every time you log in</b>, and re-check every customer at least every 24 hours.</div>
+  <div class="stack">
+    <div class="card main">
+      <div class="ttl">When does<br>the site <span class="yl">check?</span></div>
+      <ol class="dots"><li><i>01</i>At sign-up</li><li><i>02</i>At every log-in</li><li><i>03</i>Everyone, every 24 h</li></ol>
+      <div class="swipe">Swipe →</div>
+    </div>
+    <div class="card s1"><div class="tag">Sign-up</div><div class="ic">CHECK</div><div class="ar">ARROW</div></div>
+    <div class="card s2"><div class="tag">Log-in</div><div class="ic">CHECK</div><div class="ar">ARROW</div></div>
+    <div class="card s3"><div class="tag">24 h</div><div class="ic">CLOCK</div><div class="ar">ARROW</div></div>
+  </div>
+  <div class="src">Source: GAMSTOP; Gambling Commission.</div>
+  <div class="foot"><div class="handle">@in_igaming_tech</div><div class="count">3 / 7</div><div class="go">GO</div></div>
+</section>
+
+<!-- 4: limits -->
+<section class="slide">
+  <h2><span class="n">3.</span>Limits Come<span class="l2">First</span></h2>
+  <svg class="burst" style="left:900px;top:250px" width="150" height="140" viewBox="0 0 150 140"><g stroke="#D2232A" stroke-width="9" stroke-linecap="round"><path d="M20 70 L130 30"/><path d="M30 100 L135 95"/><path d="M50 40 L95 5"/></g></svg>
+  <div class="lede">Since 31 Oct 2025, British sites must <b>prompt you to set a limit</b> before your first deposit.</div>
+  <div class="stack">
+    <div class="card main">
+      <div class="ttl">Change your<br><span class="red">limit</span></div>
+      <ol class="dots"><li><i>↓</i>Lower it: instant</li><li><i>↑</i>Raise it: wait 24 h</li><li><i>✓</i>…then confirm again</li></ol>
+      <div class="swipe">Swipe →</div>
+    </div>
+    <div class="card s1"><div class="tag">Lower</div><div class="ic">DOWN</div><div class="ar">ARROW</div></div>
+    <div class="card s2"><div class="tag">Raise</div><div class="ic">CLOCK</div><div class="ar">ARROW</div></div>
+    <div class="card s3"><div class="tag">Confirm</div><div class="ic">CHECK</div><div class="ar">ARROW</div></div>
+  </div>
+  <div class="src">Source: Gambling Commission (Feb 2025; RTS 12); Bird &amp; Bird.</div>
+  <div class="foot"><div class="handle">@in_igaming_tech</div><div class="count">4 / 7</div><div class="go">GO</div></div>
+</section>
+
+<!-- 5: deposit limit = money in -->
+<section class="slide">
+  <h2><span class="n">4.</span>A Deposit Limit<span class="l2">Means Deposits</span></h2>
+  <div class="lede">Since the end of September 2026, a "deposit limit" counts <b>only what you pay in</b>. Hit it, and the cashier says no until the period ends.</div>
+  <div class="stack">
+    <div class="card main">
+      <div class="ttl">Cashier<br><span class="hl">Limit reached</span></div>
+      <ol class="dots"><li><i>£</i>Limit: £100 / week</li><li><i>+</i>Paid in: £100</li><li><i>✕</i>Next deposit: blocked</li></ol>
+      <div class="swipe">Amounts are examples</div>
+    </div>
+    <div class="card s1"><div class="tag">Week</div><div class="ic">CARD</div><div class="ar">ARROW</div></div>
+    <div class="card s2"><div class="tag">Paid in</div><div class="ic">BAR</div><div class="ar">ARROW</div></div>
+    <div class="card s3"><div class="tag">Blocked</div><div class="ic">X</div><div class="ar">ARROW</div></div>
+  </div>
+  <div class="src">Source: Gambling Commission RTS 12B (gross deposit limits).</div>
+  <div class="foot"><div class="handle">@in_igaming_tech</div><div class="count">5 / 7</div><div class="go">GO</div></div>
+</section>
+
+<!-- 6: harm signals -->
+<section class="slide">
+  <h2><span class="n">5.</span>Someone Watches<span class="l2">the Signals</span></h2>
+  <div class="lede">Operators must monitor <b>spend, time and patterns</b>, and flag risk quickly for a person to act on.</div>
+  <div class="stack">
+    <div class="card main">
+      <div class="ttl">Harm<br><span class="red">signals</span></div>
+      <ol class="dots"><li><i>01</i>How much you spend</li><li><i>02</i>How long you play</li><li><i>03</i>Patterns that change</li></ol>
+      <div class="swipe">Swipe →</div>
+    </div>
+    <div class="card s1"><div class="tag">Spend</div><div class="ic">BAR</div><div class="ar">ARROW</div></div>
+    <div class="card s2"><div class="tag">Time</div><div class="ic">CLOCK</div><div class="ar">ARROW</div></div>
+    <div class="card s3"><div class="tag">Flag</div><div class="ic">WARN</div><div class="ar">ARROW</div></div>
+  </div>
+  <div class="src">Source: Gambling Commission, LCCP SR 3.4.3 (customer interaction).</div>
+  <div class="foot"><div class="handle">@in_igaming_tech</div><div class="count">6 / 7</div><div class="go">GO</div></div>
+</section>
+
+<!-- 7: takeaway + CTA -->
+<section class="slide final">
+  <h2>One Sign-Up.<span class="l2" style="padding-left:0;color:var(--red)">Every Site Locked.</span></h2>
+  <div class="lede" style="left:80px;top:360px;width:900px">600,000+ locks only hold because every site checks them, every day.</div>
+  <div class="cta">
+    <div class="row">Deposit limit <div class="tog"></div></div>
+    <p>Gambling online? Set your limit <b style="color:var(--ink)">before</b> you play, not mid-session.</p>
+  </div>
+  <div class="chips">
+    <div class="chip">🔖 Save this before your next deposit</div>
+    <div class="chip o">↗ Send it to a friend who bets</div>
+  </div>
+  <div class="help">18+ · Educational, not gambling advice. Need support in the UK? GamCare and the National Gambling Helpline are free.</div>
+  <div class="foot"><div class="handle">Follow @in_igaming_tech for one of these every day</div><div class="go">GO</div></div>
+</section>
+
+<script>
+// drawn icons (no images): replace placeholders with inline SVG line art
+const S = (p, w = 120) => `<svg width="${w}" height="${w}" viewBox="0 0 120 120" fill="none" stroke="#2A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const RED = 'stroke="#D2232A"';
+const ICON = {
+  LOCK: S(`<path d="M38 56 V40 a22 22 0 0 1 44 0 V56"/><rect x="28" y="56" width="64" height="48" rx="10" fill="#FBF8F2"/><circle cx="60" cy="78" r="6" fill="#D2232A" stroke="#D2232A"/>`, 100),
+  CHECK: S(`<circle cx="60" cy="60" r="40"/><path ${RED} stroke-width="9" d="M40 62 L55 77 L82 46"/>`, 100),
+  CLOCK: S(`<circle cx="60" cy="60" r="40"/><path d="M60 34 V60 L78 72" ${RED}/>`, 100),
+  DOWN: S(`<path d="M60 20 V96" ${RED} stroke-width="9"/><path d="M34 72 L60 98 L86 72" ${RED} stroke-width="9"/>`, 100),
+  CARD: S(`<rect x="18" y="32" width="84" height="56" rx="8"/><path d="M18 50 H102"/><path d="M30 74 H54" ${RED}/>`, 100),
+  BAR: S(`<path d="M20 100 H104"/><rect x="28" y="66" width="16" height="34"/><rect x="54" y="48" width="16" height="52"/><rect x="80" y="26" width="16" height="74" ${RED}/>`, 100),
+  X: S(`<circle cx="60" cy="60" r="40"/><path ${RED} stroke-width="9" d="M44 44 L76 76 M76 44 L44 76"/>`, 100),
+  WARN: S(`<path d="M60 18 L104 98 H16 Z"/><path d="M60 50 V72" ${RED} stroke-width="8"/><circle cx="60" cy="86" r="4" fill="#D2232A" stroke="#D2232A"/>`, 100),
+  ARROW: `<svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="#6E0F14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 H38 M26 4 L39 15 L26 26"/></svg>`,
+  GO: `<svg width="36" height="28" viewBox="0 0 44 30" fill="none" stroke="#6E0F14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 H38 M26 4 L39 15 L26 26"/></svg>`
+};
+document.querySelectorAll(".ic,.ar,.go").forEach((el) => { const k = el.textContent.trim(); if (ICON[k]) el.innerHTML = ICON[k]; });
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { window.READY = true; });
+</script>
+</body>
+</html>
