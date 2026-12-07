@@ -1,0 +1,10 @@
+{
+  "kicker": "Prediction markets",
+  "headline": ["€5m fine.", "4-year ban."],
+  "stat": "€5m",
+  "statColor": "honey",
+  "statLabel": ["Spain's fine on Kalshi", "for unlicensed gambling"],
+  "chips": ["Contract", "Licence", "Ban"],
+  "source": "Source: DGOJ (Spain), 4 Dec 2026",
+  "tagline": ["€5 million.", "Was it", "a bet?"]
+}
