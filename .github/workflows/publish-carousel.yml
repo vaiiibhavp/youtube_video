@@ -1,0 +1,47 @@
+# Manual: post one carousel (reels/<name>/carousel) to the creator's own Instagram account.
+# Actions tab → "Publish carousel" → Run workflow → enter the reel name (e.g. 2026-12-06-rg-controls-platform).
+# Uses the same secrets as the reel publisher (IG_USER_ID, IG_ACCESS_TOKEN). Dry-runs first, then publishes,
+# then commits reels/<name>/carousel/PUBLISHED-instagram.json. Refuses to post the same carousel twice.
+name: Publish carousel
+on:
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: "Reel folder name under reels/ (its carousel/ subfolder is posted)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Publish
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          REEL: ${{ inputs.reel }}
+        run: |
+          case "$REEL" in *[!A-Za-z0-9-]*|"") echo "bad reel name"; exit 1;; esac
+          if [ -z "$IG_USER_ID" ] || [ -z "$IG_ACCESS_TOKEN" ]; then echo "::error title=IG secrets not set::Add IG_USER_ID and IG_ACCESS_TOKEN in Settings → Secrets and variables → Actions."; exit 1; fi
+          node tools/publish_instagram_carousel.mjs "reels/$REEL/carousel"
+          node tools/publish_instagram_carousel.mjs "reels/$REEL/carousel" --publish | tee publish.log
+          grep '^published:' publish.log | sed 's/^/### /' >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Commit publish record
+        if: always()
+        env:
+          REEL: ${{ inputs.reel }}
+        run: |
+          git add "reels/$REEL/carousel/PUBLISHED-instagram.json" 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git -c user.name="reel-publisher" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "published: $REEL carousel"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
