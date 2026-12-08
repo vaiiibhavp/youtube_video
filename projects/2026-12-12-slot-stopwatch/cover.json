@@ -1,0 +1,10 @@
+{
+  "kicker": "Game integration",
+  "headline": ["Slot too fast.", "Timed by hand."],
+  "stat": "1.97s",
+  "statColor": "honey",
+  "statLabel": ["between spins on one UK slot", "(legal minimum: 2.5 s)"],
+  "chips": ["Contract", "Version lock", "Live alerts"],
+  "source": "Source: UK Gambling Commission, 25 Jun 2026",
+  "tagline": ["1.97 seconds.", "Who was", "timing it?"]
+}
