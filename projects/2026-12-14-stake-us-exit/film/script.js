@@ -21,10 +21,10 @@ window.WORDS = null;
 window.SAY = [
   [/December 11/g, "December eleventh"],
   [/\$360 million/g, "three hundred sixty million dollars"],
-  [/Stake\.US/g, "Stake U.S."],
-  [/\bUS\b/g, "U.S."],
+  [/Stake\.US/g, "Stake's United States site"],
+  [/\bUS\b/g, "United States"],
   [/24-hour/g, "twenty-four hour"],
   [/\b16 months/g, "sixteen months"],
   [/real-money/g, "real money"],
-  [/Stake Cash/g, "Stake ... Cash"]
+  [/Stake Cash/g, "[Stake Cash](/stˈeɪkʰ kʰˈæʃ/)"]   // phonemes: a crisp k, so it isn't heard as "state cash"
 ];

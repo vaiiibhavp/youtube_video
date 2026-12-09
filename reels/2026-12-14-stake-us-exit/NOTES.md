@@ -1,10 +1,10 @@
 # NOTES — 2026-12-14-stake-us-exit
 
-**Title idea:** "Stake shuts its US door." Stake.US stops new sign-ups on 11 Dec, and here's the sweepstakes model and the lawsuits behind it, in about 79 seconds.
+**Title idea:** "Stake shuts its US door." Stake.US stops new sign-ups on 11 Dec, and here's the sweepstakes model and the lawsuits behind it, in about 79 seconds (rebuilt 9 Dec with the voice fixes).
 
 **Market: US (sweepstakes casinos; Utah, Texas, Oklahoma, Mississippi, Arkansas)**
 
-**File:** `reels/2026-12-14-stake-us-exit/2026-12-14-stake-us-exit.mp4`. It is 1080×1920 at 30 fps and 79.5 s long. The last word ends at 78.2 s, so the tail is 1.3 s. Integrated loudness is −15.6 LUFS, and `blackdetect` found no black frames. Whisper (small.en) recovered 176 words from the final mix and 169 from the voice alone. The contact sheet is `contact-sheet.jpg`, and the cover is `cover.png` + `cover-grid-3x4.png`. The post copy is in `POSTS.md`.
+**File:** `reels/2026-12-14-stake-us-exit/2026-12-14-stake-us-exit.mp4`. It is 1080×1920 at 30 fps and 78.7 s long. The last word ends at 77.4 s, so the tail is 1.3 s. Integrated loudness is −15.7 LUFS, and `blackdetect` found no black frames. Whisper (small.en) recovered 177 words from the final mix and 177 from the voice alone, with "Stake Cash" heard all 3 times. The contact sheet is `contact-sheet.jpg`, and the cover is `cover.png` + `cover-grid-3x4.png`. The post copy is in `POSTS.md`.
 
 **Topic source:** **requested by the creator** on 9 Dec, with the Investing.com/Bloomberg link. It's dated 14 Dec because 8–13 Dec are taken.
 
@@ -26,20 +26,19 @@
 13. Playing on a sweeps site? Check your state's rules, and *send* this to a friend with Stake Cash.
 14. Stake's US door closes December *11.*
 
-The voice is am_fenrir at 0.95×, TTS_LEAD 0.25. SAY rules: "December eleventh", "three hundred sixty million dollars", "Stake U.S.", "twenty-four hour", "sixteen months", and "Stake ... Cash", because without the pause Kokoro's "Stake Cash" is heard as "state cash".
+The voice is am_fenrir at 0.95×, TTS_LEAD 0.25. SAY rules: "December eleventh", "three hundred sixty million dollars", "twenty-four hour", "sixteen months". Per the creator's 9 Dec feedback, **US is spoken as "United States"** (Stake.US is "Stake's United States site"), and **"Stake Cash" is one smooth phrase** with no pause. It uses a new inline phoneme override in `tools/tts.py`: `[Stake Cash](/stˈeɪkʰ kʰˈæʃ/)`, an aspirated k so it isn't heard as "state cash".
 
-**Voice check:** three regenerations.
-- "Stake Cash" was heard as "state cash". "Stake-Cash" didn't fix it reliably; "Stake ... Cash" (a short pause) is heard correctly every time.
-- The loop line "Stake's US door. Closing…" was heard as "DORG", so I rewrote it as one sentence.
-- "Utah sued" was heard as "Utah Suit", so it's now "Utah filed suit".
-- The hook was shortened twice for timing (see below).
+**Voice check:**
+- "Stake Cash" was heard as "state cash", because Kokoro blurs the k into the c. Test spellings ("Steak Cash", "Stake Kash", lowercase, a comma) all failed. A pause ("Stake ... Cash") worked, but the creator didn't want it (`tts.py` splits sentences at full stops and inserts a breath). Phonemes with aspirated `kʰ` are heard as "Stake Cash" in all three lines, with no pause and no extra length.
+- "U.S." sounded unclear, so it's now "United States".
+- The loop line was rewritten as one sentence, and "Utah sued" became "Utah filed suit".
 
 ### Hook check
 - **Candidates:**
   1. *Curiosity / stake:* "Stake shuts its US door. New sign-ups stop December 11." ← **chosen**
   2. *Shock number:* "Up to $360 million in streamer deals. Now they're ending."
   3. *Direct you-stake:* "Got Stake Cash? The US door closes December 11."
-- **Chosen:** #1. The first sentence is "Stake shuts its US door." (5 words). It ends at **2.35 s**, slightly over the 2 s target: Kokoro reads "U.S." slowly, and two rewrites brought it down from 4.6 s. The full hook ends at 4.6 s. It opens the loop "why?", which the turn answers (Utah's 24-hour-casino allegation, four lawsuits) and the verdict closes.
+- **Chosen:** #1. The first sentence is "Stake shuts its US door." (5 words). Spoken "Stake shuts its United States door.", it ends at **2.03 s** (two rewrites brought it down from 4.6 s). The full hook ends at 4.6 s. It opens the loop "why?", which the turn answers (Utah's 24-hour-casino allegation, four lawsuits) and the verdict closes.
 - **Frame 0:** the headline "STAKE SHUTS / ITS US DOOR." and a stake.us sign-up card with a red "DEC 11 · NEW SIGN-UPS STOP" seal are on screen, with the host popping in with surprise ticks at 0.15 s.
 
 ### Ending check

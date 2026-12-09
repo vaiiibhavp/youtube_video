@@ -32,12 +32,31 @@ lines = [r["text"] if isinstance(r, dict) else r for r in raw]
 pauses = [r.get("pause", 0) if isinstance(r, dict) else 0 for r in raw]
 k = Kokoro(f"{MODELS}/kokoro-v1.0.onnx", f"{MODELS}/voices-v1.0.bin")
 
+# Inline pronunciation override, for words the model blurs: "[Stake Cash](/stˈeɪkʰ kʰˈæʃ/)"
+# The bracketed text is shown nowhere; its phonemes (between the slashes) are spoken as written, with no pause.
+PH = re.compile(r"\[([^\]]+)\]\(/([^/]+)/\)")
+
+
+def speak(sent):
+    if not PH.search(sent):
+        return k.create(sent, voice=voice, speed=speed, lang="en-us")
+    out, last = [], 0
+    for m in PH.finditer(sent):
+        if sent[last:m.start()].strip():
+            out.append(k.tokenizer.phonemize(sent[last:m.start()], "en-us"))
+        out.append(m.group(2))
+        last = m.end()
+    if sent[last:].strip():
+        out.append(k.tokenizer.phonemize(sent[last:], "en-us"))
+    return k.create(" ".join(o.strip() for o in out), voice=voice, speed=speed, is_phonemes=True)
+
+
 parts, layout, t, sr = [], [], LEAD, 24000
 for i, text in enumerate(lines):
     t += pauses[i]
     pieces = []
     for sent in [s for s in re.split(r"(?<=[.?!:])\s+", text) if s.strip()]:
-        a, sr = k.create(sent, voice=voice, speed=speed, lang="en-us")
+        a, sr = speak(sent)
         idx = np.where(np.abs(a) > 0.01)[0]  # trim near-silence so timing is tight
         if len(idx):
             a = a[max(0, idx[0] - int(0.03 * sr)): idx[-1] + int(0.08 * sr)]
