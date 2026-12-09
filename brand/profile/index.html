@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile picture</title>
+<style>html,body{margin:0;background:#E7E1D6}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script src="host.js"></script>
+<script src="lottie-mini.js"></script>
+<script>
+// Square profile picture (1080x1080) of the channel host in the paper-cut look. ?v=1|2|3 picks the background.
+// Everything important sits inside the centred circle (Instagram/YouTube crop the avatar to a circle).
+(function () {
+  const W = 1080, ctx = document.getElementById("c").getContext("2d");
+  const v = +(new URLSearchParams(location.search).get("v") || 1);
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const shadow = (on, k = 1) => { if (on) { ctx.shadowColor = "rgba(45,22,10,0.32)"; ctx.shadowBlur = 16 * k; ctx.shadowOffsetY = 8 * k; ctx.shadowOffsetX = 3 * k; } else ctx.shadowColor = "transparent"; };
+  // paper grain
+  const g = document.createElement("canvas"); g.width = g.height = 256;
+  const gx = g.getContext("2d"), img = gx.createImageData(256, 256);
+  for (let i = 0; i < img.data.length; i += 4) { const c = 128 + (rnd(i * 0.37) - 0.5) * 230; img.data[i] = img.data[i + 1] = img.data[i + 2] = c; img.data[i + 3] = 255; }
+  gx.putImageData(img, 0, 0);
+  const GRAIN = ctx.createPattern(g, "repeat");
+  const grain = (a) => { ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = "overlay"; ctx.fillStyle = GRAIN; ctx.fillRect(0, 0, W, W); ctx.restore(); };
+
+  // backgrounds
+  if (v === 2) {
+    const r = ctx.createRadialGradient(540, 470, 40, 540, 540, 760);
+    r.addColorStop(0, "#D27A57"); r.addColorStop(0.5, "#A44E35"); r.addColorStop(1, "#2A140F");
+    ctx.fillStyle = r; ctx.fillRect(0, 0, W, W);
+  } else {
+    ctx.fillStyle = "#E7E1D6"; ctx.fillRect(0, 0, W, W);
+    // a torn paper disc behind the head: amber (v1) or red (v3)
+    ctx.beginPath();
+    for (let i = 0; i <= 90; i++) { const a = (i / 90) * Math.PI * 2, r = 395 + (rnd(i * 3.7 + v) - 0.5) * 22; ctx.lineTo(540 + Math.cos(a) * r, 470 + Math.sin(a) * r); }
+    ctx.closePath(); shadow(true, 1.4); ctx.fillStyle = v === 3 ? "#D9472B" : "#F2A23A"; ctx.fill(); shadow(false);
+  }
+  grain(0.16);
+
+  // red "surprise" ticks around the head (v1, v2), a "?" pop (v3)
+  const L = LottieMini(window.HOST_LOTTIE);
+  const S = 4.5, HC = [194, 105], FOOT = [194, 242];
+  const ox = 540 - FOOT[0] * S, oy = 1090 - FOOT[1] * S;
+  const hx0 = ox + HC[0] * S, hy0 = oy + HC[1] * S;
+  if (v !== 3) {
+    for (let i = 0; i < 8; i++) {
+      const a = -Math.PI / 2 + (i - 3.5) * 0.36 + (i > 3 ? 0.3 : -0.3), r0 = 330, r1 = 390;
+      ctx.save(); ctx.translate(hx0 + Math.cos(a) * (r0 + r1) / 2, hy0 + Math.sin(a) * (r0 + r1) / 2); ctx.rotate(a);
+      ctx.beginPath(); ctx.roundRect(-(r1 - r0) / 2, -8, r1 - r0, 16, 6); shadow(true, 0.4); ctx.fillStyle = v === 2 ? "#FFD21F" : "#D9472B"; ctx.fill(); shadow(false);
+      ctx.restore();
+    }
+  }
+  // host
+  const hc = document.createElement("canvas"); hc.width = Math.ceil(L.w * S); hc.height = Math.ceil(L.h * S);
+  const hx = hc.getContext("2d"); hx.scale(S, S);
+  L.draw(hx, v === 3 ? 95 : 300, { hide: v === 3 ? [] : ["?"], font: "700 40px Arial" });
+  hx.setTransform(1, 0, 0, 1, 0, 0); hx.globalCompositeOperation = "source-atop"; hx.globalAlpha = 0.12; hx.fillStyle = hx.createPattern(g, "repeat"); hx.fillRect(0, 0, hc.width, hc.height);
+  ctx.save(); shadow(true, 2); ctx.drawImage(hc, ox, oy); ctx.restore();
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
