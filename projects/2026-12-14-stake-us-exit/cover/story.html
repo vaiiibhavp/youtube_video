@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stake story</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&display=swap">
+<style>html,body{margin:0;background:#E7E1D6}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../film/host.js"></script>
+<script src="../film/lottie-mini.js"></script>
+<script>
+// Instagram Story (1080x1920) for the 2026-12-14 Stake.US reel, in the paper-cut look.
+// Story UI covers ~y 0-250 and ~y 1580-1920, so key content sits in y 260-1560, with an empty slot (y ~1180-1300) for the link sticker.
+(async function () {
+  const W = 1080, H = 1920, ctx = document.getElementById("c").getContext("2d");
+  const C = { cream: "#E7E1D6", creamDk: "#CBC3B6", card: "#FAF6EE", ink: "#1E1A18", ink2: "#5B534C", red: "#D9472B", yellow: "#FFD21F", amber: "#F2A23A" };
+  const T = (px) => `400 ${px}px Anton, Impact, sans-serif`, U = (w, px) => `${w} ${px}px Fredoka, Arial, sans-serif`;
+  for (const f of [T(100), U(500, 30), U(600, 30), U(700, 30)]) await document.fonts.load(f);
+  await document.fonts.ready;
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const shadow = (on, k = 1) => { if (on) { ctx.shadowColor = "rgba(45,22,10,0.32)"; ctx.shadowBlur = 14 * k; ctx.shadowOffsetY = 7 * k; ctx.shadowOffsetX = 2 * k; } else ctx.shadowColor = "transparent"; };
+  const poly = (p) => { ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
+  function strip(s, cx, cy, px, color, bg, rot, w8 = 700) {
+    ctx.save(); ctx.font = U(w8, px); const w = ctx.measureText(s).width + px * 0.5, h = px * 1.22;
+    ctx.translate(cx, cy); ctx.rotate(rot); shadow(true, 0.6); ctx.fillStyle = bg; ctx.fillRect(-w / 2, -h / 2, w, h); shadow(false);
+    ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, 0, px * 0.06); ctx.restore(); return w;
+  }
+  function title(s, x, y, px, fill, maxW = 960) {
+    ctx.save(); ctx.font = T(px); while (ctx.measureText(s).width > maxW && px > 40) { px -= 2; ctx.font = T(px); }
+    ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+    ctx.lineWidth = px * 0.15; ctx.strokeStyle = "#141010"; ctx.strokeText(s, x, y); ctx.shadowColor = "transparent"; ctx.fillStyle = fill; ctx.fillText(s, x, y); ctx.restore();
+  }
+  // paper background with torn side strips + grain
+  ctx.fillStyle = C.creamDk; ctx.fillRect(0, 0, W, H);
+  const L1 = [], R1 = []; for (let i = 0; i <= 60; i++) { L1.push([60 + (rnd(i * 1.7 + 11) - 0.5) * 30, H * i / 60]); R1.push([W - 60 + (rnd(i * 2.3 + 23) - 0.5) * 30, H * (60 - i) / 60]); }
+  poly([...L1, ...R1]); shadow(true); ctx.fillStyle = C.cream; ctx.fill(); shadow(false);
+  const g = document.createElement("canvas"); g.width = g.height = 256; const gx = g.getContext("2d"), img = gx.createImageData(256, 256);
+  for (let i = 0; i < img.data.length; i += 4) { const c = 128 + (rnd(i * 0.37) - 0.5) * 230; img.data[i] = img.data[i + 1] = img.data[i + 2] = c; img.data[i + 3] = 255; }
+  gx.putImageData(img, 0, 0);
+  ctx.save(); ctx.globalAlpha = 0.16; ctx.globalCompositeOperation = "overlay"; ctx.fillStyle = ctx.createPattern(g, "repeat"); ctx.fillRect(0, 0, W, H); ctx.restore();
+
+  // top: kicker + NEW REEL tag
+  strip("NEW REEL", 300, 300, 34, C.ink, C.yellow, -0.03);
+  strip("SWEEPSTAKES · US", 690, 302, 30, "#FFFFFF", C.red, 0.02);
+  // headline
+  title("STAKE SHUTS", 540, 500, 170, "#FFFFFF");
+  title("ITS US DOOR", 540, 680, 170, C.yellow);
+  // seal
+  ctx.save(); ctx.translate(540, 880); ctx.rotate(-0.06);
+  ctx.beginPath(); for (let i = 0; i < 32; i++) { const a = (i / 32) * Math.PI * 2, r = i % 2 ? 120 : 108; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath();
+  shadow(true, 1.2); ctx.fillStyle = C.red; ctx.fill(); shadow(false);
+  ctx.beginPath(); ctx.arc(0, 0, 94, 0, 7); ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.stroke();
+  ctx.font = T(70); ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.lineWidth = 10; ctx.strokeStyle = "#141010"; ctx.strokeText("DEC 11", 0, 25); ctx.fillStyle = "#FFFFFF"; ctx.fillText("DEC 11", 0, 25);
+  ctx.restore();
+  strip("New sign-ups stop, Bloomberg reports", 540, 1050, 38, C.ink, C.card, -0.012);
+  // tags
+  ctx.font = U(700, 32); const tags = [["Utah lawsuit", "#FFFFFF", C.red], ["Stake Cash", C.ink, C.card], ["5 states blocked", C.ink, C.card]];
+  const ws = tags.map(([s]) => ctx.measureText(s).width + 16 + 20); let x = 540 - (ws.reduce((a, b) => a + b, 0) + 20 * 2) / 2;
+  tags.forEach(([s, c, b], i) => { strip(s, x + ws[i] / 2, 1140, 32, c, b, (rnd(i * 5) - 0.5) * 0.06); x += ws[i] + 20; });
+  // link-sticker slot (empty paper card with a dashed outline) — place the Instagram link/"See reel" sticker here
+  ctx.save(); ctx.setLineDash([14, 12]); ctx.lineWidth = 4; ctx.strokeStyle = "rgba(91,83,76,0.45)"; ctx.beginPath(); ctx.roundRect(290, 1205, 500, 110, 26); ctx.stroke(); ctx.restore();
+  ctx.font = U(600, 28); ctx.fillStyle = "rgba(91,83,76,0.7)"; ctx.textAlign = "center"; ctx.fillText("watch the reel ↓", 540, 1270);
+  // host, bottom centre, with surprise ticks
+  const L = LottieMini(window.HOST_LOTTIE), S = 2.6, ox = 540 - 194 * S, oy = 1935 - 242 * S, hy0 = oy + 105 * S;
+  for (let i = 0; i < 8; i++) {
+    const a = -Math.PI / 2 + (i - 3.5) * 0.36 + (i > 3 ? 0.3 : -0.3), r0 = 195, r1 = 238;
+    ctx.save(); ctx.translate(540 + Math.cos(a) * (r0 + r1) / 2, hy0 + Math.sin(a) * (r0 + r1) / 2); ctx.rotate(a);
+    ctx.beginPath(); ctx.roundRect(-(r1 - r0) / 2, -7, r1 - r0, 14, 5); ctx.fillStyle = C.red; ctx.fill(); ctx.restore();
+  }
+  const hc = document.createElement("canvas"); hc.width = Math.ceil(L.w * S); hc.height = Math.ceil(L.h * S);
+  const hx = hc.getContext("2d"); hx.scale(S, S); L.draw(hx, 300, { hide: ["?"] });
+  ctx.save(); shadow(true, 1.8); ctx.drawImage(hc, ox, oy); ctx.restore();
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
