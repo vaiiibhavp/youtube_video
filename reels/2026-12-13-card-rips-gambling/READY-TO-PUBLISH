@@ -1,0 +1,11 @@
+facts: PASS (8 claims in projects/2026-12-13-card-rips-gambling/FACTS.md, each with >= 2 sources; example values labelled)
+duration: PASS (92.7 s; last word 91.4 s, tail 1.3 s)
+loudness: PASS (-15.6 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS (all numbers heard as written; Whisper 211 mix / 211 voice)
+hook: PASS (first sentence "A $1 card pack." ends at 1.58 s; hook on screen at frame 0)
+stills review: PASS (one fix pass)
+contact sheet: PASS
+cover: PASS ("100%" from FACTS.md claim 6; inside 3:4 crop)
+posts: PASS (IG caption 951 chars, X main post < 280 chars, YT title 41 chars, 18+ line on all three, no < or >)
+publish dry runs: NOT RUN HERE (IG/YT secrets not set in build env; Actions dry-runs before posting)
