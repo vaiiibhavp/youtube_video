@@ -1,0 +1,11 @@
+facts: PASS (9 claims in projects/2026-12-14-stake-us-exit/FACTS.md, each with >= 2 sources incl. the Utah AG's own release; Bloomberg-sourced items attributed "Bloomberg reports")
+duration: PASS (79.5 s; last word 78.2 s, tail 1.3 s)
+loudness: PASS (-15.6 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS ("Stake Cash" fixed with SAY; Whisper 176 mix / 169 voice)
+hook: NOTE (first sentence ends at 2.35 s, slightly over the 2 s target; on screen at frame 0)
+stills review: PASS (one fix pass)
+contact sheet: PASS
+cover: PASS (Dec 11 from FACTS.md claim 1; inside 3:4 crop)
+posts: PASS (IG caption 988 chars, X main post < 280 chars, YT title 42 chars, 18+ line on all three, no < or >)
+publish dry runs: NOT RUN HERE (IG/YT secrets not set in this session; Actions dry-runs before posting)
