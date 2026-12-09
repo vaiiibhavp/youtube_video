@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper Cut Cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&display=swap">
+<style>html,body{margin:0;background:#E7E1D6}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../film/host.js"></script>
+<script src="../film/lottie-mini.js"></script>
+<script>
+// Instagram Reel cover in the Paper Cut look. Reads cover.json (kicker, headline[2], stat, statLabel[2], chips[3], source, tagline[3]).
+// Key content sits in y 280-1640 so the 3:4 profile-grid crop (y 240-1680) keeps it. The host is the creator's Lottie character. Sets window.READY.
+(async function () {
+  const W = 1080, H = 1920, ctx = document.getElementById("c").getContext("2d");
+  const C = { cream: "#E7E1D6", creamDk: "#CBC3B6", card: "#FAF6EE", ink: "#1E1A18", ink2: "#5B534C", red: "#D9472B", yellow: "#FFD21F", amber: "#F2A23A" };
+  const T = (px) => `400 ${px}px Anton, Impact, sans-serif`, U = (w, px) => `${w} ${px}px Fredoka, Arial, sans-serif`;
+  const J = window.COVER_JSON || await (await fetch("../cover.json")).json();
+  for (const f of [T(100), U(500, 40), U(600, 40), U(700, 40)]) await document.fonts.load(f);
+  await document.fonts.ready;
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  const shadow = (on, k = 1) => { if (on) { ctx.shadowColor = "rgba(45,22,10,0.30)"; ctx.shadowBlur = 12 * k; ctx.shadowOffsetY = 6 * k; ctx.shadowOffsetX = 2 * k; } else ctx.shadowColor = "transparent"; };
+  const torn = (x0, y0, x1, y1, n, amp, seed) => { const p = []; for (let i = 0; i <= n; i++) { const k = i / n, j = (rnd(seed + i * 1.7) - 0.5) * 2 * amp; p.push([x0 + (x1 - x0) * k + j, y0 + (y1 - y0) * k]); } return p; };
+  const poly = (pts) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
+  function strip(s, cx, cy, px, color, bg, rot, font) {
+    ctx.save(); ctx.font = font; const w = ctx.measureText(s).width + px * 0.5, h = px * 1.22;
+    ctx.translate(cx, cy); ctx.rotate(rot); shadow(true, 0.6); ctx.fillStyle = bg; ctx.fillRect(-w / 2, -h / 2, w, h); shadow(false);
+    ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, 0, px * 0.06); ctx.restore(); return w;
+  }
+  function title(s, x, y, px, fill, maxW = 980) {
+    ctx.save(); ctx.font = T(px); while (ctx.measureText(s).width > maxW && px > 40) { px -= 2; ctx.font = T(px); }
+    ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+    ctx.lineWidth = px * 0.16; ctx.strokeStyle = "#141010"; ctx.strokeText(s, x, y); ctx.shadowColor = "transparent"; ctx.fillStyle = fill; ctx.fillText(s, x, y); ctx.restore();
+  }
+  // paper background with torn side strips
+  ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
+  poly([[0, 0], ...torn(70, 0, 70, H, 60, 16, 11), [0, H]]); shadow(true); ctx.fillStyle = C.creamDk; ctx.fill(); shadow(false);
+  poly([[W, 0], ...torn(W - 70, 0, W - 70, H, 60, 16, 23), [W, H]]); shadow(true); ctx.fillStyle = C.creamDk; ctx.fill(); shadow(false);
+  // badge + kicker
+  rr(100, 290, 30, 30, 6); ctx.fillStyle = C.amber; ctx.fill();
+  strip("Inside iGaming Tech", 290, 306, 28, C.ink, C.card, -0.015, U(700, 28));
+  ctx.font = U(600, 26); const kw = ctx.measureText((J.kicker || "").toUpperCase()).width;
+  strip((J.kicker || "").toUpperCase(), W - 110 - kw / 2, 308, 26, "#FFFFFF", C.red, 0.02, U(600, 26));
+  // headline
+  title((J.headline[0] || "").toUpperCase(), 540, 480, 130, "#FFFFFF");
+  title((J.headline[1] || "").toUpperCase(), 540, 610, 130, C.yellow);
+  // red seal with the stat
+  ctx.save(); ctx.translate(540, 870);
+  ctx.beginPath(); for (let i = 0; i < 32; i++) { const a = (i / 32) * Math.PI * 2, r = i % 2 ? 190 : 175; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath();
+  shadow(true, 1.2); ctx.fillStyle = C.red; ctx.fill(); shadow(false);
+  ctx.beginPath(); ctx.arc(0, 0, 152, 0, 7); ctx.lineWidth = 5; ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.stroke();
+  title(J.stat || "", 0, 45, 130, "#FFFFFF", 300);
+  ctx.restore();
+  (J.statLabel || []).forEach((s, i) => strip(s, 540, 1105 + i * 62, 34, C.ink, i ? C.card : "#FFF7D6", (i ? 0.01 : -0.01), U(600, 34)));
+  // chips
+  ctx.font = U(600, 30); let widths = (J.chips || []).map((s) => ctx.measureText(s).width + 15 + 20), tot = widths.reduce((a, b) => a + b, 0) + 24 * (widths.length - 1), x = 540 - tot / 2;
+  (J.chips || []).forEach((s, i) => { strip(s, x + widths[i] / 2, 1260, 30, i === 1 ? "#FFFFFF" : C.ink, i === 1 ? C.red : C.card, (rnd(i * 5) - 0.5) * 0.06, U(600, 30)); x += widths[i] + 24; });
+  ctx.font = U(500, 22); ctx.fillStyle = C.ink2; ctx.textAlign = "center"; ctx.fillText(J.source || "", 540, 1330);
+  // tagline strips (last one on yellow)
+  const tg = J.tagline || []; ctx.font = U(700, 40);
+  const tw = tg.map((s) => ctx.measureText(s).width + 20 + 14); let tx = 540 - (tw.reduce((a, b) => a + b, 0) + 12 * (tw.length - 1)) / 2;
+  tg.forEach((s, i) => { strip(s, tx + tw[i] / 2, 1410, 40, C.ink, i === tg.length - 1 ? C.yellow : C.card, (rnd(i * 7) - 0.5) * 0.05, U(700, 40)); tx += tw[i] + 12; });
+  // host (Lottie, "?" hidden), paper shadow
+  const L = LottieMini(window.HOST_LOTTIE), S = 2.75;
+  const hc = document.createElement("canvas"); hc.width = Math.ceil(L.w * S); hc.height = Math.ceil(L.h * S);
+  const hx = hc.getContext("2d"); hx.scale(S, S); L.draw(hx, 300, { hide: ["?"] });
+  ctx.save(); shadow(true, 1.5); ctx.drawImage(hc, 540 - 194 * S, 2030 - 246 * S); ctx.restore();
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

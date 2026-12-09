@@ -1,0 +1,11 @@
+facts: PASS (11 claims in projects/2026-12-15-kenya-betting-licence/FACTS.md, each with >= 2 sources, incl. the Kenya Senate Order Paper of 1 Dec 2026 and Legal Notice 111 of 2026)
+duration: PASS (71.9 s; last word ends ~70.7 s, tail ~1.2 s)
+loudness: PASS (-15.5 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS ("shillings" fixed via phoneme override; Whisper 162 mix / 158 voice)
+hook: PASS (first sentence ends ~1.9 s; KSh 50M on screen at frame 0)
+stills review: PASS (one fix pass)
+contact sheet: PASS
+cover: PASS (KSh 50M from FACTS.md claim 1; inside 3:4 crop)
+posts: PASS (IG caption, X main post < 280 chars, YT title 56 chars, 18+ line on all three, no < or >)
+publish dry runs: NOT RUN HERE (IG/YT secrets not set in this session; Actions dry-runs before posting)
