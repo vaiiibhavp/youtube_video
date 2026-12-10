@@ -1,0 +1,11 @@
+facts: PASS (8 claims in projects/2026-12-16-account-takeover-world-cup/FACTS.md, each with >= 2 sources: SEON release 17 Aug 2026 + InGame/SecurityBrief/The Paypers; US Attorney SDNY + Help Net Security/Security Affairs)
+duration: PASS (84.2 s; last word ends 82.88 s, tail 1.35 s)
+loudness: PASS (-15.5 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS (all lines heard correctly; Whisper 185 mix / 185 voice)
+hook: PASS (first sentence "115%." ends 1.96 s; +115% on screen at frame 0)
+stills review: PASS (one fix pass)
+contact sheet: PASS
+cover: PASS (+115% from FACTS.md claim 1, attributed to SEON; inside 3:4 crop)
+posts: PASS (IG caption, X main post 242 chars, YT title 46 chars, 18+ line on all three, no < or >)
+publish dry runs: NOT RUN HERE (IG/YT secrets not set in this session; Actions dry-runs before posting)
