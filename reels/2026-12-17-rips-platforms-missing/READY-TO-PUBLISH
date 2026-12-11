@@ -1,0 +1,11 @@
+approval: creator asked to publish this reel to Instagram and YouTube (11 Dec 2026, 19:00 IST)
+facts: PASS (opinion piece from the creator's own post; no factual claims; illustrations labelled "example"; see projects/2026-12-17-rips-platforms-missing/FACTS.md)
+duration: PASS (68.5 s; last word ends 67.1 s, tail ~1.4 s)
+loudness: PASS (-15.5 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS (all lines heard correctly; Whisper 144 mix / 144 voice)
+hook: PASS (first sentence ends 1.29 s; promise ends 5.3 s; hook on screen at frame 0)
+stills review: PASS (one fix pass)
+contact sheet: PASS
+cover: PASS (big hook "MORE FEATURES / WON'T / WIN", inside the 3:4 crop)
+posts: PASS (IG caption, X main post, YT title 43 chars, 18+ line on all three, no < or >)
