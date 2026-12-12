@@ -4,7 +4,9 @@ Responsible-gambling AI explainer (18+ topic). Every claim below is in `projects
 
 ## YouTube
 
-**Title (pick one):**
+**Title:** The Algorithm That Watches You Gamble
+
+**Other title options (for A/B tests):**
 1. The Algorithm That Watches You Gamble ← matches the thumbnail
 2. Your Casino Knows Before You Do
 3. How AI Spots a Gambling Problem in Real Time
@@ -55,9 +57,12 @@ If gambling is affecting you or someone you know, free and confidential help is 
 
 #ResponsibleGambling #iGaming #MachineLearning #AI
 
+## Upload notes
 **Tags:** responsible gambling, AI, machine learning, online casino, igaming, player protection, risk score, gambling harm, sports betting, Mindway AI, Bettor Sense
 
 **End screen:** the last ~20 s show "Next video: Deepfakes vs Casinos: How AI Broke KYC" and a Subscribe button on the left of the frame. Put YouTube's end-screen elements over those areas (video element on the left card, subscribe over the red button). That next video doesn't exist yet, so use "best for viewer" until it does.
+
+**Upload file:** `2026-12-12-algorithm-watches-you.mp4`. The thumbnail is `cover.png`, a copy of `thumbnail.png` (the uploader reads `cover.png`).
 
 ## When to post
 - Europe/London: 17:00–19:00 GMT.

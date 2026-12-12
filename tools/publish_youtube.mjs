@@ -31,8 +31,9 @@ if (!fs.existsSync(posts)) die(`missing ${posts}`);
 if (fs.existsSync(done)) die(`already uploaded (${done}); delete it to upload again`);
 
 const md = fs.readFileSync(posts, "utf8");
-const sec = (md.match(/## YouTube Shorts\s*\n([\s\S]*?)(\n## |$)/) || [])[1];
-if (!sec) die("no '## YouTube Shorts' section in POSTS.md");
+// Shorts use "## YouTube Shorts"; long-form folders (longform/<name>/) use "## YouTube".
+const sec = (md.match(/## YouTube Shorts\s*\n([\s\S]*?)(\n## |$)/) || md.match(/## YouTube\s*\n([\s\S]*?)(\n## |$)/) || [])[1];
+if (!sec) die("no '## YouTube Shorts' (or '## YouTube') section in POSTS.md");
 const title = ((sec.match(/\*\*Title:\*\*\s*(.+)/) || [])[1] || "").replace(/`/g, "").trim();
 let desc = ((sec.match(/\*\*Description:\*\*\s*\n([\s\S]*)/) || [])[1] || "").trim();
 desc = desc.replace(/^```\w*\n?|\n?```$/g, "").trim();
