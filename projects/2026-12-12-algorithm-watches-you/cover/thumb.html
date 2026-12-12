@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thumbnail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&display=swap">
+<style>html,body{margin:0;background:#E7E1D6}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script src="../film/host.js"></script>
+<script src="../film/lottie-mini.js"></script>
+<script>
+// YouTube thumbnail (1280x720), paper-cut look with the Lottie host. The 0.87 score is a fictional illustration.
+(async function () {
+  const W = 1280, H = 720, ctx = document.getElementById("c").getContext("2d");
+  const C = { cream: "#E7E1D6", creamDk: "#CBC3B6", card: "#FAF6EE", ink: "#1E1A18", ink2: "#5B534C", red: "#D9472B", yellow: "#FFD21F", amber: "#F2A23A", green: "#3E9B6A", night: "#2B2622", nightDk: "#1C1815" };
+  const T = (px) => `400 ${px}px Anton, Impact, sans-serif`, U = (w, px) => `${w} ${px}px Fredoka, Arial, sans-serif`;
+  for (const f of [T(100), U(600, 40), U(700, 40)]) await document.fonts.load(f);
+  await document.fonts.ready;
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  const shadow = (on, k = 1) => { if (on) { ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 12 * k; ctx.shadowOffsetY = 6 * k; } else ctx.shadowColor = "transparent"; };
+  const torn = (x0, y0, x1, y1, n, amp, seed) => { const p = []; for (let i = 0; i <= n; i++) { const k = i / n, j = (rnd(seed + i * 1.7) - 0.5) * 2 * amp; p.push([x0 + (x1 - x0) * k + j, y0 + (y1 - y0) * k]); } return p; };
+  const poly = (pts) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
+  function title(s, x, y, px, fill, maxW = 760) {
+    ctx.save(); ctx.font = T(px); while (ctx.measureText(s).width > maxW && px > 30) { px -= 2; ctx.font = T(px); }
+    ctx.textAlign = "left"; ctx.lineJoin = "round"; ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+    ctx.lineWidth = px * 0.16; ctx.strokeStyle = "#141010"; ctx.strokeText(s, x, y); ctx.shadowColor = "transparent"; ctx.fillStyle = fill; ctx.fillText(s, x, y); ctx.restore();
+    ctx.font = T(px); return ctx.measureText(s).width;
+  }
+  // dark paper with torn strips
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  poly([[0, 0], ...torn(40, 0, 40, H, 30, 10, 11), [0, H]]); shadow(true); ctx.fillStyle = C.nightDk; ctx.fill(); shadow(false);
+  poly([[W, 0], ...torn(W - 40, 0, W - 40, H, 30, 10, 23), [W, H]]); shadow(true); ctx.fillStyle = C.nightDk; ctx.fill(); shadow(false);
+  // data dots streaming toward the host
+  for (let i = 0; i < 70; i++) { const x = 880 + rnd(i) * 340, y = 60 + rnd(i * 3.1) * 520; ctx.fillStyle = i % 5 ? "rgba(185,231,201,0.55)" : "rgba(217,71,43,0.85)"; ctx.fillRect(x, y, 6 + rnd(i * 7) * 10, 6); }
+  // headline (left)
+  title("THE ALGORITHM", 80, 190, 128, "#FFFFFF");
+  const w2 = title("THAT WATCHES", 80, 320, 128, "#FFFFFF");
+  ctx.save(); ctx.rotate(-0.015); rr(66, 360, 660, 150, 10); shadow(true, 1.2); ctx.fillStyle = C.red; ctx.fill(); shadow(false); ctx.restore();
+  title("YOU GAMBLE", 92, 486, 128, C.yellow, 620);
+  // risk gauge card
+  ctx.save(); ctx.translate(1060, 205); ctx.scale(0.95, 0.95);
+  rr(-150, -150, 300, 190, 18); shadow(true); ctx.fillStyle = C.card; ctx.fill(); shadow(false);
+  [C.green, C.amber, C.red].forEach((c, i) => { ctx.beginPath(); ctx.arc(0, 0, 110, Math.PI + i * Math.PI / 3, Math.PI + (i + 1) * Math.PI / 3); ctx.lineWidth = 26; ctx.strokeStyle = c; ctx.stroke(); });
+  ctx.save(); ctx.rotate(Math.PI + 0.87 * Math.PI); ctx.fillStyle = C.ink; rr(-5, -6, 96, 12, 6); ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, 14, 0, 7); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.font = T(64); ctx.textAlign = "center"; ctx.lineWidth = 8; ctx.strokeStyle = "#141010"; ctx.strokeText("0.87", 0, -32); ctx.fillStyle = C.red; ctx.fillText("0.87", 0, -32);
+  ctx.font = U(700, 20); ctx.fillStyle = C.ink2; ctx.fillText("RISK SCORE · illustration", 0, 32);
+  ctx.restore();
+  // badge
+  rr(80, 560, 22, 22, 5); ctx.fillStyle = C.amber; ctx.fill();
+  ctx.font = U(700, 26); ctx.fillStyle = "#E9E1D4"; ctx.fillText("Inside iGaming Tech", 114, 581);
+  // host (Lottie), right
+  const L = LottieMini(window.HOST_LOTTIE), S = 2.2;
+  const hc = document.createElement("canvas"); hc.width = Math.ceil(L.w * S); hc.height = Math.ceil(L.h * S);
+  const hx = hc.getContext("2d"); hx.scale(S, S); L.draw(hx, 300, { hide: ["?"] });
+  ctx.save(); shadow(true, 1.5); ctx.drawImage(hc, 1110 - 194 * S, 760 - 246 * S); ctx.restore();
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
