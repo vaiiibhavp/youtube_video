@@ -4,7 +4,7 @@
 // · stage (y 350-1070): paper cards, phones and notes with soft drop shadows and paper grain · paper-strip captions (y 1110-1250)
 // · the host (the creator's Lottie character, bottom centre, from y ~1250 down). Backgrounds per scene: "cream" (torn side strips),
 // "rose" (rose paper over a torn cream sheet), "terra" (terracotta glow, dark edges).
-// Example content: the 2026-12-14 Stake.US reel. Per reel, edit: BRAND, KICKER, HEAD, BGS, POSES, SURPRISE, cue times (Q), sound events (EV), scenes.
+// This reel: "God Mode at the Border" (Eaton Zveare, Black Hat Europe, 10 Dec 2026): how four access-control flaws exposed six countries' immigration systems, and who appears in his redacted (unverified) images. Passports are drawn as generic paper cards, never the real images.
 (function () {
   const W = 1080, H = 1920;
   const cv = document.getElementById("c");
@@ -24,15 +24,16 @@
   };
   // ---------- per-reel framing content (edit for each story) ----------
   const BRAND = "Inside iGaming Tech";
-  const KICKER = "SWEEPSTAKES · US";
+  const KICKER = "CYBERSECURITY · BORDERS";
   // one headline per scene (index = position in SCN)
   const HEAD = [
-    ["STAKE SHUTS", "ITS US DOOR."], ["US STREAMER DEALS:", "ENDING."], ["UP TO $360M", "IN DEALS."], ["WHY PULL BACK?", "HOW IT WORKS."],
-    ["STEP 1:", "BUY GOLD COINS."], ["STEP 2:", "CASH OUT IN CRYPTO."], ["UTAH ALLEGES:", "A 24-HOUR CASINO."], ["AT LEAST 4", "GOVERNMENT LAWSUITS."],
-    ["5 MORE STATES", "BLOCKED."], ["STAKE SAYS:", "NOT REAL-MONEY GAMBLING."], ["NEW PLAYERS:", "DOOR CLOSED."], ["DOOR CLOSES DEC 11.", "COURTS DO THE REST."],
-    ["ON A SWEEPS SITE?", "CHECK YOUR STATE."], ["STAKE'S US DOOR.", "CLOSING DEC 11."]
+    ["ANY PASSWORD", "WORKED."], ["NIGERIA'S PASSPORT", "BACK OFFICE."], ["4 FLAWS.", "6 COUNTRIES."], ["STEP 0:", "A WEB SEARCH."],
+    ["FLAW 1:", "THE BROWSER DECIDED."], ["FAIL → SUCCESS.", "EVERY PASSWORD PASSED."], ["FLAW 2:", "OPEN APIS."], ["ZAMBIA:", "SEARCH BY NAME."],
+    ["FLAW 3:", "LEAKY ANSWERS."], ["FLAW 4:", "ONE REQUEST, SUPER ADMIN."], ["APPROVE. DENY.", "CHANGE THE FEE."], ["2.47 MILLION", "PASSPORT APPLICATIONS."],
+    ["THEN HE", "PUBLISHED PROOF."], ["IMAGES APPEAR", "TO SHOW…"], ["AND IN", "HIS POST, ALSO…"], ["IMAGES:", "NOT VERIFIED."],
+    ["REPORTED. FIXED.", "NIGERIA CONFIRMS."], ["NOBODY CRACKED", "THE PASSPORTS."], ["CHECK ON THE SERVER.", "ALWAYS."], ["ONE LOGIN PAGE.", "ANY PASSWORD."]
   ];
-  const BGS = ["cream", "cream", "cream", "cream", "cream", "cream", "rose", "cream", "cream", "cream", "cream", "rose", "cream", "terra"];
+  const BGS = ["cream", "cream", "cream", "cream", "cream", "cream", "cream", "cream", "cream", "cream", "cream", "cream", "rose", "cream", "cream", "cream", "cream", "rose", "cream", "terra"];
   // ---------- math ----------
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const lerp = (a, b, k) => a + (b - a) * k;
@@ -90,50 +91,61 @@
 
 
   // scene k covers line k
-  const SCN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+  const SCN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
   const sceneStart = (k) => (k === 0 ? 0 : lines[k].t0 - 0.3);
   const sceneEnd = (k) => { const n = SCN.indexOf(k); return n < SCN.length - 1 ? sceneStart(SCN[n + 1]) : DUR; };
 
   // ---------- cue times (shared by picture and sound) ----------
   const Q = {};
-  Q.shuts = wt(0, "shuts", 0.1); Q.door0 = wt(0, "door", 0.35); Q.signups = wt(0, "sign-ups", 0.55); Q.d11 = wt(0, "11", 0.9);
-  Q.bloom = wt(1, "Bloomberg", 0.05); Q.ending = wt(1, "ending", 0.45); Q.streamers = wt(1, "streamers", 0.7); Q.promote = wt(1, "promote", 0.9);
-  Q.worth = wt(2, "worth", 0.2); Q.m360 = wt(2, "$360", 0.4); Q.months = wt(2, "months", 0.7);
-  Q.why = wt(3, "why", 0.1); Q.start = wt(3, "Start", 0.5); Q.works = wt(3, "works", 0.95);
-  Q.gold = wt(4, "gold", 0.3); Q.play = wt(4, "play", 0.5); Q.bundled = wt(4, "bundled", 0.75); Q.cash4 = wt(4, "Cash", 0.95);
-  Q.cash5 = wt(5, "Cash", 0.3); Q.redeemed = wt(5, "redeemed", 0.6); Q.crypto = wt(5, "crypto", 0.95);
-  Q.problem = wt(6, "problem", 0.2); Q.utah6 = wt(6, "Utah's", 0.35); Q.alleges = wt(6, "alleges", 0.55); Q.casino = wt(6, "casino", 0.95);
-  Q.filed = wt(7, "filed", 0.15); Q.nov = wt(7, "November", 0.35); Q.four = wt(7, "four", 0.75); Q.lawsuits = wt(7, "lawsuits", 0.95);
-  Q.oct = wt(8, "October", 0.1); Q.five = wt(8, "five", 0.45); Q.blocked = wt(8, "blocked", 0.7); Q.texas = wt(8, "Texas", 0.95);
-  Q.says = wt(9, "says", 0.1); Q.isnt = wt(9, "isn't", 0.3); Q.laws = wt(9, "laws", 0.95);
-  Q.existing = wt(10, "Existing", 0.05); Q.keep = wt(10, "keep", 0.35); Q.newp = wt(10, "New", 0.6); Q.door10 = wt(10, "door", 0.95);
-  Q.so = lines[11].t0; Q.closes = wt(11, "closes", 0.2); Q.lawsuits11 = wt(11, "lawsuits", 0.6); Q.shut = wt(11, "shut", 0.95);
-  Q.playing = lines[12].t0; Q.check = wt(12, "Check", 0.35); Q.send = wt(12, "send", 0.6); Q.cash12 = wt(12, "Cash", 0.95);
-  Q.last = lines[13].t0; Q.closes13 = wt(13, "closes", 0.5); Q.end = lines[13].t1;
+  Q.worked = wt(0, "worked", 0.9); Q.nigeria = wt(1, "Nigeria's", 0.6); Q.pass1 = wt(1, "passports", 0.9);
+  Q.how = lines[2].t0; Q.six = wt(2, "six", 0.6); Q.sys = wt(2, "systems", 0.95);
+  Q.searched = wt(3, "searched", 0.2); Q.admin = wt(3, "admin", 0.5); Q.found = wt(3, "found", 0.7); Q.office = wt(3, "office", 0.95);
+  Q.f1 = lines[4].t0; Q.browser = wt(4, "browser", 0.25); Q.screen = wt(4, "screen", 0.95);
+  Q.swapped = wt(5, "swapped", 0.2); Q.success = wt(5, "success", 0.6); Q.passed = wt(5, "passed", 0.95);
+  Q.f2 = lines[6].t0; Q.apis = wt(6, "APIs", 0.2); Q.pipes = wt(6, "pipes", 0.5); Q.anyone = wt(6, "anyone", 0.85);
+  Q.zambia = lines[7].t0; Q.byname = wt(7, "name", 0.5); Q.nologin = wt(7, "login", 0.85);
+  Q.f3 = lines[8].t0; Q.leaky = wt(8, "Leaky", 0.2); Q.fiji = wt(8, "Fiji", 0.4); Q.codes = wt(8, "codes", 0.75);
+  Q.f4 = lines[9].t0; Q.ghana = wt(9, "Ghana", 0.3); Q.request = wt(9, "request", 0.6); Q.superadmin = wt(9, "super", 0.85);
+  Q.inside = lines[10].t0; Q.approve = wt(10, "approve", 0.4); Q.deny = wt(10, "deny", 0.55); Q.fees = wt(10, "fees", 0.95);
+  Q.ng = lines[11].t0; Q.m247 = wt(11, "2.47", 0.3); Q.eth = wt(11, "Ethiopia", 0.6); Q.m13 = wt(11, "1.3", 0.75);
+  Q.proof = wt(12, "proof", 0.2); Q.redacted = wt(12, "Redacted", 0.4);
+  const NAMES_A = [["PRINCE HARRY", "Harry"], ["MEGHAN", "Meghan"], ["PRINCE EDWARD", "Edward"], ["BILL GATES", "Gates"], ["SAM ALTMAN", "Altman"]];
+  const NAMES_B = [["EMMANUEL MACRON", "Macron"], ["NARENDRA MODI", "Modi"], ["TONY BLAIR", "Blair"], ["BORIS JOHNSON", "Johnson"], ["ANGELINA JOLIE", "Jolie"]];
+  NAMES_A.forEach((n) => (n[2] = wt(13, n[1], 0.5))); NAMES_B.forEach((n) => (n[2] = wt(14, n[1], 0.5)));
+  Q.verify = wt(15, "verify", 0.2); Q.openai = wt(15, "OpenAI", 0.5); Q.replaced = wt(15, "replaced", 0.95);
+  Q.reported = wt(16, "reported", 0.15); Q.fixed = wt(16, "fixed", 0.5); Q.breach = wt(16, "breach", 0.75); Q.britain = wt(16, "Britain", 0.85);
+  Q.so = lines[17].t0; Q.cracked = wt(17, "cracked", 0.3); Q.doors = wt(17, "doors", 0.6); Q.locked = wt(17, "locked", 0.95);
+  Q.build = lines[18].t0; Q.server = wt(18, "server", 0.45); Q.send = wt(18, "send", 0.7);
+  Q.last = lines[19].t0; Q.any = wt(19, "Any", 0.6);
 
   // ---------- sound events for the mix ----------
   const EV = [];
   const ev = (t, type, extra = {}) => EV.push({ t: +t.toFixed(3), type, ...extra });
-  SCN.forEach((k) => { if (k && k !== 6 && k !== 11 && k !== 12 && k !== 13) ev(sceneStart(k), "whoosh"); });
-  ev(0.05, "grains", { dur: 0.8 }); ev(Q.shuts, "hit"); ev(Q.door0, "lock"); ev(Q.d11, "stamp");
-  ev(Q.bloom, "pop"); ev(Q.ending, "snap"); ev(Q.promote, "drain");
-  ev(Q.worth, "grains", { dur: 0.9 }); ev(Q.m360, "hit"); ev(Q.months, "tick");
-  ev(Q.why, "pop"); ev(Q.start, "tick"); ev(Q.works, "tick");
-  ev(Q.gold, "pop"); ev(Q.play, "tick"); ev(Q.bundled, "drawer"); ev(Q.cash4, "chime");
-  ev(Q.cash5, "pop"); ev(Q.redeemed, "rise", { dur: 0.6 }); ev(Q.crypto, "hit");
-  ev(lines[6].t0 - 0.7, "freeze", { dur: 0.7 }); ev(Q.problem, "hit"); ev(Q.alleges, "pop"); ev(Q.casino, "alert");
-  ev(Q.filed, "drawer"); ev(Q.four, "grains", { dur: 0.7 }); ev(Q.lawsuits, "stamp");
-  ev(Q.oct, "pop"); ev(Q.five, "grains", { dur: 0.9 }); ev(Q.texas, "lock");
-  ev(Q.says, "pop"); ev(Q.isnt, "tick"); ev(Q.laws, "tick");
-  ev(Q.existing, "pop"); ev(Q.keep, "chime"); ev(Q.newp, "snap"); ev(Q.door10, "lock");
-  ev(lines[11].t0 - 0.7, "freeze", { dur: 0.7 }); ev(Q.so, "hit"); ev(Q.closes, "lock"); ev(Q.shut, "chime");
-  ev(Q.playing, "whoosh"); ev(Q.check, "snap"); ev(Q.send, "pop");
-  ev(Q.last, "whoosh"); ev(Q.closes13, "chord");
+  SCN.forEach((k) => { if (k && k !== 12 && k !== 17 && k !== 18 && k !== 19) ev(sceneStart(k), "whoosh"); });
+  ev(0.05, "grains", { dur: 0.6 }); ev(0.2, "tick"); ev(0.5, "tick"); ev(Q.worked, "lock"); ev(Q.pass1, "pop");
+  ev(Q.six, "tick"); ev(Q.six + 0.3, "tick"); ev(Q.sys, "pop");
+  ev(Q.searched, "tick"); ev(Q.admin, "tick"); ev(Q.found, "hit");
+  ev(Q.browser, "alert"); ev(Q.screen, "pop");
+  ev(Q.swapped, "snap"); ev(Q.passed, "lock");
+  ev(Q.apis, "drawer"); ev(Q.anyone, "pop");
+  ev(Q.byname, "tick"); ev(Q.nologin, "stamp");
+  ev(Q.leaky, "drain"); ev(Q.codes, "alert");
+  ev(Q.request, "snap"); ev(Q.superadmin, "stamp");
+  ev(Q.approve, "stamp"); ev(Q.deny, "stamp"); ev(Q.fees, "pop");
+  ev(Q.m247 - 0.4, "grains", { dur: 1.0 }); ev(Q.m247, "hit"); ev(Q.m13, "pop");
+  ev(lines[12].t0 - 0.7, "freeze", { dur: 0.7 }); ev(Q.proof, "hit"); ev(Q.redacted, "stamp");
+  NAMES_A.concat(NAMES_B).forEach((n) => ev(n[2], "pop"));
+  ev(Q.verify, "stamp"); ev(Q.replaced, "pop");
+  ev(Q.reported, "tick"); ev(Q.fixed, "chime"); ev(Q.breach, "alert");
+  ev(lines[17].t0 - 0.7, "freeze", { dur: 0.7 }); ev(Q.so, "hit"); ev(Q.doors, "drawer"); ev(Q.locked, "lock");
+  ev(Q.build, "whoosh"); ev(Q.server, "snap"); ev(Q.send, "pop");
+  ev(Q.last, "whoosh"); ev(Q.any, "chord");
   window.EV = EV.sort((a, b) => a.t - b.t);
   window.SCENES = SCN.map((k) => ({ k, t0: +sceneStart(k).toFixed(3), t1: +sceneEnd(k).toFixed(3) }));
 
-  const SURPRISE = [0.15, Q.d11, Q.m360, Q.casino, Q.lawsuits, Q.door10];   // red "surprise" ticks around the host's head
-  const QUESTION = [[lines[3].t0 - 0.2, lines[3].t1 + 0.4], [lines[12].t0 - 0.2, Q.check]];   // the Lottie's "?" pops in
+  const SURPRISE = [0.15, Q.passed, Q.superadmin, Q.m247, NAMES_A[4][2], Q.breach];   // red "surprise" ticks around the host's head
+  const QUESTION = [[lines[18].t0, lines[18].t0 + 1.4]];   // "Build login systems?"
+
 
   // ---------- paper kit ----------
   const GRAIN_C = (function () {
@@ -436,192 +448,390 @@
     ctx.restore();
   }
 
-  // ---------- scenes (one per voice line, quick cuts like the reference) ----------
+  // ---------- extra props for this story ----------
+  // a face-ID glyph (an icon, not a character): four corner brackets, two eye dots, a nose line, a smile arc; scan = 0..1 sweeps a line
+  function faceIcon(cx, cy, s, color = C.ink, a = 1, scan = -1, lw = 9) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy);
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    const r = s, c = s * 0.38;
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([dx, dy]) => {
+      ctx.beginPath(); ctx.moveTo(dx * r, dy * (r - c)); ctx.lineTo(dx * r, dy * r); ctx.lineTo(dx * (r - c), dy * r); ctx.stroke();
+    });
+    [-1, 1].forEach((dx) => { ctx.beginPath(); ctx.moveTo(dx * s * 0.32, -s * 0.3); ctx.lineTo(dx * s * 0.32, -s * 0.14); ctx.stroke(); });
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.22); ctx.lineTo(0, s * 0.08); ctx.lineTo(-s * 0.08, s * 0.08); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, s * 0.1, s * 0.36, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+    if (scan >= 0) {
+      const y = lerp(-r * 0.9, r * 0.9, scan);
+      ctx.strokeStyle = C.red; ctx.lineWidth = lw * 0.8; ctx.globalAlpha *= 0.9;
+      ctx.beginPath(); ctx.moveTo(-r * 1.05, y); ctx.lineTo(r * 1.05, y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // a padlock; open 0..1 (shackle lifts)
+  function padlock(cx, cy, s, open, color = C.amber, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy); ctx.scale(s, s);
+    ctx.save(); ctx.translate(open * 34, -open * 34); ctx.lineWidth = 22; ctx.strokeStyle = "#8A8F98"; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0, -40, 52, Math.PI, 0); ctx.lineTo(52, open > 0.5 ? -40 : 0); ctx.moveTo(-52, -40); ctx.lineTo(-52, 0); ctx.stroke(); ctx.restore();
+    rr(-80, -10, 160, 130, 18); pfill(color, 1);
+    ctx.beginPath(); ctx.arc(0, 40, 16, 0, 7); ctx.fillStyle = C.ink; ctx.fill(); ctx.fillRect(-6, 40, 12, 36);
+    ctx.restore();
+  }
+  // a timer dial: mins shown as a red wedge out of full (minutes per turn)
+  function dial(cx, cy, r, mins, full, a = 1, label = "") {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy);
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); pfill(C.card, 1);
+    const k = clamp(mins / full);
+    if (k > 0) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r * 0.86, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); ctx.closePath(); pfill(C.red, 0, 0.08); }
+    for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; ctx.save(); ctx.rotate(an); ctx.fillStyle = C.ink; ctx.fillRect(-3, -r * 0.97, 6, r * 0.12); ctx.restore(); }
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.42, 0, 7); pfill(C.card, 0.4, 0.05);
+    title(String(Math.round(mins)), 0, r * 0.1, r * 0.36, C.ink, "center", 1, r * 0.8);
+    txt(label || "min", 0, r * 0.3, F.ui(700, Math.round(r * 0.11)), C.ink2, "center");
+    ctx.restore();
+  }
+  // a bank card (generic, no brand)
+  function bankCard(cx, cy, w, rot, label, color, a = 1) {
+    if (a <= 0) return;
+    const h = w * 0.63;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy); ctx.rotate(rot);
+    rr(-w / 2, -h / 2, w, h, 22); pfill(color, 1);
+    rr(-w / 2 + 30, -h / 2 + 60, w * 0.16, w * 0.12, 8); pfill(C.yellow, 0.3, 0.06);
+    txt("•••• 0000", -w / 2 + 30, h * 0.12, F.ui(600, Math.round(w * 0.065)), "rgba(255,255,255,0.9)");
+    txt(label, -w / 2 + 30, h / 2 - 30, F.ui(700, Math.round(w * 0.06)), "#FFFFFF");
+    ctx.restore();
+  }
+  // a gift box with a ribbon and a tag
+  function gift(cx, cy, s, t, a = 1, openK = 0) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy); ctx.scale(s, s);
+    rr(-150, -60, 300, 210, 12); pfill(C.blue, 1);
+    ctx.save(); ctx.translate(0, -openK * 40); ctx.rotate(-openK * 0.2); rr(-170, -110, 340, 60, 10); pfill(C.lilac, 1); ctx.restore();
+    ctx.fillStyle = C.yellow; ctx.fillRect(-20, -60, 40, 210);
+    ctx.beginPath(); ctx.ellipse(-36, -126 - openK * 40, 36, 20, -0.4, 0, 7); pfill(C.yellow, 0.4);
+    ctx.beginPath(); ctx.ellipse(36, -126 - openK * 40, 36, 20, 0.4, 0, 7); pfill(C.yellow, 0.4);
+    ctx.restore();
+  }
+  // an on/off switch; on 0..1
+  function toggle(cx, cy, w, on, a = 1, label = "") {
+    if (a <= 0) return;
+    const h = w * 0.48;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy);
+    rr(-w / 2, -h / 2, w, h, h / 2); pfill(on > 0.5 ? C.green : C.ink3, 1);
+    const x = lerp(-w / 2 + h / 2, w / 2 - h / 2, on);
+    ctx.beginPath(); ctx.arc(x, 0, h * 0.42, 0, 7); pfill(C.card, 0.7);
+    if (label) txt(label, 0, h / 2 + 64, F.title(52), C.ink, "center");
+    ctx.restore();
+  }
+  // a node in a flow (paper box with a label, optional face icon + check)
+  function node(cx, cy, w, h, label, a, done, color = C.card) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a);
+    pcard(cx, cy, w, h, 0, color, 16, 1);
+    faceIcon(cx, cy - h * 0.12, h * 0.22, done > 0 ? C.green : C.ink2, 1, -1, 7);
+    txt(label, cx, cy + h * 0.38, F.ui(700, 28), C.ink, "center");
+    ctx.restore();
+    check(cx + w * 0.38, cy - h * 0.38, 0.6, C.green, done);
+  }
+  // arrow from x0 to x1 at y with a moving packet
+  function arrow(x0, x1, y, t, a = 1, packet = true) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1 - 14, y); ctx.stroke();
+    poly([[x1, y], [x1 - 22, y - 14], [x1 - 22, y + 14]]); ctx.fillStyle = C.ink; ctx.fill();
+    if (packet) { const ph = (t * 1.2) % 1; ctx.beginPath(); ctx.arc(lerp(x0, x1 - 20, ph), y, 11, 0, 7); pfill(C.red, 0.3, 0.05); }
+    ctx.restore();
+  }
+
+  // ---------- props for this story ----------
+  // a login card; pw = dots shown; state 0 idle, 1 fail (red), 2 ok (green)
+  function loginCard(cx, cy, w, rot, a = 1, opt = {}) {
+    if (a <= 0) return;
+    const h = w * 0.82;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy); ctx.rotate(rot);
+    rr(-w / 2, -h / 2, w, h, 20); pfill(C.card, 1);
+    txt(opt.title || "ADMIN LOGIN", 0, -h / 2 + 64, F.title(Math.round(w * 0.085)), C.ink, "center");
+    const fx = -w / 2 + 36, fw = w - 72;
+    rr(fx, -h / 2 + 100, fw, 70, 12); pfill("#FFFFFF", 0.3, 0.04);
+    txt(opt.user || "admin", fx + 20, -h / 2 + 146, F.ui(600, Math.round(w * 0.05)), C.ink2);
+    rr(fx, -h / 2 + 190, fw, 70, 12); pfill("#FFFFFF", 0.3, 0.04);
+    txt(opt.pwText || "•".repeat(opt.pw == null ? 10 : opt.pw), fx + 20, -h / 2 + 240, F.ui(700, Math.round(w * 0.06)), C.ink);
+    const bc = opt.state === 1 ? C.red : opt.state === 2 ? C.green : C.ink;
+    rr(fx, h / 2 - 110, fw, 76, 38); pfill(bc, 0.6, 0.06);
+    txt(opt.state === 1 ? "✗ WRONG PASSWORD" : opt.state === 2 ? "✓ LOGGED IN" : "LOG IN", 0, h / 2 - 60, F.ui(700, Math.round(w * 0.055)), "#FFFFFF", "center");
+    ctx.restore();
+  }
+  // dark code card with monospaced lines; hl = index of highlighted line, strike = index struck through
+  function codeCard(cx, cy, w, h, rows, a = 1, hl = -1, rot = 0, px = 30, strike = -1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy); ctx.rotate(rot);
+    rr(-w / 2, -h / 2, w, h, 16); pfill("#2E3440", 1, 0.06);
+    [C.red, C.amber, C.green].forEach((c, i) => { ctx.beginPath(); ctx.arc(-w / 2 + 28 + i * 26, -h / 2 + 26, 8, 0, 7); ctx.fillStyle = c; ctx.fill(); });
+    rows.forEach((s, i) => {
+      const y = -h / 2 + 80 + i * px * 1.45;
+      if (i === hl) { rr(-w / 2 + 14, y - px * 0.95, w - 28, px * 1.3, 6); ctx.fillStyle = "rgba(217,71,43,0.35)"; ctx.fill(); }
+      txt(s, -w / 2 + 30, y, `600 ${px}px "Courier New", ui-monospace, monospace`, i === hl ? "#FFD9CF" : "#D8E6D0", "left");
+      if (i === strike) { ctx.fillStyle = C.red; ctx.fillRect(-w / 2 + 26, y - px * 0.35, measure(s, `600 ${px}px "Courier New", monospace`) + 10, 5); }
+    });
+    ctx.restore();
+  }
+  function server(cx, cy, w, h, label, t, a = 1, color = "#9AA6B2") {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy);
+    rr(-w / 2, -h / 2, w, h, 14); pfill(color, 1);
+    for (let i = 0; i < 3; i++) { rr(-w / 2 + 16, -h / 2 + 16 + i * (h - 70) / 3, w - 32, (h - 70) / 3 - 8, 6); pfill("#7D8894", 0, 0.05);
+      ctx.beginPath(); ctx.arc(w / 2 - 34, -h / 2 + 16 + i * (h - 70) / 3 + ((h - 70) / 3 - 8) / 2, 6, 0, 7); ctx.fillStyle = (Math.floor(t * 6) + i) % 3 ? C.green : C.yellow; ctx.fill(); }
+    txt(label, 0, h / 2 - 18, F.ui(700, 26), "#FFFFFF", "center");
+    ctx.restore();
+  }
+  // a generic paper passport/document (no crest, no photo, no data): redaction bars + a name strip below
+  function passDoc(cx, cy, w, rot, a = 1, name = "", kind = "PASSPORT", seed = 0) {
+    if (a <= 0) return;
+    const h = w * 1.36;
+    ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(cx, cy); ctx.rotate(rot);
+    rr(-w / 2, -h / 2, w, h, 12); pfill(kind === "PASSPORT" ? "#4A2B3A" : "#2F4A6B", 1);
+    rr(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20, 8); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,210,31,0.6)"; ctx.stroke();
+    txt(kind, 0, -h / 2 + w * 0.22, F.title(Math.round(w * 0.13)), "#E9D38A", "center");
+    ctx.fillStyle = "#141010"; for (let i = 0; i < 4; i++) ctx.fillRect(-w / 2 + 22, -h / 2 + w * 0.38 + i * w * 0.17, (w - 44) * (0.55 + 0.45 * rnd(seed + i)), w * 0.09);
+    txt("REDACTED", 0, h / 2 - w * 0.1, F.ui(700, Math.round(w * 0.08)), "#E9D38A", "center");
+    ctx.restore();
+    if (name) strip(name, cx, cy + h / 2 + 30, 28, C.ink, C.card, rot * 0.5, a, F.ui(700, 28));
+  }
+  function searchBar(cx, cy, w, s, a = 1, cursor = true, t = 0) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= clamp(a);
+    rr(cx - w / 2, cy - 42, w, 84, 42); pfill("#FFFFFF", 1, 0.04);
+    ctx.lineWidth = 6; ctx.strokeStyle = C.ink2; ctx.beginPath(); ctx.arc(cx - w / 2 + 50, cy - 4, 16, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx - w / 2 + 62, cy + 8); ctx.lineTo(cx - w / 2 + 74, cy + 20); ctx.stroke();
+    txt(s + (cursor && Math.floor(t * 3) % 2 ? "|" : ""), cx - w / 2 + 96, cy + 12, F.ui(600, 34), C.ink, "left");
+    ctx.restore();
+  }
+  const SRC_ZV = "Eaton Zveare, Black Hat Europe (10 Dec 2026) · The Record · CNBC";
+  const SRC_AP = "AP · Al Jazeera · Premium Times (11–12 Dec 2026)";
+  const COUNTRIES = ["NIGERIA", "ETHIOPIA", "FIJI", "SRI LANKA", "ZAMBIA", "GHANA"];
+  const FLAWS = ["BROWSER DECIDES", "OPEN APIS", "LEAKY ANSWERS", "1-REQUEST ADMIN"];
+  function namesScene(list, lineIdx) {
+    return (t, S) => {
+      list.forEach(([nm, , at], i) => {
+        const k = pop(t, at - 0.25, 0.35), x = 220 + (i % 3) * 320 + (i >= 3 ? 160 : 0), y = i < 3 ? 560 : 890;
+        ctx.save(); ctx.translate(...boil(t, 140 + lineIdx * 10 + i, 2));
+        passDoc(x, y - 60, 170, (rnd(i * 3 + lineIdx) - 0.5) * 0.12, k, nm, (lineIdx === 14 && i < 2) ? "VISA" : "PASSPORT", i * 7 + lineIdx);
+        ctx.restore();
+      });
+      strip("redacted images in his post · not independently verified", 540, 1060, 22, C.ink2, C.card, -0.01, pop(t, S.t0, 0.4), F.ui(600, 22));
+    };
+  }
+
+  // ---------- scenes (one per voice line) ----------
   const scenes = [
-    // 0: hook — the sign-up page gets stamped CLOSED DEC 11
+    // 0: hook — any password logs in
     (t, S) => {
+      const n = Math.floor(t * 1.6), ph = (t * 1.6) % 1;
+      const pws = ["••••", "••••••••••", "•", "•••••••", "•••••••••••••"];
       ctx.save(); ctx.translate(...boil(t, 1, 2));
-      pcard(520, 690, 640, 600, -0.02, C.card);
-      rr(220, 420, 600, 50, 10); pfill(C.card2, 0); ctx.fillStyle = C.creamDk; [0, 1, 2].forEach((i) => { ctx.beginPath(); ctx.arc(250 + i * 28, 445, 8, 0, 7); ctx.fill(); });
-      txt("stake.us  ·  sign up", 540, 455, F.ui(600, 26), C.ink2, "center");
-      txt("Create your account", 520, 540, F.ui(700, 44), C.ink, "center");
-      ["Email", "Password"].forEach((s, i) => { rr(260, 580 + i * 100, 520, 76, 12); pfill(C.card2, 0.2); txt(s, 290, 628 + i * 100, F.ui(500, 30), C.ink3); });
-      rr(300, 800, 440, 90, 45); pfill(t > Q.d11 - 0.1 ? C.creamDk : C.green, 0.6);
-      txt("Sign up", 520, 858, F.ui(700, 38), "#FFFFFF", "center");
+      loginCard(420, 680, 520, -0.03, 1, { pw: null, pwText: pws[n % pws.length].slice(0, Math.ceil(pws[n % pws.length].length * clamp(ph * 2))), state: ph > 0.6 ? 2 : 0 });
       ctx.restore();
-      seal(865, 480, 105, "DEC 11", "NEW SIGN-UPS STOP", t, 1, 60);
-      stamp("CLOSED", 520, 700, C.red, Math.max(0, seg(t, Q.d11 - 0.15, Q.d11 + 0.2)), -0.12, 90);
-      SRC("Bloomberg via Investing.com · GamingToday · Dec 8, 2026", 540, 1060);
+      seal(830, 500, 125, "ANY", "PASSWORD", t, 1, 80);
+      strip("any password → ✓", 830, 700, 32, "#FFFFFF", C.green, 0.03, 1, F.ui(700, 32));
+      SRC(SRC_ZV, 540, 1060);
     },
-    // 1: US streamer deals end
+    // 1: Nigeria's passport back office
     (t, S) => {
       const p = pop(t, S.t0 + 0.05, 0.35);
-      phone(540, 650, 380, 620, 0.03, p, (w, h) => {
-        rr(-w / 2, -h / 2, w, h * 0.62, 0); pfill("#2C2A33", 0, 0.08);
-        ctx.beginPath(); ctx.arc(0, -h * 0.2, 60, 0, 7); pfill("#6E6A80", 0.3); ctx.beginPath(); ctx.ellipse(0, -h * 0.2 + 150, 110, 80, 0, Math.PI, 0); pfill("#6E6A80", 0.3);
-        rr(-w / 2 + 20, -h / 2 + 50, 90, 40, 8); pfill(C.red, 0); txt("LIVE", -w / 2 + 65, -h / 2 + 79, F.ui(700, 24), "#FFFFFF", "center");
-        for (let i = 0; i < 3; i++) { const yy = h * 0.18 + i * 56 - ((t * 30) % 56); rr(-w / 2 + 20, yy, w * 0.7 - i * 30, 40, 20); pfill(C.card2, 0.2); }
-        txt("slots stream · example", 0, h / 2 - 20, F.ui(500, 20), C.ink3, "center");
+      ctx.save(); ctx.translate(...boil(t, 11, 2));
+      rr(150, 470, 780, 520, 18); ctx.globalAlpha = clamp(p); pfill("#D8A85B", 1);
+      rr(150, 430, 300, 70, 14); pfill("#D8A85B", 0.5);
+      txt("BACK OFFICE · PASSPORTS", 300, 478, F.ui(700, 26), C.ink, "center");
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < 4; i++) passDoc(640 + i * 60, 720 - i * 8, 150, (i - 1.5) * 0.1, pop(t, S.t0 + 0.3 + i * 0.15, 0.3), "", "PASSPORT", i);
+      loginCard(370, 740, 380, -0.05, pop(t, S.t0 + 0.15, 0.35), { state: 2, pw: 6 });
+      ctx.restore();
+      pin(370, 560);
+      strip("example illustration", 820, 1010, 22, C.ink2, C.card, 0.02, p, F.ui(600, 22));
+    },
+    // 2: the promise — 4 flaws, 6 countries
+    (t, S) => {
+      FLAWS.forEach((s, i) => {
+        const k = pop(t, S.t0 + 0.1 + i * 0.25, 0.3), x = 300 + (i % 2) * 480, y = 470 + Math.floor(i / 2) * 150;
+        ctx.save(); ctx.translate(...boil(t, 21 + i, 2));
+        pcard(x, y, 430, 120, (rnd(i * 5) - 0.5) * 0.05, C.card, 14, k); stepBadge(i + 1, x - 175, y, false, k);
+        txt(s, x + 25, y + 12, F.ui(700, 32), C.ink3, "center", k);
+        ctx.restore();
       });
-      cross(540, 650, 230, pop(t, Q.ending - 0.1, 0.35));
-      strip("US streamer deals: ending", 540, 1010, 40, "#FFFFFF", C.red, -0.02, seg(t, Q.streamers - 0.3, Q.streamers), F.ui(700, 40));
-      SRC("Bloomberg via Investing.com · NetInfluencer", 540, 1065, p);
+      COUNTRIES.forEach((c, i) => strip(c, 200 + (i % 3) * 340, 830 + Math.floor(i / 3) * 80, 30, "#FFFFFF", C.red, (rnd(i * 9) - 0.5) * 0.1, pop(t, Q.six - 0.2 + i * 0.12, 0.3), F.ui(700, 30)));
     },
-    // 2: up to $360M over 16 months
+    // 3: step 0 — a web search
     (t, S) => {
-      const k = pop(t, Q.m360 - 0.25, 0.45);
-      seal(540, 640, 250 * lerp(0.6, 1, clamp(k)), "$360M", "UP TO · 16 MONTHS", t, 0.3 + 0.7 * clamp(k), 150);
-      spark(250, 430, 40, t, C.red); spark(850, 860, 32, t, C.yellow);
-      strip("deals to livestream slots, Bloomberg reported", 540, 990, 32, C.ink, C.card, 0.01, seg(t, Q.months - 0.3, Q.months), F.ui(600, 32));
-      SRC("Bloomberg via Investing.com · NetInfluencer", 540, 1065, k);
-    },
-    // 3: how does it work? three steps, empty for now
-    (t, S) => {
-      [0, 1, 2].forEach((i) => {
-        const k = pop(t, Q.start - 0.4 + i * 0.15, 0.35), x = 230 + i * 310;
-        ctx.save(); ctx.translate(...boil(t, 20 + i, 2)); pcard(x, 640, 260, 340, (i - 1) * 0.04, C.card, 18, k);
-        title("?", x, 690, 140, i === 1 ? C.yellow : "#FFFFFF", "center", k * (0.6 + 0.4 * Math.sin(t * 4 + i)));
-        ctx.restore(); stepBadge(i + 1, x - 110, 470, false, k);
-      });
-      strip("how Stake.US works", 540, 960, 40, C.ink, C.card, -0.015, seg(t, Q.works - 0.4, Q.works), F.ui(700, 40));
-    },
-    // 4: step 1 — buy gold coins, bundled with Stake Cash
-    (t, S) => {
-      stepBadge(1, 150, 400, true);
-      const g = pop(t, Q.gold - 0.3, 0.35);
-      for (let i = 0; i < 5; i++) coin(330 + (i % 2) * 18, 760 - i * 40, 110, i === 4 ? "GC" : "", C.yellow, C.ink, g);
-      txt("Gold Coins", 330, 900, F.ui(700, 36), C.ink, "center", g);
-      txt("you pay real money", 330, 945, F.ui(500, 28), C.ink2, "center", seg(t, Q.play - 0.3, Q.play));
-      const b = pop(t, Q.bundled - 0.3, 0.4);
+      const q = "backoffice admin login", n = Math.floor(q.length * seg(t, Q.searched - 0.2, Q.admin + 0.5));
+      searchBar(540, 470, 880, q.slice(0, n), pop(t, S.t0 + 0.05, 0.35), true, t);
+      const r = pop(t, Q.found - 0.3, 0.35);
       ctx.save(); ctx.translate(...boil(t, 31, 2));
-      txt("+", 560, 700, F.title(110), C.red, "center", b);
-      coin(780, 660, 120, "SC", C.green, "#FFFFFF", b);
+      pcard(540, 700, 880, 260, 0.01, C.card, 14, r);
+      txt("Passport Back Office · Admin Login", 150, 650, F.ui(700, 34), C.blue, "left", r);
+      txt("https://… (search result · example)", 150, 695, F.ui(500, 24), C.green, "left", r);
+      ctx.fillStyle = C.creamDk; ctx.globalAlpha = clamp(r); for (let i = 0; i < 2; i++) ctx.fillRect(150, 730 + i * 30, 640 - i * 160, 12); ctx.globalAlpha = 1;
       ctx.restore();
-      strip("Stake Cash (bundled)", 780, 850, 34, "#FFFFFF", C.green, 0.02, seg(t, Q.cash4 - 0.3, Q.cash4), F.ui(700, 34));
-      SRC("GamingToday · NetInfluencer · Utah AG complaint", 540, 1065, g);
+      stamp("FOUND", 840, 830, C.red, seg(t, Q.office - 0.25, Q.office + 0.1), -0.08, 60);
+      SRC("The Record · CNBC (11 Dec 2026)", 540, 1060, pop(t, S.t0, 0.4));
     },
-    // 5: step 2 — Stake Cash redeemed for crypto
+    // 4: flaw 1 — the browser decided
     (t, S) => {
-      stepBadge(2, 150, 400, true);
-      const a = pop(t, Q.cash5 - 0.3, 0.35);
-      coin(260, 660, 130, "SC", C.green, "#FFFFFF", a);
-      const r = seg(t, Q.redeemed - 0.2, Q.redeemed + 0.5);
-      ctx.save(); ctx.globalAlpha = clamp(r * 2); ctx.translate(...boil(t, 41, 2));
-      ctx.strokeStyle = C.red; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.setLineDash([2, 26]);
-      ctx.beginPath(); ctx.moveTo(420, 660); ctx.lineTo(420 + 230 * r, 660); ctx.stroke(); ctx.setLineDash([]);
-      poly([[670, 630], [710, 660], [670, 690]]); pfill(C.red, 0.4);
-      ctx.restore();
-      const c = pop(t, Q.crypto - 0.3, 0.4);
-      ctx.save(); ctx.translate(840, 660); ctx.rotate(Math.sin(Math.floor(t * 12) * 0.5) * 0.08);
-      coin(0, 0, 140, "", C.amber, C.ink, c);
-      ctx.globalAlpha *= clamp(c); poly([[0, -70], [60, -35], [60, 35], [0, 70], [-60, 35], [-60, -35]]); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
-      ctx.restore();
-      strip("redeemable for crypto", 640, 900, 40, C.ink, C.card, -0.01, c, F.ui(700, 40));
-      SRC("Bloomberg via Investing.com · GamingToday · NetInfluencer", 540, 1065, a);
-    },
-    // 6: the turn — Utah's attorney general alleges a 24-hour casino
-    (t, S) => {
-      const p = pop(t, S.t0 + 0.1, 0.4);
-      ctx.save(); ctx.globalAlpha = clamp(p); ctx.translate(...boil(t, 51, 2));
-      pcard(420, 640, 560, 600, -0.03, C.card); pin(420, 360);
-      txt("UTAH ATTORNEY GENERAL", 420, 430, F.ui(700, 28), C.red, "center");
-      txt("complaint · Nov 17, 2026", 420, 470, F.ui(500, 26), C.ink2, "center");
-      ctx.fillStyle = C.creamDk; for (let i = 0; i < 4; i++) ctx.fillRect(190, 510 + i * 34, 460 - (i % 2) * 70, 10);
-      txt("alleges Stake.us has run", 420, 700, F.ui(600, 32), C.ink, "center", seg(t, Q.alleges - 0.3, Q.alleges));
-      txt("“a 24-hour casino”", 420, 760, F.ui(700, 46), C.red, "center", seg(t, Q.casino - 0.4, Q.casino));
-      txt("for Utahns since 2022", 420, 810, F.ui(600, 32), C.ink, "center", seg(t, Q.casino - 0.2, Q.casino + 0.1));
-      ctx.restore();
-      const ck = pop(t, Q.casino - 0.5, 0.4);
-      ctx.save(); ctx.globalAlpha = clamp(ck); ctx.translate(820, 520);
-      ctx.beginPath(); ctx.arc(0, 0, 120, 0, 7); pfill("#FFFFFF", 1);
-      title("24", 0, 30, 90, C.yellow, "center", 1);
-      const an = t * 4; ctx.strokeStyle = C.red; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(an) * 95, Math.sin(an) * 95); ctx.stroke();
-      ctx.restore();
-      SRC("Utah Attorney General, 17 Nov 2026 · Bloomberg via Investing.com", 540, 1065, p);
-    },
-    // 7: at least four government lawsuits
-    (t, S) => {
-      for (let i = 0; i < 4; i++) {
-        const k = pop(t, Q.filed - 0.2 + i * 0.25, 0.35);
-        doc(300 + i * 160, 640 + (i % 2) * 30, 260, 340, (i - 1.5) * 0.08, i === 0 ? "UTAH · NOV" : "LAWSUIT", k, i === 0);
-      }
-      const fk = pop(t, Q.four - 0.3, 0.4);
-      seal(860, 470, 95, "4+", "GOVT SUITS", t, fk, 86);
-      strip("at least four government lawsuits", 540, 960, 38, "#FFFFFF", C.red, -0.015, seg(t, Q.lawsuits - 0.4, Q.lawsuits), F.ui(700, 38));
-      SRC("Bloomberg via Investing.com · GamingToday · NetInfluencer", 540, 1065, fk);
-    },
-    // 8: five more states blocked since October
-    (t, S) => {
-      const st = ["TX", "OK", "MS", "AR", "UT"];
-      st.forEach((s, i) => {
-        const k = pop(t, Q.oct - 0.2 + i * 0.22, 0.3);
-        const x = 170 + i * 185, y = 620 + (i % 2) * 40;
-        tile(s, x, y, 160, (rnd(i * 3) - 0.5) * 0.2, k, seg(t, Q.blocked - 0.3 + i * 0.08, Q.blocked + i * 0.08));
+      const p = pop(t, S.t0 + 0.05, 0.35);
+      stepBadge(1, 110, 420, true, p);
+      phone(300, 680, 300, 520, -0.03, p, (w, h) => {
+        txt("HIS SCREEN", 0, -h / 2 + 70, F.ui(700, 24), C.ink2, "center");
+        rr(-w / 2 + 20, -h / 2 + 100, w - 40, 240, 14); pfill("#2E3440", 0, 0.05);
+        ["if (ok)", "  success()", "else", "  fail()"].forEach((s, i) => txt(s, -w / 2 + 34, -h / 2 + 150 + i * 50, '600 26px "Courier New", monospace', i === 0 ? C.yellow : "#D8E6D0"));
+        txt("the check lives here", 0, h / 2 - 60, F.ui(700, 22), C.red, "center");
       });
-      strip("blocked in Stake.US terms since October", 540, 900, 36, C.ink, C.card, 0.01, seg(t, Q.five - 0.3, Q.five), F.ui(700, 36));
-      SRC("NetInfluencer (citing Gaming America) · iGaming Future · Gambling.com", 540, 1065, clamp(pop(t, S.t0, 0.4)));
+      server(800, 640, 260, 330, "THEIR SERVER", t, pop(t, S.t0 + 0.3, 0.35));
+      arrow(470, 650, 640, t, p);
+      strip("should decide here", 800, 860, 28, C.ink, C.note, 0.02, pop(t, Q.screen - 0.4, 0.35), F.ui(700, 28));
+      cross(800, 640, 110, seg(t, Q.screen - 0.1, Q.screen + 0.3));
+      SRC(SRC_ZV, 540, 1060, p);
     },
-    // 9: Stake's position
+    // 5: swap fail for success — every password passed
     (t, S) => {
-      const p = pop(t, S.t0 + 0.1, 0.4);
-      ctx.save(); ctx.globalAlpha = clamp(p); ctx.translate(...boil(t, 61, 2));
-      pcard(540, 640, 780, 440, 0.02, "#FFF7D6"); pin(540, 440, C.blue);
-      txt("STAKE SAYS", 540, 520, F.ui(700, 30), C.ink2, "center");
-      txt("its sweepstakes model is", 540, 590, F.ui(600, 38), C.ink, "center");
-      txt("not real-money gambling", 540, 650, F.ui(700, 46), C.red, "center", seg(t, Q.isnt - 0.3, Q.isnt));
-      txt("and it complies with local laws", 540, 730, F.ui(600, 36), C.ink, "center", seg(t, Q.laws - 0.6, Q.laws - 0.2));
+      const sw = seg(t, Q.swapped - 0.1, Q.success + 0.2);
+      codeCard(540, 560, 760, 300, ["if (ok)  success()", sw > 0.5 ? "else     success()" : "else     fail()"], pop(t, S.t0 + 0.05, 0.35), sw > 0.5 ? 1 : -1, -0.01, 40);
+      strip("his write-up: failure path → success path", 540, 760, 26, C.ink, C.note, 0.01, pop(t, Q.swapped, 0.35), F.ui(700, 26));
+      const ph = (t * 1.8) % 1, tries = ["•••", "••••••", "•", "••••••••••"];
+      ctx.save(); ctx.translate(...boil(t, 51, 2));
+      loginCard(540, 930, 380, 0.03, pop(t, Q.success - 0.3, 0.35), { pwText: tries[Math.floor(t * 1.8) % 4], state: ph > 0.5 ? 2 : 0 });
       ctx.restore();
-      strip("no comment on the wind-down, per NetInfluencer", 540, 960, 30, C.ink2, C.card, -0.01, seg(t, Q.laws, Q.laws + 0.3), F.ui(600, 30));
-      SRC("NetInfluencer · GamingToday · Investing.com", 540, 1065, p);
     },
-    // 10: existing players reportedly keep access; new players get a closed door
+    // 6: flaw 2 — open APIs
     (t, S) => {
-      const a = pop(t, Q.existing - 0.2, 0.35), b = pop(t, Q.newp - 0.3, 0.35);
-      ctx.save(); ctx.translate(...boil(t, 71, 2));
-      pcard(300, 640, 400, 420, -0.04, C.card, 18, a);
-      txt("EXISTING", 300, 520, F.title(56), C.ink, "center", a); check(300, 640, 1.6, C.green, seg(t, Q.keep - 0.2, Q.keep + 0.2));
-      txt("keep access", 300, 770, F.ui(700, 34), C.green, "center", a); txt("(reportedly)", 300, 810, F.ui(500, 26), C.ink3, "center", a);
-      ctx.restore();
-      ctx.save(); ctx.translate(...boil(t, 73, 2));
-      pcard(780, 640, 400, 420, 0.04, C.card, 18, b);
-      txt("NEW", 780, 520, F.title(56), C.ink, "center", b);
-      ctx.globalAlpha *= clamp(b); rr(710, 570, 140, 200, 8); pfill("#8A5A3C", 0.6); ctx.beginPath(); ctx.arc(825, 675, 8, 0, 7); ctx.fillStyle = C.yellow; ctx.fill();
-      ctx.restore();
-      cross(780, 670, 110, pop(t, Q.door10 - 0.2, 0.35));
-      SRC("NetInfluencer (citing sweepstakes trade sites) · Casinos.com", 540, 1065, a);
+      const p = pop(t, S.t0 + 0.05, 0.35);
+      stepBadge(2, 110, 420, true, p);
+      server(780, 650, 280, 360, "PASSPORT DATA", t, p);
+      ctx.save(); ctx.translate(...boil(t, 61, 2)); pcard(260, 520, 300, 130, -0.04, C.card, 14, pop(t, Q.anyone - 0.6, 0.35));
+      txt("ANYONE", 260, 520, F.title(48), C.ink, "center", pop(t, Q.anyone - 0.6, 0.35)); txt("no key, no login", 260, 560, F.ui(600, 22), C.ink2, "center", pop(t, Q.anyone - 0.6, 0.35)); ctx.restore();
+      arrow(420, 620, 560, t, pop(t, Q.pipes - 0.2, 0.35));
+      for (let i = 0; i < 3; i++) { const ph = (t * 0.7 + i / 3) % 1; strip('{ "passport": "████" }', lerp(620, 300, ph), 760 + i * 60, 22, "#D8E6D0", "#2E3440", 0, clamp(Math.sin(ph * Math.PI) * 1.5) * pop(t, Q.anyone - 0.3, 0.35), '600 22px "Courier New", monospace'); }
+      strip("API = the data pipe behind a website", 540, 975, 28, C.ink, C.note, -0.01, pop(t, Q.pipes - 0.2, 0.35), F.ui(700, 28));
+      SRC("Al Jazeera · The Record · AP", 540, 1060, p);
     },
-    // 11: verdict — the door closes Dec 11; the lawsuits decide the rest
+    // 7: Zambia — search by name, no login
+    (t, S) => {
+      const q = "name: example", n = Math.floor(q.length * seg(t, S.t0 + 0.2, Q.byname + 0.2));
+      searchBar(540, 450, 760, q.slice(0, n), pop(t, S.t0 + 0.05, 0.35), true, t);
+      for (let i = 0; i < 4; i++) { const k = pop(t, Q.byname + 0.2 + i * 0.15, 0.3); ctx.save(); ctx.translate(...boil(t, 71 + i, 1.5)); pcard(540, 580 + i * 92, 760, 76, 0, C.card, 10, k);
+        txt("passport no.", 200, 590 + i * 92, F.ui(600, 26), C.ink2, "left", k); ctx.globalAlpha = clamp(k); ctx.fillStyle = C.ink; ctx.fillRect(390, 568 + i * 92, 300, 30); ctx.restore(); }
+      stamp("NO LOGIN", 820, 900, C.red, seg(t, Q.nologin - 0.25, Q.nologin + 0.1), -0.08, 64);
+      SRC("The Record (11 Dec 2026) · Zveare write-up", 540, 1060, pop(t, S.t0, 0.4));
+    },
+    // 8: flaw 3 — leaky answers (Fiji)
+    (t, S) => {
+      const p = pop(t, S.t0 + 0.05, 0.35);
+      stepBadge(3, 110, 420, true, p);
+      phone(300, 680, 280, 480, -0.03, p, (w, h) => {
+        txt("Enter the code", 0, -h / 2 + 100, F.ui(700, 26), C.ink, "center");
+        txt("we sent you", 0, -h / 2 + 134, F.ui(600, 22), C.ink2, "center");
+        for (let i = 0; i < 6; i++) { rr(-w / 2 + 24 + i * ((w - 48) / 6), -h / 2 + 170, (w - 48) / 6 - 8, 56, 8); pfill("#FFFFFF", 0.2, 0.03); }
+      });
+      const k = pop(t, Q.codes - 0.6, 0.35);
+      codeCard(770, 640, 420, 300, ["HTTP 200", "{", '  "code": "481920"', "}"], k, seg(t, Q.codes - 0.2, Q.codes) > 0.5 ? 2 : -1, 0.03, 28);
+      strip("server response · example values", 770, 830, 22, C.ink2, C.card, 0.02, k, F.ui(600, 22));
+      strip("the answer was in the reply", 540, 960, 34, "#FFFFFF", C.red, -0.01, pop(t, Q.codes - 0.1, 0.35), F.ui(700, 34));
+      SRC("Eaton Zveare write-up (Fiji ImmiHub) · IBTimes", 540, 1060, p);
+    },
+    // 9: flaw 4 — one request creates a super admin (Ghana)
+    (t, S) => {
+      const p = pop(t, S.t0 + 0.05, 0.35);
+      stepBadge(4, 110, 420, true, p);
+      codeCard(540, 540, 860, 230, ["POST /users", '{ "role": "SUPER_ADMIN" }'], pop(t, Q.request - 0.4, 0.35), -1, -0.01, 36);
+      strip("one request · example", 830, 410, 22, C.ink2, C.note, 0.03, pop(t, Q.request - 0.4, 0.35), F.ui(600, 22));
+      arrow(540, 540, 700, t, 0);
+      const k = pop(t, Q.superadmin - 0.3, 0.35);
+      ctx.save(); ctx.translate(...boil(t, 91, 2)); pcard(540, 820, 560, 170, 0.02, C.note, 16, k);
+      title("SUPER ADMIN ✓", 540, 845, 70, C.red, "center", k); ctx.restore();
+      SRC("Eaton Zveare write-up (Ghana eCIMS, since replaced) · Al Jazeera", 540, 1060, p);
+    },
+    // 10: inside — approve, deny, change the fee
+    (t, S) => {
+      const p = pop(t, S.t0 + 0.05, 0.35);
+      ctx.save(); ctx.translate(...boil(t, 101, 2)); doc(400, 690, 440, 540, -0.03, "VISA APPLICATION", p); txt("example", 400, 900, F.ui(600, 24), C.ink3, "center", p); ctx.restore();
+      const cyc = Math.floor((t - Q.approve) * 1.2);
+      if (t > Q.approve - 0.2) stamp(cyc % 2 ? "DENIED" : "APPROVED", 400, 700, cyc % 2 ? C.red : C.green, seg(t, Q.approve - 0.2 + cyc / 1.2, Q.approve + cyc / 1.2), -0.12, 60);
+      const f = pop(t, Q.fees - 0.4, 0.35);
+      ctx.save(); ctx.translate(820, 560); ctx.rotate(0.12 + Math.sin(t * 2) * 0.04); rr(-120, -70, 240, 140, 14); ctx.globalAlpha = clamp(f); pfill(C.yellow, 1);
+      txt("VISA FEE", 0, -14, F.ui(700, 28), C.ink, "center"); txt("$ ??? · example", 0, 34, F.ui(700, 26), C.red, "center"); ctx.restore();
+      strip("he says he could", 820, 760, 28, C.ink, C.card, 0.02, p, F.ui(700, 28));
+      SRC("CNBC · Al Jazeera · The Record", 540, 1060, p);
+    },
+    // 11: scale — 2.47M Nigeria, 1.3M Ethiopia
+    (t, S) => {
+      const g = expOut(seg(t, Q.ng, Q.m247 + 0.5));
+      title((2.47 * g).toFixed(2) + "M", 380, 640, 150, C.yellow, "center", g > 0.02 ? 1 : 0);
+      txt("Nigeria · domestic passport applications", 380, 710, F.ui(700, 28), C.ink, "center", pop(t, S.t0, 0.4));
+      const k = pop(t, Q.eth - 0.2, 0.35), g2 = expOut(seg(t, Q.eth, Q.m13 + 0.5));
+      ctx.save(); ctx.translate(...boil(t, 111, 2)); pcard(800, 860, 420, 220, 0.04, C.card, 16, k);
+      title((1.3 * g2).toFixed(1) + "M", 800, 880, 100, C.red, "center", k); txt("Ethiopia · e-visa applications", 800, 935, F.ui(700, 24), C.ink2, "center", k); ctx.restore();
+      SRC(SRC_ZV + " · Al Jazeera", 540, 1060, pop(t, S.t0, 0.4));
+    },
+    // 12: the turn — then he published proof
+    (t, S) => {
+      for (let i = 0; i < 5; i++) { ctx.save(); ctx.translate(...boil(t, 121 + i, 2)); passDoc(300 + i * 120, 680 - Math.abs(i - 2) * 20, 200, (i - 2) * 0.12, pop(t, S.t0 + 0.2 + i * 0.12, 0.3), "", i % 2 ? "VISA" : "PASSPORT", i); ctx.restore(); }
+      stamp("REDACTED", 540, 700, C.red, seg(t, Q.redacted - 0.25, Q.redacted + 0.1), -0.1, 80);
+      strip("generic illustration · not the real images", 540, 980, 24, C.ink2, C.card, 0, pop(t, S.t0 + 0.4, 0.35), F.ui(600, 24));
+    },
+    // 13: names, part 1
+    namesScene(NAMES_A, 13),
+    // 14: names, part 2
+    namesScene(NAMES_B, 14),
+    // 15: not verified; OpenAI says Altman's passport replaced
+    (t, S) => {
+      for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(...boil(t, 151 + i, 2)); passDoc(300 + i * 130, 620, 190, (i - 1) * 0.1, 1, "", "PASSPORT", i + 3); ctx.restore(); }
+      stamp("NOT VERIFIED", 430, 640, C.red, seg(t, Q.verify - 0.25, Q.verify + 0.1), -0.1, 58);
+      const k = pop(t, Q.openai - 0.3, 0.35);
+      ctx.save(); ctx.translate(...boil(t, 155, 2)); pcard(800, 800, 440, 240, 0.03, C.note, 16, k);
+      txt("OpenAI:", 800, 740, F.ui(700, 30), C.red, "center", k); txt("Altman's passport", 800, 790, F.ui(700, 32), C.ink, "center", k); txt("has since been replaced", 800, 835, F.ui(700, 32), C.ink, "center", k); ctx.restore();
+      check(980, 690, 0.8, C.green, seg(t, Q.replaced - 0.1, Q.replaced + 0.3));
+      SRC("AP · CNBC · Al Jazeera · Reuters via Fox News", 540, 1060, pop(t, S.t0, 0.4));
+    },
+    // 16: reported, fixed; Nigeria confirms, UK investigating
+    (t, S) => {
+      const steps = [["DEC 2025", "reported", Q.reported], ["2026", "fixed, he says", Q.fixed], ["10 DEC 2026", "Black Hat talk", Q.fixed + 0.5]];
+      steps.forEach(([d, s, at], i) => { const k = pop(t, at - 0.2, 0.35), x = 220 + i * 320; ctx.save(); ctx.translate(...boil(t, 161 + i, 2)); pcard(x, 500, 270, 140, (i - 1) * 0.03, C.card, 14, k); txt(d, x, 505, F.title(42), C.ink, "center", k); txt(s, x, 545, F.ui(700, 24), C.ink2, "center", k); ctx.restore(); if (i < 2) arrow(x + 140, x + 180, 500, t, k, false); });
+      check(540, 610, 0.8, C.green, seg(t, Q.fixed, Q.fixed + 0.3));
+      const a = pop(t, Q.breach - 0.4, 0.35), b = pop(t, Q.britain - 0.3, 0.35);
+      ctx.save(); ctx.translate(...boil(t, 165, 2));
+      pcard(330, 820, 420, 170, -0.03, C.note, 14, a); txt("NIGERIA", 330, 800, F.title(44), C.ink, "center", a); txt("confirmed a breach", 330, 845, F.ui(700, 28), C.red, "center", a);
+      pcard(770, 820, 420, 170, 0.03, C.card, 14, b); txt("UNITED KINGDOM", 770, 800, F.title(40), C.ink, "center", b); txt("urgently investigating", 770, 845, F.ui(700, 28), C.ink2, "center", b);
+      ctx.restore();
+      SRC(SRC_AP, 540, 1060, pop(t, S.t0, 0.4));
+    },
+    // 17: verdict — nobody cracked the passports; the doors were never locked (keeps moving)
+    (t, S) => {
+      const p = pop(t, S.t0 + 0.05, 0.4), sw = 0.35 + 0.25 * Math.sin(t * 2.2);
+      ctx.save(); ctx.translate(...boil(t, 171, 2));
+      rr(200, 420, 420, 560, 12); ctx.globalAlpha = clamp(p); pfill("#7A5A48", 1);
+      passDoc(410, 700, 200, 0, 1, "", "PASSPORT", 9);
+      ctx.save(); ctx.translate(215, 435); ctx.scale(1 - sw, 1); rr(0, 0, 390, 530, 8); pfill("#B98A6C", 0.8); ctx.restore();
+      ctx.restore();
+      padlock(830, 640, 1.2, 0.9 + 0.1 * Math.sin(t * 3), C.amber, p);
+      txt("NEVER LOCKED", 830, 830, F.title(52), C.red, "center", pop(t, Q.locked - 0.3, 0.35));
+      strip("the door: the login", 410, 1010, 28, C.ink, C.card, -0.02, pop(t, Q.doors - 0.2, 0.35), F.ui(700, 28));
+    },
+    // 18: CTA — check on the server; send to your developer
     (t, S) => {
       const p = pop(t, S.t0 + 0.05, 0.4);
-      const sw = inOut(seg(t, Q.closes - 0.3, Q.closes + 0.4));
-      ctx.save(); ctx.globalAlpha = clamp(p); ctx.translate(420, 640);
-      rr(-170, -300, 340, 600, 10); pfill("#3A2A22", 1);
-      ctx.save(); ctx.translate(-160, 0); ctx.scale(lerp(0.35, 1, sw), 1); rr(0, -290, 320, 580, 8); pfill("#8A5A3C", 0.8); ctx.beginPath(); ctx.arc(280, 0, 12, 0, 7); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore();
-      ctx.save(); ctx.translate(0, -120); ctx.rotate(Math.sin(t * 3) * 0.06); rr(-110, -40, 220, 80, 10); pfill(C.card, 0.6); txt("CLOSED · DEC 11", 0, 10, F.ui(700, 26), C.red, "center"); ctx.restore();
-      ctx.restore();
-      for (let i = 0; i < 4; i++) doc(790, 520 + i * 70, 190, 240, (i - 1.5) * 0.06 + Math.sin(t * 2 + i) * 0.02, "LAWSUIT", seg(t, Q.lawsuits11 - 0.4 + i * 0.1, Q.lawsuits11 + i * 0.1));
-    },
-    // 12: CTA — check your state's rules; send to a friend with Stake Cash
-    (t, S) => {
-      const p = pop(t, S.t0 + 0.05, 0.4);
-      ctx.save(); ctx.globalAlpha = clamp(p); ctx.translate(...boil(t, 81, 2));
-      pcard(540, 560, 820, 340, -0.02, C.card);
-      txt("ON A SWEEPS SITE?", 540, 450, F.ui(700, 30), C.red, "center");
-      const k = seg(t, Q.check - 0.2, Q.check + 0.3);
-      check(220, 540, 0.9, C.green, k); txt("check your state's rules", 270, 555, F.ui(700, 40), C.ink, "left", 0.4 + 0.6 * k);
-      check(220, 620, 0.9, C.green, k); txt("know when your coins can be redeemed", 270, 635, F.ui(600, 30), C.ink2, "left", 0.4 + 0.6 * k);
-      txt("18+ · educational, not gambling advice", 540, 700, F.ui(500, 24), C.ink3, "center");
+      ctx.save(); ctx.globalAlpha = clamp(p); ctx.translate(...boil(t, 181, 2));
+      pcard(540, 590, 860, 360, -0.02, C.card);
+      txt("FOR BUILDERS", 540, 460, F.ui(700, 30), C.red, "center");
+      cross(210, 545, 30, 1); txt("browser decides who's in", 260, 560, F.ui(700, 38), C.ink3, "left");
+      const k = seg(t, Q.server - 0.2, Q.server + 0.3);
+      check(210, 650, 0.8, C.green, k); txt("server decides, every request", 260, 665, F.ui(700, 38), C.ink, "left", 0.4 + 0.6 * k);
       ctx.restore();
       const sk = pop(t, Q.send - 0.2, 0.45);
-      ctx.save(); ctx.globalAlpha = clamp(sk); ctx.translate(540, 900); ctx.rotate(-0.02); const s = 1 + 0.03 * Math.sin(Math.floor(t * 12) * 0.7); ctx.scale(s, s);
-      rr(-400, -60, 800, 120, 60); pfill(C.yellow, 1);
-      txt("↗ SEND TO A FRIEND WITH STAKE CASH", 0, 14, F.ui(700, 36), C.ink, "center");
-      ctx.restore();
+      ctx.save(); ctx.globalAlpha = clamp(sk); ctx.translate(520, 905); ctx.rotate(-0.02); const s = 1 + 0.03 * Math.sin(Math.floor(t * 12) * 0.7); ctx.scale(s, s);
+      rr(-380, -60, 760, 120, 60); pfill(C.yellow, 1); txt("↗ SEND TO YOUR DEVELOPER", 0, 13, F.ui(700, 40), C.ink, "center"); ctx.restore();
     },
-    // 13: end card
+    // 19: end card
     (t, S) => {
       const p = pop(t, S.t0 + 0.05, 0.45);
-      seal(540, 620, 200, "DEC 11", "NEW SIGN-UPS STOP", t, p, 120);
+      seal(540, 620, 200, "ANY", "PASSWORD", t, p, 130);
       spark(260, 470, 40, t, C.yellow, p); spark(820, 820, 30, t, C.yellow, p);
       strip("Follow for one of these every day", 540, 960, 40, C.ink, C.card, -0.015, seg(t, S.t0 + 0.4, S.t0 + 0.8), F.ui(700, 40));
     }
