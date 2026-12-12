@@ -1,0 +1,11 @@
+facts: PASS (16 claims in projects/2026-12-19-passport-god-mode/FACTS.md; each with >= 2 sources: Eaton Zveare's write-up + The Record/CNBC/AP/Al Jazeera/Fox/IBTimes/Premium Times; names voiced as "appear to show", unverified except Altman via OpenAI)
+duration: PASS (119.3 s; tail ~1 s)
+loudness: PASS (-15.4 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS (all lines heard correctly; Whisper 258 mix / 258 voice)
+hook: PASS (first sentence "Any password worked." ends 1.11 s; promise ends ~9.6 s; login card at frame 0)
+stills review: PASS (one fix pass)
+contact sheet: PASS
+cover: PASS (hook inside the 3:4 crop, readable at 120 px; "6" countries from FACTS.md, attributed)
+posts: PASS (IG caption, X main post 244 chars, YT title 41 chars, no < or >)
+creator approval: PASS (creator asked to publish the latest reel on 12 Dec 2026; it names real people, so it was held for approval)
