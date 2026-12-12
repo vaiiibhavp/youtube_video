@@ -36,10 +36,12 @@
   // data dots streaming toward the host
   for (let i = 0; i < 70; i++) { const x = 880 + rnd(i) * 340, y = 60 + rnd(i * 3.1) * 520; ctx.fillStyle = i % 5 ? "rgba(185,231,201,0.55)" : "rgba(217,71,43,0.85)"; ctx.fillRect(x, y, 6 + rnd(i * 7) * 10, 6); }
   // headline (left)
-  title("THE ALGORITHM", 80, 190, 128, "#FFFFFF");
-  const w2 = title("THAT WATCHES", 80, 320, 128, "#FFFFFF");
-  ctx.save(); ctx.rotate(-0.015); rr(66, 360, 660, 150, 10); shadow(true, 1.2); ctx.fillStyle = C.red; ctx.fill(); shadow(false); ctx.restore();
-  title("YOU GAMBLE", 92, 486, 128, C.yellow, 620);
+  // variants via ?v=1|2|3 (lines: white, white, yellow-on-red)
+  const V = { 1: ["THE ALGORITHM", "THAT WATCHES", "YOU GAMBLE"], 2: ["YOUR CASINO", "KNOWS BEFORE", "YOU DO"], 3: ["HOW AI SPOTS", "A GAMBLING", "PROBLEM"] }[new URLSearchParams(location.search).get("v") || "1"];
+  title(V[0], 80, 190, 128, "#FFFFFF");
+  const w2 = title(V[1], 80, 320, 128, "#FFFFFF");
+  ctx.save(); ctx.rotate(-0.015); ctx.font = T(128); const bw = Math.min(660, ctx.measureText(V[2]).width + 52); rr(66, 360, bw, 150, 10); shadow(true, 1.2); ctx.fillStyle = C.red; ctx.fill(); shadow(false); ctx.restore();
+  title(V[2], 92, 486, 128, C.yellow, 620);
   // risk gauge card
   ctx.save(); ctx.translate(1060, 205); ctx.scale(0.95, 0.95);
   rr(-150, -150, 300, 190, 18); shadow(true); ctx.fillStyle = C.card; ctx.fill(); shadow(false);
