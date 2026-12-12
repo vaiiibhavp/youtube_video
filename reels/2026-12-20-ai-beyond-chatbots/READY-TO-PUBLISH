@@ -1,0 +1,11 @@
+facts: PASS (tech explainer, no sourced figures; mechanism checked against vendor docs + EU AI Act Art. 14 in projects/2026-12-20-ai-beyond-chatbots/FACTS.md; all on-screen values labelled "example")
+duration: PASS (85.2 s; last word ends 83.86 s, tail 1.31 s)
+loudness: PASS (-15.5 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS (all lines heard correctly; Whisper 193 mix / 193 voice)
+hook: PASS (first sentence ends 1.96 s; promise ends 6.95 s; hook text + bus motion at frame 0)
+stills review: PASS (one fix pass)
+contact sheet: PASS
+cover: PASS (hook only, no numbers; inside 3:4 crop; readable at 120 px)
+posts: PASS (IG caption, X main post < 280 chars, YT title 37 chars, 18+ line on all three, no < or >)
+publish dry runs: NOT RUN HERE (IG/YT secrets not set in this session; Actions dry-runs before posting)
