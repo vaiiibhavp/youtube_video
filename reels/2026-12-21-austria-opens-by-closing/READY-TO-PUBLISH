@@ -1,0 +1,11 @@
+facts: PASS (every voiced claim has ≥ 2 sources: Austrian Parliament PK 1210 + ORF/APA/heute.at + iGB/DLA Piper/CasinoBeats; dropped figures listed in FACTS.md)
+duration: PASS (90.7 s; last word ends 89.57 s, tail 1.09 s)
+loudness: PASS (-15.6 LUFS integrated)
+black frames: PASS (blackdetect: none)
+voice: PASS (all lines heard correctly after the win2day phoneme fix; Whisper 212 mix / 211 voice)
+hook: PASS (first sentence ends 1.69 s; promise ends 9.40 s; headline + OPEN sign + moving timeline at frame 0)
+stills review: PASS (one fix pass)
+contact sheet: PASS
+cover: PASS (hook inside 3:4 crop, readable at 120 px; the one number is sourced)
+posts: PASS (IG line 1 is 97 chars, X main post 257 chars, YT title 48 chars, 18+ line on all three, no < or >)
+publish dry runs: NOT RUN HERE (IG/YT secrets not set in this session; Actions dry-runs before posting)
