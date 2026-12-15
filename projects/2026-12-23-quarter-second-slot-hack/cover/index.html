@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@500;600;700&display=swap">
+<style>html,body{margin:0;background:#1B1226}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../film/clay.js"></script>
+<script>
+// Instagram Reel cover in the claymation look. Reads cover.json: kicker, hook[2-4] (last line yellow on a red clay block), source.
+// The 3:4 profile-grid crop is y 240-1680, so everything important sits inside it.
+(async function () {
+  const J = window.COVER_JSON || { kicker: "Slot hack", hook: ["You're the", "hacker.", "0.25 seconds"], source: "" };
+  await Promise.all(['400 100px "Titan One"', "700 50px Fredoka", "600 50px Fredoka"].map((f) => document.fonts.load(f))); await document.fonts.ready;
+  const ctx = document.getElementById("c").getContext("2d"), K = ClayKit(ctx);
+  K.backdrop(1080, 1920, "#5B2E9E", "#3A2A6B", 1330, { sx: 540, sy: 900, blobs: [[120, 620, 280, "#8A5AD0"], [960, 1000, 320, "#8A5AD0"]] });
+  K.ball(84, 320, 20, "#F2B92E", { sh: 0.5 });
+  const bw = K.measure("Inside iGaming Tech", K.FU(700, 30)) + 30; K.sign("Inside iGaming Tech", 116 + bw / 2, 320, 30, "#FFF3D6", "#2A1B33", -0.012, 1, K.FU(700, 30));
+  const kk = (J.kicker || "").toUpperCase(), kw = K.measure(kk, K.FU(700, 28)) + 28; K.sign(kk, 1016 - kw / 2, 322, 28, "#E2452F", "#FFF3D6", 0.02, 1, K.FU(700, 28));
+  const hook = J.hook || [], fit = (s) => { let p = 210; ctx.font = K.FT(p); while (ctx.measureText(s).width > 960 && p > 60) { p -= 2; ctx.font = K.FT(p); } return p; };
+  let y = 380;
+  hook.forEach((s, i) => {
+    const px = Math.min(fit(s), 170), last = i === hook.length - 1; y += px * 1.0;
+    if (last) { ctx.font = K.FT(px); const w = ctx.measureText(s).width; K.slab(540 - w / 2 - 34, y - px * 0.92, w + 68, px * 1.24, 40, "#E2452F", { rot: -0.012 }); }
+    K.text(s, 540, y, px, last ? "#F2B92E" : "#FFF3D6", "center", 1, 0, "#1B1226"); y += px * 0.16;
+  });
+  K.slot(290, 1600, 0.92, { reels: ["7", "7", "7"], glow: 0.6 }, 0);
+  K.figure(790, 1620, 1.0, { body: "#3E9B6A", pants: "#39456E", hat: "hood", glasses: true, armR: 118, look: [-0.8, -0.2], mouth: "smile", hold: "phone", flip: true, blink: false }, 0);
+  if (J.source) K.sign(J.source, 540, 1650, 24, "#E9DDC4", "#2A1B33", -0.005, 1, K.FU(600, 24));
+  window.READY = true;
+})();
+</script></body></html>
