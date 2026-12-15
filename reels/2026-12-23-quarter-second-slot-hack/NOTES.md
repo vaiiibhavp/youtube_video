@@ -14,10 +14,10 @@
 - **Claymation: drawn in code, not AI video.** The reference is photoreal AI-generated claymation. There's no image or video model in this pipeline, so `film/clay.js` draws the clay look in Canvas 2D: every shape is a lit lump (light top-left, dark bottom-right) with a bevel, a thumb-print texture and a soft shadow; figures are built from balls, slabs and tubes; the scene clock runs at 12 fps ("on twos") with a slight boil, like stop-motion. It reads as clay, but it is flatter than the reference. I first tried real 3D (three.js) for a closer match; the session's safety check blocked downloading the library, so I stayed with the existing toolchain.
 - **Two CLAUDE.md rules set aside, because the creator asked:** "no other characters" (this reel has clay people: the hacker, players, a manager, a security guard, an agent) and the Lottie host (not used: a flat vector host clashes with clay, and the hacker is the lead). None of the figures depicts a real person, and nobody is named.
 
-**Status: NOT marked ready to publish.** Two reasons:
+**Status: marked ready on 15 Dec 2026 because the creator approved publishing** after seeing the reel and these two caveats:
 1. **Sourcing.** WIRED's 2017 article is the original source and I couldn't open it (the fetch tool refuses wired.com; NPR's transcript returned 503). Every claim is checked against two secondary write-ups of it (iTechPost, LCB), which is below CLAUDE.md's bar. Two details rest on one source: "two years later … Singapore" and the 0.25 s figure. See FACTS.md.
 2. **New style and characters.** This is the first claymation reel, so the creator should see it before it goes out.
-To publish, check the three "claims to double-check" below against WIRED, then add `READY-TO-PUBLISH`.
+The "claims to double-check" below are still open against WIRED.
 
 ## Script (~235 words, our own wording)
 1. You're a hacker. You've got a quarter second to beat this *slot.*
@@ -79,4 +79,4 @@ See `projects/2026-12-23-quarter-second-slot-hack/FACTS.md`: iTechPost (8 Feb 20
 - **Contact sheet:** every scene is live. A few sampled frames land mid-entrance (the promise cards before they pop, the buzz scene before its labels). That's expected.
 - **Cover:** the hook "You're the / hacker. / 0.25 seconds" (the last line yellow on a red clay block), the "SLOT HACK" kicker, the slot on 7-7-7 and the clay hacker with a phone, plus the source line. Everything sits inside the 3:4 crop.
 - **Publish dry runs:** not run (the reel isn't marked ready, and no keys are set in this session). The Instagram caption and YouTube title/description parse with the scripts' own patterns (caption 808 characters, title 51).
-- **Marked ready:** no. See "Status" above.
+- **Marked ready:** yes, on the creator's approval (15 Dec 2026). See "Status" above.

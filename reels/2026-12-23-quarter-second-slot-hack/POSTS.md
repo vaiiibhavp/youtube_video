@@ -1,6 +1,6 @@
 # POSTS: 2026-12-23-quarter-second-slot-hack
 
-Creator-requested reel: the 2014 slot-machine cheat that predicted a pseudorandom number generator, told in second person. Gambling topic (18+). Claims follow `projects/2026-12-23-quarter-second-slot-hack/FACTS.md` and are attributed to published reports. No person or manufacturer is named. **Not marked ready to publish: see NOTES.md.**
+Creator-requested reel: the 2014 slot-machine cheat that predicted a pseudorandom number generator, told in second person. Gambling topic (18+). Claims follow `projects/2026-12-23-quarter-second-slot-hack/FACTS.md` and are attributed to published reports. No person or manufacturer is named.
 
 ## Instagram Reel
 

@@ -1,0 +1,11 @@
+reel: 2026-12-23-quarter-second-slot-hack (creator-requested claymation reel)
+approval: creator approved publishing on 15 Dec 2026 ("push this reel to insta and youtube"), after being told the sourcing limits below
+facts: CREATOR-APPROVED WITH CAVEATS - every claim matches two secondary write-ups (iTechPost, LCB) of WIRED's 2017 article, which could not be opened in the build session; "two years later ... Singapore" and the 0.25 s figure rest on one of them; "time for a thumb to move" is our explanation (see FACTS.md)
+voice: PASS - asr.py heard every line correctly
+duration: PASS - 99.7 s, tail 1.3 s
+loudness: PASS - -15.7 LUFS integrated
+black frames: PASS - none
+whisper on mix: PASS - 260 words (voice alone: 261)
+stills / contact sheet: PASS - reviewed, one fix pass
+cover: PASS - cover.png + cover-grid-3x4.png reviewed, hook inside the 3:4 crop
+post copy: PASS - Instagram caption and YouTube title/description parse; 18+ line present
