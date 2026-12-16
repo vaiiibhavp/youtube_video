@@ -1,0 +1,12 @@
+reel: 2026-12-26-green-dashboard-stuck-players (topic-sheet row 11, tech explainer)
+facts: PASS - no sourced figures; every mechanism step backed by >= 2 engineering references with exact quotes (FACTS.md); all on-screen numbers labelled "example"
+voice: PASS - asr.py heard every line correctly ("win" -> "payout" fix applied)
+hook: PASS - first sentence 4 words, ends 1.06 s; promise ends 8.42 s
+duration: PASS - 97.1 s, tail 1.2 s after last word
+loudness: PASS - -15.6 LUFS integrated
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 237 words (voice alone: 237)
+stills: PASS - reviewed, one fix pass (see NOTES.md)
+contact sheet: PASS - reviewed, empty-stage fix applied and re-rendered
+cover: PASS - cover.png + cover-grid-3x4.png reviewed, hook inside the 3:4 crop, readable at 120 px
+post copy: PASS - Instagram caption and YouTube title/description parse; secrets not set in the build session, so the real dry run happens in Actions
