@@ -64,4 +64,4 @@ See `projects/2026-12-25-white-label-creators/FACTS.md`: NPR and Engadget (Twitc
 - **Whisper (small.en):** 240 words from the final mix and 240 from the voice alone.
 - **Cover:** the hook "Casinos pay / for players. / Streamers / have them" (the last line yellow on a red block), the WHITE LABEL kicker and the Lottie host. The whole hook sits inside the 3:4 crop.
 - **Publish dry runs:** not run (no IG/YT keys in this session). The post copy follows the same format as earlier reels.
-- **Marked ready:** **no.** The creator asked to review this reel first. To publish it, add `READY-TO-PUBLISH` (or ask Claude to) before 05:37 UTC on the day it should go out.
+- **Marked ready:** yes, on 16 Dec 2026, after the creator reviewed the reel and asked to push it to Instagram and YouTube. Published via a manual run of the GitHub Actions publish workflow.

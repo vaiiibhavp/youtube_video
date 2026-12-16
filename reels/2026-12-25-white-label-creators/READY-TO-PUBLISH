@@ -1,0 +1,8 @@
+approval: creator asked to publish to Instagram and YouTube after reviewing the reel (16 Dec 2026)
+facts: PASS - FACTS.md; Twitch 2022 claim in NPR + Engadget; white-label mechanics in 3+ trade/vendor explainers; no money figures; illustrative values labelled example
+duration: PASS - 94.27 s, tail 1.0 s
+loudness: PASS - -15.6 LUFS integrated
+black frames: PASS - none
+voice: PASS - asr heard every line; Whisper 240 words on mix vs 240 on voice
+stills/contact sheet/cover: PASS - reviewed; empty-stage scenes fixed and re-rendered
+publish dry runs: run by the GitHub Actions publish workflow (no keys in this session)
