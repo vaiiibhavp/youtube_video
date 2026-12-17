@@ -1,0 +1,12 @@
+reel: 2026-12-27-nebraska-voted-no (news day, US / Nebraska)
+facts: PASS - every claim in FACTS.md has >= 2 sources (Nebraska AG releases 11 + 16 Dec 2026 plus Gaming Intelligence, Gaming.net, WRAL/Optimist, KLKN-TV, Defirate, WOWT); company positions attributed ("they argue"); 40-cent contract labelled as the state's example
+voice: PASS - asr.py heard every line correctly ("the vote was no" -> "voters said no" fix applied)
+hook: PASS - first sentence 6 words, ends 1.76 s; promise ends 9.11 s
+duration: PASS - 92.27 s, tail ~1.3 s after last word
+loudness: PASS - -15.5 LUFS integrated
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 219 words (voice alone: 218)
+stills: PASS - reviewed, one fix pass (see NOTES.md)
+contact sheet: PASS - reviewed, empty-stage fix applied and re-rendered
+cover: PASS - cover.png + cover-grid-3x4.png reviewed, hook inside the 3:4 crop, readable at 120 px
+post copy: PASS - POSTS.md claims match FACTS.md; secrets not set in the build session, so the real dry run happens in Actions
