@@ -8,7 +8,7 @@ k = Kokoro(f"{M}/kokoro-v1.0.onnx", f"{M}/voices-v1.0.bin")
 src = open(f"{proj}/film/script.js", encoding="utf8").read()
 lines = json.loads(re.search(r"window\.LINES = (\[[\s\S]*?\]);", src).group(1))
 out = f"{proj}/voice"; os.makedirs(out, exist_ok=True)
-LEAD, GAP, SGAP, TAIL = 0.15, 0.45, 0.22, 1.1
+LEAD, GAP, SGAP, TAIL = 0.1, 0.3, 0.15, 1.0
 parts, lay, t, sr = [], [], LEAD, 24000
 for i, text in enumerate(lines):
     pcs = []

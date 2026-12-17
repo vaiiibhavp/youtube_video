@@ -65,14 +65,16 @@
   const ALLPINS = STORIES.filter(Boolean).map((s) => s.pins[0].ll);
 
   // ---------- sound events ----------
+  const TS = 1.5;
   const EV = [], ev = (t, type, x = {}) => EV.push({ t: +t.toFixed(3), type, ...x });
   ev(0.05, "rise", { dur: 1.2 }); ALLPINS.forEach((_, i) => ev(0.4 + i * 0.16, "tick"));
   for (let i = 1; i <= 10; i++) {
-    ev(st(i), "whoosh"); ev(st(i) + 0.55, "pop");
-    STORIES[i].pins.forEach((_, j) => j && ev(st(i) + 0.9 + j * 0.35, "pop"));
-    if (STORIES[i].count) ev(st(i) + 0.6, "grains", { dur: 1.1 });
-    if (STORIES[i].count || STORIES[i].stat) ev(st(i) + 1.75, "lock");
-    if (STORIES[i].chip) ev(st(i) + 1.9, "stamp");
+    const o = (x) => st(i) + x / TS;
+    ev(st(i), "whoosh"); ev(o(0.55), "pop");
+    STORIES[i].pins.forEach((_, j) => j && ev(o(0.55 + j * 0.35), "pop"));
+    if (STORIES[i].count) ev(o(0.6), "grains", { dur: 0.75 });
+    if (STORIES[i].count || STORIES[i].stat) ev(o(1.75), "lock");
+    if (STORIES[i].chip) ev(o(1.9), "stamp");
   }
   ev(st(11), "whoosh"); ev(st(11) + 0.6, "chime"); ev(LT[11][1] - 0.3, "chord");
   window.EV = EV.sort((a, b) => a.t - b.t);
@@ -234,7 +236,7 @@
   function camAt(t, i) {
     const tgt = i >= 1 && i <= 10 ? STORIES[i].cam : FULL;
     const prev = i >= 2 && i <= 11 ? STORIES[i - 1].cam : FULL;
-    const k = inOut(seg(t, st(i), st(i) + 0.8));
+    const k = inOut(seg(t, st(i), st(i) + 0.6));
     const z = Math.exp(lerp(Math.log(prev.z), Math.log(tgt.z), k));
     const drift = 1 + 0.02 * seg(t, st(i) + 0.8, en(i));   // slow push-in
     return { c: [lerp(prev.c[0], tgt.c[0], k), lerp(prev.c[1], tgt.c[1], k)], z: z * drift };
@@ -255,12 +257,12 @@
       txt("गुरुवार · 17 दिसंबर 2026", 540, 200, MONO(700, 28), C.dim, "center");
       headline(t, "पिछले 24 घंटे", "भारत की 10 बड़ी खबरें", -0.6, true);
     } else if (i <= 10) {
-      const S = STORIES[i], t0 = st(i);
-      extras(t, S, t0);
-      S.pins.forEach((p, j) => pin(p.ll, t, t0 + 0.55 + j * 0.35, 1, p.l, p.s, p.left));
-      headline(t, S.h[0], S.h[1], t0);
-      statBlock(t, S, t0);
-      footer(t, S.src, t0);
+      const S = STORIES[i], t0 = st(i), tt = t0 + (t - t0) * TS;   // in-scene animations run TS x faster
+      extras(tt, S, t0);
+      S.pins.forEach((p, j) => pin(p.ll, tt, t0 + 0.55 + j * 0.35, 1, p.l, p.s, p.left));
+      headline(tt, S.h[0], S.h[1], t0);
+      statBlock(tt, S, t0);
+      footer(tt, S.src, t0);
     } else {   // outro: zoomed out, every pin, follow button
       ALLPINS.forEach((ll, j) => pin(ll, t, st(11) + 0.2 + j * 0.06, 1, null, "", false, false));
       headline(t, "हर दिन की खबरें,", "नक्शे पर", st(11), true);
