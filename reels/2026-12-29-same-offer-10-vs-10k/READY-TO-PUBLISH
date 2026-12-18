@@ -1,0 +1,10 @@
+reel: 2026-12-29-same-offer-10-vs-10k (creator request, new portrait host)
+facts: PASS - one sourced figure (Entain A$185M, 3 sources); mechanism references in FACTS.md; all other values labelled example
+voice: PASS - asr.py heard every line correctly (am_michael)
+hook: PASS - first sentence 5 words, ends ~1.2 s; promise ends 9.11 s
+duration: PASS - 101.0 s, tail ~1.3 s after last word
+loudness: PASS - -15.7 LUFS integrated
+black frames: PASS - none
+whisper on mix: PASS - 238 words (voice alone: 237)
+stills / contact sheet / cover: PASS - reviewed
+approval: creator asked to publish to Instagram and YouTube (18 Dec 2026)
