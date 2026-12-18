@@ -1,0 +1,12 @@
+reel: 2026-12-30-one-api-whole-lobby (topic-sheet row 12, tech explainer)
+facts: PASS - no sourced figures; every mechanism step backed by >= 2 independent references with exact quotes (FACTS.md); all on-screen values labelled "example"
+voice: PASS - am_michael; asr.py heard every line correctly ("One API" -> "One hub" and API phoneme fix applied)
+hook: PASS - first sentence 6 words, ends 2.0 s; promise ends 9.54 s
+duration: PASS - 110.4 s, tail 1.3 s after last word
+loudness: PASS - -15.4 LUFS integrated
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 264 words (voice alone: 264)
+stills: PASS - reviewed, one fix pass (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - cover.png + cover-grid-3x4.png reviewed, hook inside the 3:4 crop, readable at 120 px
+post copy: PASS - Instagram caption and YouTube title/description parse; secrets not set in the build session, so the real dry run happens in Actions
