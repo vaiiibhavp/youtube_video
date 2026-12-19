@@ -115,6 +115,27 @@
     ctx.font = T(44); ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.fillText("NO PURCHASE", 0, -20); ctx.fillText("NECESSARY", 0, 40);
         ctx.restore();
     stamp("NOT ENOUGH", 1000, 355, 56, -0.12);
+  } else if (v === "g" || v === "h") {
+    // "Launching sweeps? Watch this first" (the whole checklist is the payoff)
+    if (v === "g") {
+      title("LAUNCHING A", 70, 150, 110, "#FFFFFF", 700);
+      title("SWEEPS CASINO?", 70, 285, 122, "#FFFFFF", 700);
+      redBlock("WATCH THIS", 70, 445, 136, 660);
+      redBlock("FIRST", 70, 600, 136, 660, 0.012);
+    } else {
+      title("DON'T LAUNCH", 70, 150, 120, "#FFFFFF", 700);
+      title("YOUR SWEEPS", 70, 285, 124, "#FFFFFF", 700);
+      redBlock("BEFORE YOU", 70, 445, 128, 660);
+      redBlock("WATCH THIS", 70, 600, 128, 660, 0.012);
+    }
+    // warning sign + coins
+    ctx.save(); ctx.translate(1005, 190); ctx.rotate(0.05);
+    ctx.beginPath(); ctx.moveTo(0, -150); ctx.lineTo(160, 125); ctx.lineTo(-160, 125); ctx.closePath(); ctx.lineJoin = "round"; ctx.lineWidth = 26; ctx.strokeStyle = C.red;
+    shadow(true, 1.3); ctx.fillStyle = C.yellow; ctx.fill(); shadow(false); ctx.stroke();
+    title("!", 0, 105, 210, "#FFFFFF", 200, "center");
+    ctx.restore();
+    coin(860, 360, 62, "GC", C.amber);
+    coin(1170, 350, 56, "SC", C.green);
   } else {
     // "Two coins don't make it legal" (step 1: two currencies + No Purchase Necessary aren't legal on their own)
     title("2 COINS", 70, 165, 150, "#FFFFFF", 680);

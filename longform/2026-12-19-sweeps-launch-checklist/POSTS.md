@@ -4,15 +4,17 @@ The creator's own script: a practical checklist for launching a US sweepstakes c
 
 ## YouTube
 
-**Title:** Your Sweepstakes Casino May Not Be Legal: The Launch Checklist
+**Title:** Launching a Sweepstakes Casino? Watch This First
 
 **Other title options (each matched to a thumbnail; keep title and thumbnail together):**
-1. Your Sweepstakes Casino May Not Be Legal: The Launch Checklist ← `thumbnail.png`
-2. Sweepstakes Casinos: 2 States Already Banned Them. Launch Checklist ← `thumbnail-alt-2-states-banned.png`
-3. "No Purchase Necessary" Isn't Enough: How to Launch a Sweepstakes Casino ← `thumbnail-alt-no-purchase-necessary.png`
-4. Earlier options: `thumbnail-alt-provider-opinion.png`, `thumbnail-alt-one-step-sinks.png`, `thumbnail-alt-2-coins.png`, `thumbnail-alt-10-steps.png`
+1. Launching a Sweepstakes Casino? Watch This First ← `thumbnail.png`
+2. Don't Launch Your Sweepstakes Casino Before You Watch This ← `thumbnail-alt-dont-launch.png`
+3. Your Sweepstakes Casino May Not Be Legal: The Launch Checklist ← `thumbnail-alt-may-not-be-legal.png`
+4. Sweepstakes Casinos: 2 States Already Banned Them. Launch Checklist ← `thumbnail-alt-2-states-banned.png`
+5. "No Purchase Necessary" Isn't Enough: How to Launch a Sweepstakes Casino ← `thumbnail-alt-no-purchase-necessary.png`
+6. Earlier options: `thumbnail-alt-provider-opinion.png`, `thumbnail-alt-one-step-sinks.png`, `thumbnail-alt-2-coins.png`, `thumbnail-alt-10-steps.png`
 
-**Thumbnail:** `thumbnail.png` (1280×720), sweepstakes-specific: "YOUR SWEEPS CASINO MAY NOT BE LEGAL", GC and SC coins stamped "LEGAL?", and the host with a "?". The video pays it off in step 1 (two currencies and a No Purchase Necessary line don't make a platform legal on their own; get a state-by-state legal opinion). The "2 states already banned" version is paid off in step 7 (California, Jan 2026; Oklahoma, Nov 2026, both sourced in FACTS.md). The NPN version is paid off in step 1. For YouTube's thumbnail A/B test, upload the main one plus the two sweepstakes alternatives.
+**Thumbnail:** `thumbnail.png` (1280×720): "LAUNCHING A SWEEPS CASINO? WATCH THIS FIRST", a yellow warning sign with GC and SC coins, and the host with a "?". The whole 10-step checklist is the payoff. For YouTube's thumbnail A/B test, try it against `thumbnail-alt-dont-launch.png` and `thumbnail-alt-may-not-be-legal.png`.
 
 **Description:**
 Launching a sweepstakes casino in the United States looks simple: a platform, some games, payments, a brand and ads. It isn't just a technology project. Here's the complete 10-step checklist to work through before you commit capital, from the legal opinion to go-live.
