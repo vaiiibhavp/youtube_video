@@ -85,6 +85,36 @@
       else { ctx.fillStyle = C.creamDk; rr(-125, y - 8, 150 + rnd(i) * 70, 16, 6); ctx.fill(); check(140, y, 0.75); }
     }
     ctx.restore();
+  } else if (v === "d") {
+    // sweepstakes-specific: "Your sweeps casino may not be legal" (step 1: dual currency + NPN aren't legal on their own)
+    title("YOUR SWEEPS", 70, 160, 130, "#FFFFFF", 700);
+    title("CASINO MAY", 70, 300, 130, "#FFFFFF", 700);
+    redBlock("NOT BE LEGAL", 70, 460, 128, 660);
+    coin(915, 175, 108, "GC", C.amber);
+    coin(1105, 230, 95, "SC", C.green);
+    stamp("LEGAL?", 1010, 370, 62, -0.1);
+  } else if (v === "e") {
+    // sweepstakes-specific: two states already banned online sweeps casinos (step 7: California Jan 2026, Oklahoma Nov 2026)
+    title("SWEEPS CASINOS:", 70, 150, 100, "#FFFFFF", 700);
+    title("2 STATES", 70, 290, 150, "#FFFFFF", 700);
+    redBlock("ALREADY BANNED", 70, 440, 112, 660);
+    title("YOURS NEXT?", 70, 580, 96, C.yellow, 660);
+    const M = [["WA",0,0],["ID",1,0],["MT",2,0],["ND",3,0],["MN",4,0],["OR",0,1],["NV",1,1],["WY",2,1],["SD",3,1],["IA",4,1],["CA",0,2],["UT",1,2],["CO",2,2],["NE",3,2],["MO",4,2],["AZ",1,3],["NM",2,3],["KS",3,3],["AR",4,3],["OK",3,4],["TX",2,4],["LA",4,4]];
+    ctx.save(); ctx.translate(835, 28); ctx.rotate(0.03); ctx.scale(0.86, 0.86);
+    M.forEach(([st, c, r]) => { const bad = st === "CA" || st === "OK"; rr(c * 74, r * 74, 66, 66, 10); shadow(true, 0.6); ctx.fillStyle = bad ? C.red : C.card; ctx.fill(); shadow(false);
+      ctx.font = U(700, bad ? 26 : 20); ctx.fillStyle = bad ? "#FFFFFF" : C.ink3; ctx.textAlign = "center"; ctx.fillText(st, c * 74 + 33, r * 74 + 42); });
+    ctx.restore();
+  } else if (v === "f") {
+    // sweepstakes-specific: "No Purchase Necessary" isn't enough (step 1)
+    title("“NO PURCHASE", 70, 160, 120, "#FFFFFF", 700);
+    title("NECESSARY”", 70, 295, 130, "#FFFFFF", 700);
+    redBlock("ISN'T ENOUGH", 70, 450, 128, 660);
+    title("FOR A SWEEPS CASINO", 70, 570, 60, C.yellow, 660);
+    ctx.save(); ctx.translate(1000, 215); ctx.rotate(-0.06);
+    rr(-200, -120, 400, 240, 20); shadow(true, 1.3); ctx.fillStyle = C.card; ctx.fill(); shadow(false);
+    ctx.font = T(44); ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.fillText("NO PURCHASE", 0, -20); ctx.fillText("NECESSARY", 0, 40);
+        ctx.restore();
+    stamp("NOT ENOUGH", 1000, 355, 56, -0.12);
   } else {
     // "Two coins don't make it legal" (step 1: two currencies + No Purchase Necessary aren't legal on their own)
     title("2 COINS", 70, 165, 150, "#FFFFFF", 680);
