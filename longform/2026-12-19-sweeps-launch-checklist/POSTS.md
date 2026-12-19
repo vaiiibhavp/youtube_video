@@ -4,14 +4,15 @@ The creator's own script: a practical checklist for launching a US sweepstakes c
 
 ## YouTube
 
-**Title:** How to Launch a Sweepstakes Casino in the USA: The 10-Step Checklist
+**Title:** Your Provider's Legal Opinion May Not Cover You: Sweepstakes Casino Launch Checklist
 
 **Other title options (for A/B tests):**
-1. How to Launch a Sweepstakes Casino in the USA: The 10-Step Checklist
-2. Before You Launch a Sweepstakes Casino, Watch This
-3. The Complete Sweepstakes Casino Launch Checklist (Legal, Tech, Payments)
+1. Your Provider's Legal Opinion May Not Cover You: Sweepstakes Casino Launch Checklist ← matches `thumbnail.png`
+2. 9 Steps Are Easy. One Sinks Your Sweepstakes Casino ← matches `thumbnail-alt-one-step-sinks.png`
+3. Two Coins Don't Make It Legal: How to Launch a Sweepstakes Casino ← matches `thumbnail-alt-2-coins.png`
+4. How to Launch a Sweepstakes Casino in the USA: The 10-Step Checklist ← matches `thumbnail-alt-10-steps.png`
 
-**Thumbnail:** `thumbnail.png` (1280×720): "LAUNCHING A SWEEPS CASINO? 10 STEPS", a checklist card and the host. Alternatives: `thumbnail-alt-read-this.png`, `thumbnail-alt-checklist.png`.
+**Thumbnail:** `thumbnail.png` (1280×720), a curiosity hook: "YOUR PROVIDER'S LEGAL OPINION MAY NOT COVER YOU", a legal-opinion page stamped "NOT YOU?", and the host with a "?". The video pays it off in step 1 (the seven questions to ask about a provider's opinion). For YouTube's thumbnail A/B test, upload `thumbnail-alt-one-step-sinks.png` (pays off: legal is the step that matters most) and `thumbnail-alt-2-coins.png` (pays off: "two currencies and a No Purchase Necessary line don't make a platform legal on their own"). Keep the title matched to the thumbnail.
 
 **Description:**
 Launching a sweepstakes casino in the United States looks simple: a platform, some games, payments, a brand and ads. It isn't just a technology project. Here's the complete 10-step checklist to work through before you commit capital, from the legal opinion to go-live.

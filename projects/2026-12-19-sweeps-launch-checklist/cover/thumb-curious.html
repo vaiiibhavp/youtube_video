@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Curiosity thumbnails</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&display=swap">
+<style>html,body{margin:0;background:#E7E1D6}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script src="../film/host.js"></script>
+<script src="../film/lottie-mini.js"></script>
+<script>
+// Curiosity-gap YouTube thumbnails (1280x720), paper-cut look, Lottie host with a "?".
+// Every hook is answered in the video: a = the provider's legal opinion (step 1, the 7 questions),
+// b = the one step that matters most (step 1, legal), c = two coins don't make it legal (step 1, line l5).
+(async function () {
+  const W = 1280, H = 720, ctx = document.getElementById("c").getContext("2d");
+  const C = { cream: "#E7E1D6", creamDk: "#CBC3B6", card: "#FAF6EE", note: "#FFF7D6", ink: "#1E1A18", ink2: "#5B534C", ink3: "#958B80", red: "#D9472B", yellow: "#FFD21F", amber: "#F2A23A", green: "#3E9B6A", rose: "#C98385", night: "#2B2622", nightDk: "#1C1815" };
+  const T = (px) => `400 ${px}px Anton, Impact, sans-serif`, U = (w, px) => `${w} ${px}px Fredoka, Arial, sans-serif`;
+  for (const f of [T(100), U(600, 40), U(700, 40)]) await document.fonts.load(f);
+  await document.fonts.ready;
+  const v = new URLSearchParams(location.search).get("v") || "a";
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  const shadow = (on, k = 1) => { if (on) { ctx.shadowColor = "rgba(0,0,0,0.38)"; ctx.shadowBlur = 14 * k; ctx.shadowOffsetY = 7 * k; } else ctx.shadowColor = "transparent"; };
+  const torn = (x0, y0, x1, y1, n, amp, seed) => { const p = []; for (let i = 0; i <= n; i++) { const k = i / n, j = (rnd(seed + i * 1.7) - 0.5) * 2 * amp; p.push([x0 + (x1 - x0) * k + j, y0 + (y1 - y0) * k]); } return p; };
+  const poly = (pts) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
+  function title(s, x, y, px, fill, maxW = 720, align = "left") {
+    ctx.save(); ctx.font = T(px); while (ctx.measureText(s).width > maxW && px > 30) { px -= 2; ctx.font = T(px); }
+    ctx.textAlign = align; ctx.lineJoin = "round"; ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+    ctx.lineWidth = px * 0.16; ctx.strokeStyle = "#141010"; ctx.strokeText(s, x, y); ctx.shadowColor = "transparent"; ctx.fillStyle = fill; ctx.fillText(s, x, y); ctx.restore();
+    ctx.font = T(px); return ctx.measureText(s).width;
+  }
+  function redBlock(s, x, y, px, maxW = 640, rot = -0.015) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = T(px); const bw = Math.min(maxW + 52, ctx.measureText(s).width + 52);
+    rr(-14, -px * 0.98, bw, px * 1.17, 10); shadow(true, 1.2); ctx.fillStyle = C.red; ctx.fill(); shadow(false); ctx.restore();
+    title(s, x + 12, y, px, C.yellow, maxW);
+  }
+  function stamp(s, x, y, px, rot, color = C.red) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = T(px); const w = ctx.measureText(s).width + 40;
+    ctx.globalAlpha = 0.93; ctx.lineWidth = 7; ctx.strokeStyle = color; ctx.strokeRect(-w / 2, -px * 0.78, w, px * 1.56);
+    ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, 0, 4); ctx.restore();
+  }
+  function docCard(cx, cy, w, h, rot, head) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+    rr(-w / 2, -h / 2, w, h, 8); shadow(true, 1.3); ctx.fillStyle = C.card; ctx.fill(); shadow(false);
+    ctx.font = U(700, 30); ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.fillText(head, 0, -h / 2 + 56);
+    ctx.fillStyle = C.creamDk; for (let i = 0; i < 7; i++) ctx.fillRect(-w / 2 + 34, -h / 2 + 90 + i * 30, w - 68 - (i % 3) * 40, 10);
+    ctx.strokeStyle = "#3B5BA9"; ctx.lineWidth = 4; ctx.beginPath(); for (let j = 0; j <= 30; j++) { const x = -w / 2 + 40 + j * 5, y = h / 2 - 46 + Math.sin(j * 0.9) * 9; j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    ctx.restore();
+  }
+  function check(x, y, s, color = C.green) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = color; ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-4, 13); ctx.lineTo(20, -15); ctx.stroke(); ctx.restore(); }
+  function xmark(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = C.red; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-15, -15); ctx.lineTo(15, 15); ctx.moveTo(15, -15); ctx.lineTo(-15, 15); ctx.stroke(); ctx.restore(); }
+  function coin(cx, cy, r, label, color) { ctx.save(); ctx.translate(cx, cy); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); shadow(true); ctx.fillStyle = color; ctx.fill(); shadow(false);
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.78, 0, 7); ctx.lineWidth = 6; ctx.strokeStyle = "rgba(0,0,0,0.16)"; ctx.stroke(); ctx.restore(); title(label, cx, cy + r * 0.24, r * 0.66, "#FFFFFF", r * 1.5, "center"); }
+
+  // background: cream torn paper, rose wash behind the right side for contrast
+  ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
+  poly([[W, 0], ...torn(830, 0, 760, H, 30, 14, 5).map(([x, y]) => [x, y]), [W, H]]); shadow(true); ctx.fillStyle = v === "b" ? "#E9DCC6" : C.rose; ctx.fill(); shadow(false);
+  poly([[0, 0], ...torn(36, 0, 36, H, 30, 10, 11), [0, H]]); shadow(true); ctx.fillStyle = C.creamDk; ctx.fill(); shadow(false);
+
+  if (v === "a") {
+    // "Your provider's legal opinion may not cover you" (the 7 questions in step 1)
+    title("YOUR PROVIDER'S", 70, 150, 92, "#FFFFFF", 700);
+    title("LEGAL OPINION", 70, 260, 112, "#FFFFFF", 700);
+    redBlock("MAY NOT", 70, 400, 120, 640);
+    redBlock("COVER YOU", 70, 548, 120, 640, 0.01);
+    docCard(990, 225, 330, 370, 0.06, "LEGAL OPINION");
+    stamp("NOT YOU?", 995, 250, 66, -0.22);
+  } else if (v === "b") {
+    // a checklist: 9 green ticks, one red cross with the label hidden (the answer is step 1, legal)
+    title("9 STEPS ARE", 70, 160, 120, "#FFFFFF", 680);
+    title("EASY.", 70, 295, 130, "#FFFFFF", 680);
+    redBlock("ONE SINKS", 70, 445, 128, 640);
+    redBlock("YOUR CASINO", 70, 598, 112, 640, 0.012);
+    ctx.save(); ctx.translate(985, 225); ctx.rotate(0.04); ctx.scale(0.88, 0.88);
+    rr(-190, -215, 380, 430, 18); shadow(true, 1.3); ctx.fillStyle = C.card; ctx.fill(); shadow(false);
+    ctx.font = U(700, 22); ctx.fillStyle = C.ink2; ctx.textAlign = "center"; ctx.fillText("LAUNCH CHECKLIST", 0, -180);
+    for (let i = 0; i < 10; i++) {
+      const y = -140 + i * 36, bad = i === 0;
+      ctx.beginPath(); ctx.arc(-150, y, 13, 0, 7); ctx.fillStyle = bad ? C.red : C.ink3; ctx.fill();
+      ctx.font = U(700, 15); ctx.fillStyle = "#FFFFFF"; ctx.fillText(String(i + 1), -150, y + 5);
+      if (bad) { rr(-125, y - 14, 220, 28, 6); ctx.fillStyle = C.ink; ctx.fill(); ctx.font = T(24); ctx.fillStyle = C.yellow; ctx.textAlign = "left"; ctx.fillText("? ? ? ? ?", -112, y + 9); ctx.textAlign = "center"; xmark(140, y, 0.9); }
+      else { ctx.fillStyle = C.creamDk; rr(-125, y - 8, 150 + rnd(i) * 70, 16, 6); ctx.fill(); check(140, y, 0.75); }
+    }
+    ctx.restore();
+  } else {
+    // "Two coins don't make it legal" (step 1: two currencies + No Purchase Necessary aren't legal on their own)
+    title("2 COINS", 70, 165, 150, "#FFFFFF", 680);
+    title("DON'T MAKE IT", 70, 300, 120, "#FFFFFF", 680);
+    redBlock("LEGAL", 70, 470, 160, 640);
+    coin(920, 175, 110, "GC", C.amber);
+    coin(1110, 235, 95, "SC", C.green);
+    stamp("NOT ENOUGH", 1010, 375, 54, -0.1);
+  }
+
+  // badge
+  rr(72, 652, 22, 22, 5); ctx.fillStyle = C.amber; ctx.fill();
+  ctx.font = U(700, 24); ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.fillText("Inside iGaming Tech", 104, 672);
+
+  // host (Lottie) with the "?" showing, bottom right
+  const L = LottieMini(window.HOST_LOTTIE), S = 1.75;
+  const hc = document.createElement("canvas"); hc.width = Math.ceil(L.w * S); hc.height = Math.ceil(L.h * S);
+  const hx = hc.getContext("2d"); hx.scale(S, S); L.draw(hx, 95, { hide: [], font: "700 40px Fredoka" });
+  ctx.save(); shadow(true, 1.5); ctx.drawImage(hc, 1080 - 194 * S, 760 - 246 * S); ctx.restore();
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
