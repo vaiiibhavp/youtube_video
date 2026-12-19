@@ -18,7 +18,7 @@ The creator's own script: a practical checklist for launching a US sweepstakes c
 
 **Description:**
 Launching a sweepstakes casino in the United States looks simple: a platform, some games, payments, a brand and ads. It isn't just a technology project. Here's the complete 10-step checklist to work through before you commit capital, from the legal opinion to go-live.
-Educational, not legal advice. Get qualified counsel for your own launch.
+18+ · educational, not legal or gambling advice. Get qualified counsel for your own launch.
 
 What's inside: why the legal opinion comes first and the seven questions to ask about a provider's opinion; which entity does what; build vs white-label (with KodeDice as an example) and the full platform stack to check; the dual-currency system (Gold Coins and Sweeps Coins) and a genuine free entry route (AMOE); games and sweepstakes rights; payments, KYC and prize redemptions; geolocation and state-by-state blocking; policies and support; marketing and affiliates; and the go-live test plan and sign-off.
 
