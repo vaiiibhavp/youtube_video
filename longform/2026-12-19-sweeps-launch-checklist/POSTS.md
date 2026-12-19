@@ -45,6 +45,33 @@ Oklahoma ban (Gambling.com): https://www.gambling.com/us/news/oklahoma-bans-swee
 
 #SweepstakesCasino #iGaming #CasinoPlatform #WhiteLabel
 
+## Instagram
+
+**Caption**
+
+Don't launch your sweepstakes casino before watching this. ⚠️
+
+The 10-step launch checklist for US sweepstakes casinos:
+1. A legal opinion on YOUR product, state by state. Two currencies and "No Purchase Necessary" aren't legal on their own.
+2. A company structure: which entity owns, contracts, takes payments and pays prizes.
+3. Build or white-label (like KodeDice). Check the whole stack, and whether you can leave with your data.
+4. Gold Coins, Sweeps Coins and a genuine free entry route (AMOE).
+5. Games with sweepstakes rights for your territories.
+6. Payments, KYC and prize redemptions.
+7. Geolocation and state blocks. California's ban took effect in Jan 2026, Oklahoma's in Nov 2026.
+8. Terms, official rules, privacy and support.
+9. Marketing and affiliates with no misleading claims.
+10. End-to-end testing and a signed go-live.
+
+Save this before your launch, and send it to whoever is building your sweepstakes platform.
+Which step is hardest for you? Tell me below.
+
+18+ · educational, not legal or gambling advice
+
+#sweepstakescasino #igaming #casinoplatform #whitelabelcasino
+
+**Cover:** `cover.png` (same as the YouTube thumbnail).
+
 ## Upload notes
 - Not published. This folder is outside `reels/` and has no `READY-TO-PUBLISH`, so the daily workflow won't touch it.
 - The chapter times above come from the rendered timeline (`window.CHAPTERS`).
