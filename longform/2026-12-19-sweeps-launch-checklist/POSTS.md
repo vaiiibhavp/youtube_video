@@ -4,17 +4,17 @@ The creator's own script: a practical checklist for launching a US sweepstakes c
 
 ## YouTube
 
-**Title:** Launching a Sweepstakes Casino? Watch This First
+**Title:** Don't Launch Your Sweepstakes Casino Before Watching This
 
 **Other title options (each matched to a thumbnail; keep title and thumbnail together):**
-1. Launching a Sweepstakes Casino? Watch This First ← `thumbnail.png`
-2. Don't Launch Your Sweepstakes Casino Before You Watch This ← `thumbnail-alt-dont-launch.png`
+1. Don't Launch Your Sweepstakes Casino Before Watching This ← `thumbnail.png`
+2. Launching a Sweepstakes Casino? Watch This First ← `thumbnail-alt-watch-this-first.png`
 3. Your Sweepstakes Casino May Not Be Legal: The Launch Checklist ← `thumbnail-alt-may-not-be-legal.png`
 4. Sweepstakes Casinos: 2 States Already Banned Them. Launch Checklist ← `thumbnail-alt-2-states-banned.png`
 5. "No Purchase Necessary" Isn't Enough: How to Launch a Sweepstakes Casino ← `thumbnail-alt-no-purchase-necessary.png`
-6. Earlier options: `thumbnail-alt-provider-opinion.png`, `thumbnail-alt-one-step-sinks.png`, `thumbnail-alt-2-coins.png`, `thumbnail-alt-10-steps.png`
+6. Earlier options: `thumbnail-alt-dont-launch.png`, `thumbnail-alt-provider-opinion.png`, `thumbnail-alt-one-step-sinks.png`, `thumbnail-alt-2-coins.png`, `thumbnail-alt-10-steps.png`
 
-**Thumbnail:** `thumbnail.png` (1280×720): "LAUNCHING A SWEEPS CASINO? WATCH THIS FIRST", a yellow warning sign with GC and SC coins, and the host with a "?". The whole 10-step checklist is the payoff. For YouTube's thumbnail A/B test, try it against `thumbnail-alt-dont-launch.png` and `thumbnail-alt-may-not-be-legal.png`.
+**Thumbnail:** `thumbnail.png` (1280×720): "DON'T LAUNCH YOUR SWEEPSTAKES CASINO BEFORE WATCHING THIS", a yellow warning sign with GC and SC coins, and the host with a "?". The whole 10-step checklist is the payoff. For YouTube's thumbnail A/B test, try it against `thumbnail-alt-watch-this-first.png` and `thumbnail-alt-may-not-be-legal.png`.
 
 **Description:**
 Launching a sweepstakes casino in the United States looks simple: a platform, some games, payments, a brand and ads. It isn't just a technology project. Here's the complete 10-step checklist to work through before you commit capital, from the legal opinion to go-live.
