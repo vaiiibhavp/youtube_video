@@ -1,0 +1,12 @@
+reel: 2027-01-01-ten-brands-one-core (topic-sheet day, row 13: multi-brand, multi-jurisdiction platform)
+facts: PASS - GB £5/£2 (UKGC + GOV.UK), DE €1 default (GlüStV §22a + iGB), July 2026 change (iGB + Sachsen Fernsehen + gaming.net); mechanism refs in FACTS.md; illustrative values labelled example
+voice: PASS - am_michael; asr.py heard every line correctly
+hook: PASS - first sentence 5 words, ends 2.2 s; promise ends 9.56 s
+duration: PASS - 104.8 s, tail 1.0 s after last word
+loudness: PASS - -15.3 LUFS integrated
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 253 words (voice alone: 253)
+stills: PASS - reviewed, one fix pass (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - cover.png + cover-grid-3x4.png reviewed, hook inside the 3:4 crop, readable at 120 px
+post copy: PASS - IG line 1 122 chars, 5 hashtags; YT title 57 chars, no < or >; captions parse with the publish scripts' rules. Secrets not set in the build session, so the real dry run happens in Actions
