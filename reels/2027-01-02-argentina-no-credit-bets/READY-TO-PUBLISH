@@ -1,0 +1,12 @@
+reel: 2027-01-02-argentina-no-credit-bets (news day, Latin America: Argentina, Ley 27.834)
+facts: PASS - every script claim in FACTS.md with the Boletín Oficial text + Diario Río Negro / El Argentino (or Alerta Digital / Derecho en Zapatillas); a one-source detail (family request / judge) was cut
+voice: PASS - am_michael; asr.py heard every line correctly
+hook: PASS - first sentence 5 words, ends 2.14 s; promise ends 9.43 s
+duration: PASS - 90.8 s, tail 1.0 s after last word
+loudness: PASS - -15.2 LUFS integrated
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 218 words (voice alone: 219)
+stills: PASS - reviewed, one fix pass (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - cover.png + cover-grid-3x4.png reviewed, hook inside the 3:4 crop, readable at 120 px
+post copy: PASS - IG line 1 107 chars, 5 hashtags; YT title 58 chars, no < or >; X 276 chars. Secrets not set in the build session, so the real dry run happens in Actions
