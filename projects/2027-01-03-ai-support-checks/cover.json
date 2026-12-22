@@ -1,0 +1,5 @@
+{
+  "kicker": "AI support",
+  "hook": ["AI support:", "check,", "don't guess"],
+  "source": ""
+}
