@@ -10,6 +10,7 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script src="../film/host.js"></script>
 <script src="../film/lottie-mini.js"></script>
+<script src="../film/host3d.js"></script>
 <script>
 // Instagram Reel cover in the Paper Cut look. Reads cover.json: kicker, hook[2-4] (the big hook text; falls back to headline[]), stat, statLabel[2], source.
 // Key content sits in y 280-1640 so the 3:4 profile-grid crop (y 240-1680) keeps it. The host is the creator's Lottie character. Sets window.READY.
@@ -74,8 +75,8 @@
   ctx.font = U(500, 22); ctx.fillStyle = C.ink2; ctx.textAlign = "center"; ctx.fillText(J.source || "", 540, sy + 150);
   // host (Lottie, "?" hidden), paper shadow
   const L = LottieMini(window.HOST_LOTTIE), S = 2.75;
-  const hc = document.createElement("canvas"); hc.width = Math.ceil(L.w * S); hc.height = Math.ceil(L.h * S);
-  const hx = hc.getContext("2d"); hx.scale(S, S); L.draw(hx, 300, { hide: ["?"] });
+  // the same 2.5D-lit host as the video (film/host3d.js), slight head turn toward the hook
+  const hc = Host3D(L, S, null).draw(300, { talk: 0, roll: -0.03, yaw: -2.5, eyeX: -1.5, eyeY: -1.5, brow: 1.5, breathe: 0 });
   ctx.save(); shadow(true, 1.5); ctx.drawImage(hc, 540 - 194 * S, 2030 - 246 * S); ctx.restore();
   window.READY = true;
 })();

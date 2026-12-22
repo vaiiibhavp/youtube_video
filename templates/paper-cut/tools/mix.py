@@ -68,7 +68,7 @@ def place(buf, x, t, gain=1.0):
 
 # ---------------- music ----------------
 music = np.zeros(N)
-BEAT = 60 / 96
+BEAT = 60 / 90
 S16 = BEAT / 4
 AM = [57, 60, 62, 64, 67, 69, 72]                 # A minor pentatonic-ish (A C D E G A C)
 moods = {

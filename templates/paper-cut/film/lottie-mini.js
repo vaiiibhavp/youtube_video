@@ -2,7 +2,7 @@
 // Supports: shape layers (ty 4) with groups (gr), paths (sh), rectangles (rc), ellipses (el), fills (fl), strokes (st),
 // group transforms (tr); layer transforms (anchor, position incl. split, scale, rotation, opacity) with parenting;
 // keyframes with cubic-bezier easing (numbers, arrays and path morphs); text layers (ty 5) drawn as plain text.
-// Usage: const L = LottieMini(json); L.draw(ctx, frame, { hide: ["Background"], font: "700 36px Fredoka" });
+// Usage: const L = LottieMini(json); L.draw(ctx, frame, { hide: ["Background"], font: "700 36px Fredoka", pre: (ctx, branchName, layer) => {} });
 (function () {
   function bez(x1, y1, x2, y2) {
     // returns f(x) -> y for a CSS-style cubic bezier
@@ -96,6 +96,13 @@
   window.LottieMini = function (json) {
     const byInd = {};
     json.layers.forEach((l) => (byInd[l.ind] = l));
+    // the layer's branch: the ancestor just below the top-most one (e.g. "face", "Hair", "body"), for per-part transforms
+    function branch(l) {
+      let c = l, p = byInd[l.parent];
+      if (!p) return l.nm;
+      while (p && p.parent && byInd[p.parent]) { c = p; p = byInd[p.parent]; }
+      return c.nm;
+    }
     function chain(ctx, l, f) {
       if (l.parent && byInd[l.parent]) chain(ctx, byInd[l.parent], f);
       applyTransform(ctx, l.ks, f);   // parent opacity does not inherit in Lottie
@@ -109,6 +116,7 @@
           if (l.hd || hide.includes(l.nm) || f < l.ip || f >= l.op) continue;
           if (l.ty !== 4 && l.ty !== 5) continue;
           ctx.save();
+          if (opts.pre) opts.pre(ctx, branch(l), l);   // extra per-part transform in comp space (host3d: head turn, blink)
           if (l.parent && byInd[l.parent]) chain(ctx, byInd[l.parent], f);
           const o = applyTransform(ctx, l.ks, f);
           ctx.globalAlpha *= o;
