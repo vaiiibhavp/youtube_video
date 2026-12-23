@@ -1,0 +1,13 @@
+reel: 2027-01-05-death-bets-ban (news day, US)
+facts: PASS - every claim has 2+ sources; bill text read on govinfo.gov; no signing or veto reported when last checked, 23 Dec 23:35 UTC
+voice: PASS - am_michael; asr.py heard every line correctly except the brand name Kalshi (unknown to Whisper)
+hook: PASS - 8 words, ends 2.54 s; promise ends 8.07 s
+duration: PASS - 103.9 s, about 1 s after the last word
+loudness: PASS - -15.5 LUFS integrated; music bed -29.9 dBFS
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 251 words (voice alone: 251)
+stills: PASS - two passes (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - hook inside the 3:4 crop, readable at 120 px
+post copy: PASS (by hand) - IG line 1 97 chars, 5 hashtags; YT title 52 chars, no angle brackets; X 245 chars
+dry runs: NOT RUN here - publishing secrets aren't set in this session; the publish workflow dry-runs before posting

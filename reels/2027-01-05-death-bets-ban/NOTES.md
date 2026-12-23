@@ -65,3 +65,9 @@ See `projects/2027-01-05-death-bets-ban/FACTS.md`. Primary: the bill text on gov
 - **Payout:** Kalshi settled at the last price before the death and refunded fees (shown on screen). Later reports say it covered more of traders' losses. The payout bar says "not to scale".
 - **Sports:** the bill's text and sponsors say it changes nothing. Gambling groups fear its silence could help prediction markets in court; that's in the YouTube description.
 - **Cut:** "becomes law automatically after ten days", because the outcome differs if Congress adjourns first.
+
+## Review
+- **Stills, two passes** (42 frames each, three per scene). Pass 1 fixes: stamps hid the contract text (now solid labels over the buttons), calendar numbers were black on black, some late props never appeared because the timing helper returned a tiny non-zero value, the magnifier missed the word "war", and a few props sat too close to the headline. Pass 2: small nudges to three labels, re-checked in stills.
+- **Render:** **103.9 s** (about 1 s after the last word); **−15.5 LUFS**; **no black frames**; 3,118 frames. Frames around the three joins match. Whisper recovers **251 words** on the final mix and 251 on the voice alone.
+- **Contact sheet and cover:** reviewed. The cover hook "Congress / voted to ban / death bets" is inside the 3:4 crop and reads at 120 px wide.
+- **Publish dry runs:** the Instagram and YouTube secrets aren't set in this session, so both scripts stop before checking anything. Checked by hand: IG line 1 97 chars, 5 hashtags; YT title 52 chars, no angle brackets; X post 245 chars. The real dry run happens in the 11:07 IST workflow.
