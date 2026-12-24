@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ICE Barcelona 2027 networking guide</title>
+<!-- Instagram carousel (11 slides, 1080x1350). Same look as the 2026-12-06 carousel: dark-red cover, cream paper, maroon serif headlines, tilted cards.
+     Render: node tools/carousel.mjs projects/2026-12-24-ice-barcelona-2027 reels/2026-12-24-ice-barcelona-2027/carousel
+     Edit the S list at the bottom: [name, stand]; "" = no stand listed. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap">
+<style>
+  :root { --cream:#F5F0E6; --paper:#FBF8F2; --maroon:#6E0F14; --red:#D2232A; --ink:#2A1A1A; --soft:#6B5B57; --line:rgba(110,15,20,.18); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--cream); font-family: Inter, Arial, sans-serif; color: var(--ink); }
+  .slide::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(110,15,20,.035) 1px, transparent 1px); background-size: 6px 6px; pointer-events: none; }
+  /* footer: handle with rule (left), circled arrow (right) */
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .handle { display: flex; align-items: center; gap: 18px; font: 500 30px Inter; color: var(--maroon); }
+  .handle::before { content: ""; width: 70px; height: 2px; background: var(--maroon); }
+  .go { width: 74px; height: 74px; border: 3px solid var(--maroon); border-radius: 50%; display: grid; place-items: center; }
+  .count { font: 600 26px Inter; color: var(--soft); letter-spacing: 2px; }
+  /* headline */
+  h2 { position: absolute; left: 80px; top: 92px; font: 400 112px/0.92 "DM Serif Display", Georgia, serif; color: var(--maroon); letter-spacing: -2px; }
+  h2 .n { display: inline-block; margin-right: 10px; }
+  h2 .l2 { display: block; padding-left: 92px; }
+  .burst { position: absolute; }
+  .lede { position: absolute; left: 172px; top: 340px; width: 760px; font: 500 38px/1.32 Inter; color: var(--ink); }
+  .lede b { color: var(--red); font-weight: 800; }
+  .src { position: absolute; left: 172px; bottom: 150px; font: 500 22px Inter; color: var(--soft); letter-spacing: .5px; }
+  /* card stack */
+  .stack { position: absolute; left: 90px; top: 560px; width: 900px; height: 520px; }
+  .card { position: absolute; background: var(--paper); border-radius: 26px; box-shadow: 0 18px 40px rgba(60,20,10,.16), 0 2px 0 rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.05); }
+  .card.main { left: 0; top: 20px; width: 520px; height: 480px; transform: rotate(-3deg); padding: 44px 44px; z-index: 5; }
+  .card.s1 { left: 470px; top: 40px; width: 170px; height: 420px; transform: rotate(2deg); z-index: 4; }
+  .card.s2 { left: 610px; top: 52px; width: 160px; height: 400px; transform: rotate(3deg); z-index: 3; }
+  .card.s3 { left: 740px; top: 64px; width: 150px; height: 380px; transform: rotate(4deg); z-index: 2; }
+  .card .tag { position: absolute; top: 26px; left: 30px; font: 700 28px Kalam, cursive; color: var(--maroon); }
+  .card .tag::after { content: ""; display: block; width: 60px; height: 3px; background: var(--red); border-radius: 2px; margin-top: 2px; }
+  .card .ic { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+  .card .ar { position: absolute; bottom: 30px; right: 30px; }
+  .hand { font-family: Kalam, cursive; color: var(--ink); }
+  .ttl { font: 700 54px/1.02 Kalam, cursive; color: var(--ink); }
+  .ttl .red { color: var(--red); }
+  .hl { display: inline-block; background: var(--red); color: #fff; padding: 0 16px; border-radius: 10px; transform: rotate(-2deg); }
+  .yl { background: #FFD34D; padding: 0 10px; border-radius: 8px; }
+  ol.dots { list-style: none; margin-top: 22px; }
+  ol.dots li { display: flex; align-items: center; gap: 16px; font: 400 32px Kalam, cursive; color: var(--ink); margin: 8px 0; transform: rotate(-1deg); }
+  ol.dots li i { font-style: normal; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff; font: 700 18px Inter; display: grid; place-items: center; flex: none; }
+  .swipe { position: absolute; left: 44px; bottom: 34px; font: 400 28px Kalam, cursive; color: var(--maroon); }
+  /* cover */
+  .cover { background: radial-gradient(120% 90% at 70% 20%, #B3121A 0%, #7A0A10 45%, #3A0306 100%); color: #fff; }
+  .cover::before { background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); }
+  .badge { position: absolute; left: 80px; top: 80px; display: flex; align-items: center; gap: 16px; font: 700 32px Inter; }
+  .badge .sq { display: grid; grid-template-columns: 20px 20px; gap: 5px; }
+  .badge .sq span { width: 20px; height: 20px; border-radius: 5px; background: #fff; }
+  .badge .sq span:nth-child(2) { background: #FFB23E; }
+  .big { position: absolute; left: 70px; top: 180px; font: 900 400px/0.8 Inter; letter-spacing: -20px; color: #fff; text-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .ctitle { position: absolute; left: 80px; top: 560px; font: 900 118px/0.95 Inter; letter-spacing: -4px; }
+  .csub { position: absolute; left: 84px; top: 820px; font: 500 64px/1.05 Inter; letter-spacing: -1px; color: rgba(255,255,255,.88); }
+  .csub b { display: inline-block; font-weight: 900; color: #fff; border-bottom: 8px solid #FF3B3B; padding-bottom: 4px; }
+  .cstat { position: absolute; right: 80px; top: 330px; width: 380px; background: rgba(255,255,255,.96); color: var(--ink); border-radius: 28px; padding: 30px 34px; transform: rotate(3deg); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .cstat .v { font: 900 76px/1 Inter; color: var(--red); letter-spacing: -2px; }
+  .cstat .k { font: 600 26px/1.25 Inter; margin-top: 8px; }
+  .cstat .s { font: 500 19px Inter; color: var(--soft); margin-top: 12px; }
+  .cover .handle { color: #fff; } .cover .handle::before { background: #fff; }
+  .cover .handle::after { content: ""; width: 70px; height: 2px; background: #fff; }
+  .cover .foot { justify-content: center; }
+  .age { position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; font: 600 24px Inter; color: rgba(255,255,255,.7); letter-spacing: 1px; }
+  /* final */
+  .final h2 { top: 110px; }
+  .cta { position: absolute; left: 80px; right: 80px; top: 500px; background: var(--paper); border-radius: 30px; padding: 46px 50px; box-shadow: 0 18px 40px rgba(60,20,10,.14); }
+  .cta .row { display: flex; align-items: center; justify-content: space-between; font: 800 46px Inter; color: var(--ink); }
+  .tog { width: 120px; height: 64px; border-radius: 32px; background: #1FB57A; position: relative; }
+  .tog::after { content: ""; position: absolute; right: 7px; top: 7px; width: 50px; height: 50px; border-radius: 50%; background: #fff; }
+  .cta p { font: 500 32px/1.35 Inter; color: var(--soft); margin-top: 18px; }
+  .chips { position: absolute; left: 80px; right: 80px; top: 850px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .chip { font: 800 42px Inter; padding: 26px 42px; border-radius: 50px; background: var(--red); color: #fff; }
+  .chip.o { background: transparent; color: var(--maroon); border: 3px solid var(--maroon); }
+  .help { position: absolute; left: 80px; right: 80px; bottom: 160px; font: 500 24px/1.4 Inter; color: var(--soft); }
+
+  h2 { font-size: 104px; top: 84px; } h2 .l2 { padding-left: 88px; } .two h2 .l2 { padding-left: 132px; }
+  .lede { left: 80px; width: 900px; top: 322px; font-size: 38px; }
+  .topic.low { top: 178px !important; }
+  .topic { position: absolute; right: 80px; top: 84px; width: 132px; height: 132px; border-radius: 50%; background: var(--red); display: grid; place-items: center; transform: rotate(6deg); }
+  .meet { position: absolute; left: 70px; top: 500px; width: 510px; height: 610px; padding: 34px 40px; transform: rotate(-2deg); z-index: 5; }
+  .ask { position: absolute; left: 560px; top: 530px; width: 450px; height: 570px; padding: 36px 36px 30px 56px; transform: rotate(2deg); z-index: 4; background: #FFF4CF; }
+  .lab { font: 700 46px/1 Kalam, cursive; color: #fff; background: var(--red); display: inline-block; padding: 14px 22px 6px; border-radius: 10px; transform: rotate(-2deg); }
+  .ask .lab { background: var(--maroon); }
+  .co { margin-top: 30px; } .co b { display: block; font: 800 42px/1.1 Inter; letter-spacing: -1px; white-space: nowrap; }
+  .co span { display: inline-block; margin-top: 7px; font: 700 25px Inter; color: var(--red); } .co span.no { color: var(--soft); font-weight: 500; }
+  .q { margin-top: 28px; font: 700 34px/1.22 Kalam, cursive; color: var(--ink); padding-left: 44px; position: relative; }
+  .q::before { content: "?"; position: absolute; left: 0; top: -2px; font: 900 34px Inter; color: var(--red); }
+  .src { left: 80px; right: 80px; bottom: 152px; font-size: 22px; letter-spacing: 0; }
+  .cover .big { font-size: 380px; } .cover .ctitle { top: 535px; font-size: 104px; } .cover .csub { top: 880px; font-size: 48px; line-height: 1.22; width: 880px; }
+  .cover .cstat { top: 250px; width: 400px; } .cover .cstat .v { font-size: 64px; }
+  .ai .lede { top: 318px; font-size: 35px; }
+  .ai .exp { position: absolute; left: 80px; top: 478px; width: 920px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .ai .exp span { font: 700 27px Inter; background: var(--paper); border: 2px solid var(--maroon); color: var(--maroon); border-radius: 30px; padding: 11px 22px; }
+  .ai .meet { top: 690px; width: 500px; height: 430px; padding-top: 28px; } .ai .ask { top: 706px; height: 400px; padding-top: 32px; }
+  .ai .meet .co { margin-top: 24px; display: flex; align-items: baseline; justify-content: space-between; } .ai .meet .co b { font-size: 34px; } .ai .co span { font-size: 23px; }
+  .ai .ask .q { font-size: 33px; margin-top: 18px; }
+  .plist { position: absolute; left: 80px; top: 400px; width: 920px; padding: 32px 46px 34px; transform: rotate(-1deg); }
+  .plist div { display: flex; align-items: center; gap: 24px; font: 700 40px Inter; padding: 15px 0; border-bottom: 2px solid var(--line); letter-spacing: -.5px; } .plist div:last-child { border: 0; }
+  .plist i { font-style: normal; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: #fff; font: 800 26px Inter; display: grid; place-items: center; flex: none; }
+  .bye { position: absolute; left: 80px; right: 80px; top: 945px; font: 400 56px/1.05 "DM Serif Display", serif; color: var(--maroon); letter-spacing: -1px; }
+  .last .chips { top: 1092px; flex-direction: row; gap: 18px; } .last .chip { font-size: 31px; padding: 20px 30px; }
+</style>
+</head>
+<body>
+<section class="slide cover">
+  <div class="badge"><div class="sq"><span></span><span></span><span></span><span></span></div>Inside iGaming Tech</div>
+  <div class="big">10</div>
+  <div class="cstat"><div class="v">18–20 Jan</div><div class="k">Fira Barcelona Gran Via</div><div class="s">Source: icegaming.com</div></div>
+  <div class="ctitle">Going to ICE<br>Barcelona<br>2027?</div>
+  <div class="csub">Don't just walk the floor. <b>Have a plan.</b><br>10 things to look for, and who to meet.</div>
+  <svg style="position:absolute;left:800px;top:1090px" width="190" height="120" viewBox="0 0 220 140"><path d="M10 30 C 60 130, 140 130, 190 60" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M160 50 L195 55 L185 90" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="foot"><div class="handle">@in_igaming_tech</div></div>
+</section>
+<div id="mid"></div>
+<section class="slide last two">
+  <h2><span class="n">10.</span>The Right<span class="l2">Partners</span></h2>
+  <div class="topic">HANDS</div>
+  <div class="lede">Beyond technology, use ICE to <b>find:</b></div>
+  <div class="card plist"><div><i>1</i>Licensing and legal partners</div><div><i>2</i>Payment and banking relationships</div><div><i>3</i>Strategic investors</div><div><i>4</i>Game studios and content creators</div><div><i>5</i>White-label and turnkey partners</div></div>
+  <div class="bye">Don't just attend ICE.<br><span style="color:var(--red)">Make every meeting count.</span></div>
+  <div class="chips"><div class="chip">🔖 Save this for Barcelona</div><div class="chip o">↗ Send it to your team</div></div>
+  <div class="foot"><div class="handle">See you at ICE · @in_igaming_tech</div><div class="count">11 / 11</div></div>
+</section>
+<script>
+const S = [
+  { t: ["Game", "Aggregation"], ic: "GRID", l: "Want hundreds of game providers through <b>one integration</b>?", m: [["Alea", "2F70"], ["QTech Games", ""], ["Hub88", "1H30"], ["Salsa Technology", ""]], q: ["How many providers do you aggregate?", "What are your commercial terms?", "Which markets do you cover?"] },
+  { t: ["KYC & Identity", "Verification"], ic: "ID", l: "Need player verification, age checks, document validation and <b>AML screening</b>?", m: [["Sumsub", "4M20"], ["Veriff", ""], ["Jumio", "7N14"], ["Entrust", ""]], q: ["What's your cost per verification?", "Which countries do you support?", "How do you handle ongoing monitoring?"] },
+  { t: ["Payment", "Solutions"], ic: "CARD", l: "Need reliable deposits, withdrawals, local methods and <b>crypto payments</b>?", m: [["Payhound", "5C14"], ["FinteqHub", "4K22"], ["0xProcessing", "4G46"], ["Paysecure", ""]], q: ["What are your approval rates?", "Which gaming markets do you support?", "What are your settlement timelines?"] },
+  { t: ["Sportsbook", "Solutions"], ic: "BALL", l: "Want to launch sports betting <b>without building</b> your own trading and odds?", m: [["Betby", "5K20"], ["Kambi", "5Q30"], ["Digitain", "5K40, 5J46"], ["Altenar", "5M20"]], q: ["Who manages trading?", "How competitive are your odds?", "What sports and markets do you cover?"] },
+  { t: ["PAM & Turnkey", "Platforms"], ic: "LAYERS", l: "Need player management, wallets, bonuses, casino, sportsbook and <b>back office</b>?", m: [["GR8 Tech", "1C50"], ["Kodedice", ""], ["White Hat Gaming", ""], ["Digitain", "5K40, 5J46"]], q: ["Who owns the player data?", "Can you integrate third-party providers?", "What are the setup and revenue-share models?"] },
+  { t: ["Affiliate", "Management"], ic: "NET", l: "Need affiliate tracking, commissions, attribution and <b>performance reporting</b>?", m: [["Income Access", "5Q20 (Paysafe)"], ["NetRefer", "iGB Affiliate 81-J74"], ["PartnerMatrix", "iGB Affiliate 81-L72"], ["Cellxpert", "iGB Affiliate 81-L90"]], raw: 1, q: ["Can you track FTD, NGR and LTV?", "Do you support multi-tier commissions?", "How do you detect affiliate fraud?"], s: "iGB Affiliate: 19–20 Jan, same venue, Hall 8. Official lists, checked 24 Dec 2026." },
+  { t: ["Fraud & Risk", "Management"], ic: "SHIELD", l: "Want to stop multi-accounting, bonus abuse and <b>payment fraud</b>?", m: [["SEON", "5D32"], ["Sift", ""], ["Sumsub", "4M20"], ["DataVisor", ""]], q: ["Do you offer device fingerprinting?", "Can you detect bonus abuse?", "Are risk decisions made in real time?"] },
+  { t: ["CRM & Player", "Retention"], ic: "HEART", l: "Need segmentation, automated campaigns, personal promotions and <b>churn prevention</b>?", m: [["Fast Track", "2H70"], ["Xtremepush", "4H22"], ["Solitics", "4F30"], ["Optimove", "4C30"]], q: ["Can you automate player journeys?", "Do you support real-time segmentation?", "Can you predict player churn?"] },
+  { t: ["AI & Operational", "Automation"], ic: "SPARK", ai: 1, l: "The next edge won't just be better software. It will be <b>systems that actually execute work.</b>", x: ["AI customer support", "Marketing operations", "Fraud and risk", "CRM and retention", "Compliance automation"], m: [["Fast Track", "2H70"], ["LoganAi", ""], ["Cevro AI", "1G36"], ["Retention Hub", "5F42"]], q: ["Does your AI actually execute workflows, or just generate recommendations?"] }
+];
+const W = (p) => `<svg width="80" height="80" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICON = {
+  GRID: W('<rect x="18" y="18" width="34" height="34" rx="6"/><rect x="68" y="18" width="34" height="34" rx="6"/><rect x="18" y="68" width="34" height="34" rx="6"/><rect x="68" y="68" width="34" height="34" rx="6" fill="#fff"/>'),
+  ID: W('<rect x="12" y="26" width="96" height="68" rx="10"/><circle cx="40" cy="54" r="11"/><path d="M24 80 H56 M70 50 H94 M70 70 H88"/>'),
+  CARD: W('<rect x="12" y="28" width="96" height="64" rx="10"/><path d="M12 50 H108 M28 74 H52"/>'),
+  BALL: W('<circle cx="60" cy="60" r="46"/><path d="M60 40 L79 54 L72 76 H48 L41 54 Z" fill="#fff"/><path d="M60 40 V15 M79 54 L103 46 M72 76 L87 97 M48 76 L33 97 M41 54 L17 46"/>'),
+  LAYERS: W('<path d="M60 16 L106 40 L60 64 L14 40 Z"/><path d="M14 62 L60 86 L106 62 M14 82 L60 106 L106 82"/>'),
+  NET: W('<circle cx="60" cy="28" r="14" fill="#fff"/><circle cx="24" cy="90" r="14"/><circle cx="96" cy="90" r="14"/><path d="M52 42 L32 76 M68 42 L88 76 M40 90 H80"/>'),
+  SHIELD: W('<path d="M60 12 L102 28 V60 C102 84 84 100 60 110 C36 100 18 84 18 60 V28 Z"/><path d="M42 60 L56 74 L82 46"/>'),
+  HEART: W('<path d="M60 102 C10 66 12 24 40 24 C52 24 60 36 60 42 C60 36 68 24 80 24 C108 24 110 66 60 102 Z"/>'),
+  SPARK: W('<path d="M52 14 L62 48 L96 58 L62 68 L52 102 L42 68 L8 58 L42 48 Z"/><path d="M96 14 V38 M84 26 H108"/>'),
+  HANDS: W('<circle cx="42" cy="60" r="28"/><circle cx="78" cy="60" r="28"/>'),
+  GO: `<svg width="36" height="28" viewBox="0 0 44 30" fill="none" stroke="#6E0F14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 H38 M26 4 L39 15 L26 26"/></svg>`
+};
+document.getElementById("mid").outerHTML = S.map((d, i) => `<section class="slide ${d.ai ? "ai" : ""}">
+  <h2><span class="n">${i + 1}.</span>${d.t[0]}<span class="l2">${d.t[1]}</span></h2><div class="topic ${d.t[0].length > 12 && d.t[1].length < 12 ? "low" : ""}">${d.ic}</div>
+  <div class="lede">${d.l}</div>${d.ai ? `<div class="exp">${d.x.map((x) => `<span>${x}</span>`).join("")}</div>` : ""}
+  <div class="card meet"><div class="lab">Meet</div>${d.m.map(([n, s]) => `<div class="co"><b>${n}</b><span class="${s ? "" : "no"}">${s ? (/iGB/.test(s) ? s : "Stand " + s) : d.ai ? "Book ahead" : "No stand listed · book ahead"}</span></div>`).join("")}</div>
+  <div class="card ask"><div class="lab">Ask them</div>${d.q.map((q) => `<div class="q">${q}</div>`).join("")}</div>
+  <div class="src">${d.s || "Stands: official ICE exhibitor list, checked 24 Dec 2026. They can change."}</div>
+  <div class="foot"><div class="handle">@in_igaming_tech</div><div class="count">${i + 2} / 11</div><div class="go">GO</div></div>
+</section>`).join("");
+document.querySelectorAll(".topic,.go").forEach((el) => { const k = el.textContent.trim(); if (ICON[k]) el.innerHTML = ICON[k]; });
+document.fonts.ready.then(() => { document.querySelectorAll(".meet,.ask,.plist").forEach((e) => { if (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) throw new Error("overflow: " + e.textContent.slice(0, 60)); }); }).finally(() => { window.READY = true; });
+</script>
+</body>
+</html>
