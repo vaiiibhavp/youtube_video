@@ -29,7 +29,7 @@ const md = path.join(dir, "CAROUSEL.md"), done = path.join(dir, "PUBLISHED-insta
 if (!fs.existsSync(md)) die(`missing ${md}`);
 if (fs.existsSync(done)) die(`already published (${done}); delete it to post again`);
 const slides = fs.readdirSync(dir).filter((f) => /^slide-\d+\.jpg$/.test(f)).sort();
-if (slides.length < 2 || slides.length > 10) die(`need 2-10 slide-NN.jpg files, found ${slides.length}`);
+if (slides.length < 2 || slides.length > 20) die(`need 2-20 slide-NN.jpg files, found ${slides.length}`);
 
 const m = fs.readFileSync(md, "utf8").match(/## Instagram caption\s*\n([\s\S]*?)\n## /);
 if (!m) die("no '## Instagram caption' section in CAROUSEL.md");
