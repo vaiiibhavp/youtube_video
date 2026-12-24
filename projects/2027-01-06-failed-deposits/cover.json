@@ -1,0 +1,5 @@
+{
+  "kicker": "Failed deposits",
+  "hook": ["Deposit", "failed.", "Who said", "no?"],
+  "source": ""
+}
