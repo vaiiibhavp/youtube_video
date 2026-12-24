@@ -91,8 +91,13 @@
   .q { margin-top: 28px; font: 700 34px/1.22 Kalam, cursive; color: var(--ink); padding-left: 44px; position: relative; }
   .q::before { content: "?"; position: absolute; left: 0; top: -2px; font: 900 34px Inter; color: var(--red); }
   .src { left: 80px; right: 80px; bottom: 152px; font-size: 22px; letter-spacing: 0; }
-  .cover .big { font-size: 380px; } .cover .ctitle { top: 535px; font-size: 104px; } .cover .csub { top: 880px; font-size: 48px; line-height: 1.22; width: 880px; }
-  .cover .cstat { top: 250px; width: 400px; } .cover .cstat .v { font-size: 64px; }
+  .cover .ctitle { top: 185px; font-size: 138px; line-height: .96; letter-spacing: -5px; }
+  .cdate { position: absolute; left: 80px; top: 612px; font: 700 35px Inter; background: #fff; color: var(--red); padding: 15px 28px; border-radius: 40px; }
+  .cover .csub { top: 728px; left: 80px; font-size: 48px; line-height: 1.3; width: 920px; }
+  .cten { position: absolute; left: 80px; top: 905px; width: 920px; height: 230px; background: rgba(255,255,255,.96); border-radius: 28px; display: flex; align-items: center; gap: 36px; padding: 0 44px; transform: rotate(-1.5deg); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .n10 { font: 900 190px/1 Inter; letter-spacing: -14px; color: var(--red); padding-right: 12px; } .t10 { font: 700 40px/1.2 Inter; letter-spacing: -.5px; color: var(--ink); } .t10 em { font-style: normal; color: var(--red); }
+  .cswipe { position: absolute; right: 80px; bottom: 74px; display: flex; align-items: center; gap: 14px; font: 700 34px Inter; }
+  .cover .foot { justify-content: flex-start; } .cover .handle::after { display: none; }
   .ai .lede { top: 318px; font-size: 35px; }
   .ai .exp { position: absolute; left: 80px; top: 478px; width: 920px; display: flex; flex-wrap: wrap; gap: 14px; }
   .ai .exp span { font: 700 27px Inter; background: var(--paper); border: 2px solid var(--maroon); color: var(--maroon); border-radius: 30px; padding: 11px 22px; }
@@ -109,11 +114,11 @@
 <body>
 <section class="slide cover">
   <div class="badge"><div class="sq"><span></span><span></span><span></span><span></span></div>Inside iGaming Tech</div>
-  <div class="big">10</div>
-  <div class="cstat"><div class="v">18–20 Jan</div><div class="k">Fira Barcelona Gran Via</div><div class="s">Source: icegaming.com</div></div>
   <div class="ctitle">Going to ICE<br>Barcelona<br>2027?</div>
-  <div class="csub">Don't just walk the floor. <b>Have a plan.</b><br>10 things to look for, and who to meet.</div>
-  <svg style="position:absolute;left:800px;top:1090px" width="190" height="120" viewBox="0 0 220 140"><path d="M10 30 C 60 130, 140 130, 190 60" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M160 50 L195 55 L185 90" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="cdate">18–20 January · Fira Barcelona Gran Via</div>
+  <div class="csub">Don't just walk the exhibition floor.<br><b>Have a plan.</b></div>
+  <div class="cten"><div class="n10">10</div><div class="t10">things to look for, and the companies to meet to get <em>real business value</em> out of ICE</div></div>
+  <div class="cswipe">Swipe <svg width="60" height="34" viewBox="0 0 44 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 H38 M26 4 L39 15 L26 26"/></svg></div>
   <div class="foot"><div class="handle">@in_igaming_tech</div></div>
 </section>
 <div id="mid"></div>
