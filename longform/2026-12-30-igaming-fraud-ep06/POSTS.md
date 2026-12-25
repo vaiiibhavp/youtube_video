@@ -13,7 +13,16 @@ A $5 deposit you didn't make. Then your password changes, and your balance is go
 Notes: figures for the 2022 case are rounded and come from US prosecutors, as reported in June 2026. The two-step lockout comes from player reports. The Cloudflare numbers cover websites it protects. Balances, passwords and prices on screen are made-up examples.
 
 Chapters:
-CHAPTERS
+0:00 The $5 you didn't send
+0:32 It starts with someone else's leak
+1:10 Trying every door
+1:44 Inside your account, step by step
+2:28 Selling stolen accounts
+3:02 What a betting site can see
+3:51 Being fair to real players
+4:11 Your side: ten minutes
+4:50 The answer
+4:57 Next: the poker table
 
 Sources:
 CyberScoop: https://cyberscoop.com/draftkings-hack-sentencing-nathan-austad-snoopy/
