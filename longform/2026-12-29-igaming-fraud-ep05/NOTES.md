@@ -18,7 +18,7 @@
 
 ## Check before publishing
 - The €500 story is an invented example. No confirmed court case of a player faking casino disputes was found, so don't present it as real.
-- The 16% figure is one vendor's survey, seen in search results only.
+- The 16% figure is one vendor's survey (Sift, 1,075 US adults, October 2025). Read at the source on 25 December 2026; no independent confirmation.
 - Sources marked "(search)" in `FACTS.md` were only seen in search results. Open them on the day.
 
 ## Checks
