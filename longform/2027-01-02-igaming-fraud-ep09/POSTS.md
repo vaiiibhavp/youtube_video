@@ -13,7 +13,16 @@ Some matches are decided before the kick-off, and sometimes the betting data kno
 Notes: the 300 alerts and the 54 proven matches are two separate figures. An alert is a question, not evidence of wrongdoing. The Hong Kong case ended in convictions. Scores, prices and stakes on screen are examples unless a source is shown.
 
 Chapters:
-CHAPTERS
+0:00 Decided before kick-off
+0:30 Who fixers go for
+1:06 A real case: Hong Kong
+1:44 How betting data notices
+2:38 5 warning signs
+3:22 Why an alert isn't proof
+4:03 What stops it
+4:34 "Fixed match for sale"
+4:48 The answer
+4:59 Next: money laundering
 
 Sources:
 International Betting Integrity Association, 2025 report: https://ibia.bet/media/documents/IBIA_REPORT2025_FINAL.pdf
