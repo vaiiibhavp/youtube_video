@@ -13,7 +13,15 @@ iGaming Fraud Files, episode 11. Facts and sources: `projects/2027-01-04-igaming
 Notes: the $28 million is all the commission eBay paid that partner, not a proven loss. Plenty of affiliates are honest. Names and amounts on screen are examples unless a source is shown.
 
 Chapters:
-CHAPTERS
+0:00 $28 million, then the FBI
+0:31 How the partner business works
+1:18 Four ways to cheat it
+2:22 The story of "William"
+2:59 How to catch a bad partner
+3:42 All ten frauds on one wall
+4:04 The one thing in common
+4:41 If you play
+4:53 What's next?
 
 Sources:
 Business Insider via Yahoo Finance, the eBay case: https://finance.yahoo.com/news/ebay-worked-fbi-put-top-120500693.html
