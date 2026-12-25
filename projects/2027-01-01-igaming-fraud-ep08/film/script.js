@@ -16,26 +16,26 @@ const S = [
   ["b2", "In 2024, Bloomberg told the story of a group from *Siberia.* It started with a few *students,* who liked games and *math.*"],
   ["b3", "It grew into a real *company,* with a hiring team. Partners rented offices and *computers.* The company supplied the *brain.* It worked like a fast food *franchise.*"],
   ["b4", "And the *accounts?* They needed hundreds of real people to open *them.* So on paper, every player was *human.*"],
-  ["b5", "Leaked emails, reported by Bloomberg, put the income at about ten million *dollars* a year."],
+  ["b5", "Internal emails, reported by Bloomberg, put the income at about ten million *dollars* a year."],
   ["b6", "That's a lot of money, taken a few dollars at a *time.* And most of the people who lost it probably never *knew.*"],
   // ---- Hiding ----
   ["c1", "But a robot that wins too much gets *noticed.* So they taught it to *hide.*"],
   ["c2", "It moved the mouse like a *person.* It waited a different time before each *decision.* It could even *chat.*"],
-  ["c3", "And it won just *enough.* Not too *much.* The best robot isn't the one that plays perfectly. It's the one nobody *reports.*"],
+  ["c3", "And it only won a *little.* Never too *much.* The best robot isn't the one that plays perfectly. It's the one nobody *reports.*"],
   ["c4", "So you don't lose to a *genius.* You lose a little, every night, to somebody very *patient.*"],
   // ---- Catching it ----
   ["d1", "So how do you catch a machine that's pretending to be *you?* You look for the things that are hard to *fake.*"],
   ["d2", "One. The *hours.* People stop to eat, and sleep, and go to *work.* An account that plays the same hours every day, and never has a bad *night,* stands *out.*"],
   ["d3", "Two. The *rhythm.* People answer easy questions fast, and hard ones *slowly.* A machine may take the same time for *both.*"],
   ["d4", "Three. The *choices.* In one evening, anyone can look *lucky.* But if two accounts make the same choices for a hundred thousand hands, they probably share one *brain.*"],
-  ["d5", "Four. The *computer.* Ten new players. The same kind of machine. The same internet address. All opened in the same *week.*"],
-  ["d6", "And five. Just *ask.* Send a small puzzle in the middle of a *game.* A person laughs, and solves *it.* A robot often just *stops.*"],
+  ["d5", "Four. The *computer.* Ten new accounts. The same kind of *machine.* The same internet *address.* And all of them were opened in the same *month.*"],
+  ["d6", "And five. Just *ask.* Send a small puzzle in the middle of a *game.* A person solves it in two *seconds.* A machine often just *stops.*"],
   ["d9", "There's a second kind of cheating *too.* A real person sits there, but software tells them the best *move.* It's called real-time *assistance.* The hands look human. The choices *don't.*"],
   ["d7", "No single sign is *proof.* So good teams add them *up.*"],
   ["d10", "The same hours? *Interesting.* The same hours, rhythm, choices, and computer? Now it's time to freeze the *account.*"],
   ["d8", "And most of this happens before anyone *complains.* In 2020, PokerStars said that 95 percent of the robots it catches are found by its own *team.* Only 5 percent come from player *reports.*"],
   // ---- The strange part ----
-  ["e1", "But here's where it gets *strange.* Sometimes, the robots are on the site's *side.*"],
+  ["e1", "But here's the strange *part.* Sometimes, the robots work for the *house.*"],
   ["e2", "PokerNews reported that the same group started a second *company.* It sold robots to poker *operators,* to fill empty *tables.* And they looked like real *players.*"],
   ["e3", "So ask your site one *question.* Do you ever put your own robots at the *table?* A good site will answer that in *writing.*"],
   // ---- When one is caught ----
@@ -44,8 +44,8 @@ const S = [
   ["f5", "Some players say these refunds are too *small,* or too *late.* That's fair. The longer a robot plays, the harder it is to pay everybody *back.*"],
   ["f3", "But be *careful.* Slow, quiet, patient players exist *too.* So a good team checks before it *bans.* And it lets people *explain.*"],
   // ---- Your side ----
-  ["g1", "So what can you *do?* Three *things.*"],
-  ["g2", "Play where the site publishes its *numbers.* How many accounts it *banned.* And how much it paid *back.*"],
+  ["g1", "So what can you *do?* Here are *three* things."],
+  ["g2", "Play where the site publishes its *numbers.* How many accounts it *closed.* And how much money it gave *back.*"],
   ["g3", "If a player never chats, never stops, and always takes the same *time,* report *it.* It costs you *nothing.*"],
   ["g4", "And never rent out your *account.* Somebody has to open the accounts for these *farms.* If your name is on one, you could lose your *money* too."],
   // ---- Verdict ----
