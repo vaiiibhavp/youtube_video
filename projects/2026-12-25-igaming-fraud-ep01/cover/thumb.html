@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thumbnail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&display=swap">
+<style>html,body{margin:0;background:#E7E1D6}canvas{display:block}</style></head><body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script src="../film/host.js"></script><script src="../film/lottie-mini.js"></script><script src="../film/host3d.js"></script>
+<script>
+// YouTube thumbnail (1280x720), paper-cut look with the lit Lottie host. ?v=1 "10 WAYS CASINOS GET ROBBED", ?v=2 "3,000 FAKE PLAYERS" (alleged).
+(async function () {
+  const W = 1280, H = 720, ctx = document.getElementById("c").getContext("2d"), v = new URLSearchParams(location.search).get("v") || "1";
+  const C = { cream: "#E7E1D6", creamDk: "#CBC3B6", card: "#FAF6EE", ink: "#1E1A18", red: "#D9472B", yellow: "#FFD21F" };
+  const T = (px) => `400 ${px}px Anton, Impact, sans-serif`, U = (w, px) => `${w} ${px}px Fredoka, Arial, sans-serif`;
+  for (const f of [T(100), U(600, 40), U(700, 40)]) await document.fonts.load(f); await document.fonts.ready;
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const sh = (o, k = 1) => { if (o) { ctx.shadowColor = "rgba(0,0,0,0.38)"; ctx.shadowBlur = 14 * k; ctx.shadowOffsetY = 7 * k; } else ctx.shadowColor = "transparent"; };
+  const torn = (x0, seed) => { const p = []; for (let i = 0; i <= 30; i++) p.push([x0 + (rnd(seed + i * 1.7) - 0.5) * 22, i * H / 30]); return p; };
+  const poly = (p) => { ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); };
+  function title(s, x, y, px, fill, maxW) { ctx.save(); ctx.font = T(px); while (ctx.measureText(s).width > maxW) { px -= 2; ctx.font = T(px); } ctx.lineJoin = "round"; sh(true, 1.2); ctx.lineWidth = px * 0.16; ctx.strokeStyle = "#141010"; ctx.strokeText(s, x, y); sh(false); ctx.fillStyle = fill; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w; }
+  ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(1010, 380, 40, 1010, 380, 520); g.addColorStop(0, "#F3B44A"); g.addColorStop(1, "rgba(231,225,214,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  poly([[0, 0], ...torn(26, 11), [0, H]]); sh(true); ctx.fillStyle = C.creamDk; ctx.fill(); sh(false);
+  // stolen ID cards flying around the host
+  [[770, 90, -0.3], [930, 70, 0.15], [1180, 110, 0.3], [1215, 300, -0.2], [790, 610, 0.25]].forEach(([x, y, r], i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(r); sh(true); ctx.fillStyle = C.card; ctx.beginPath(); ctx.roundRect(-75, -47, 150, 94, 9); ctx.fill(); sh(false); ctx.fillStyle = ["#6E8FE8", "#D9472B", "#3E9B6A", "#B9A3F0", "#F2A23A"][i]; ctx.beginPath(); ctx.roundRect(-75, -47, 150, 20, [9, 9, 0, 0]); ctx.fill(); ctx.fillStyle = "#B8B1A6"; ctx.beginPath(); ctx.arc(-42, 9, 20, 0, 7); ctx.fill(); ctx.fillStyle = C.creamDk; [0, 14, 28].forEach((q, j) => ctx.fillRect(-12, -10 + q, 70 - j * 14, 7)); ctx.restore(); });
+  const hc = Host3D(LottieMini(window.HOST_LOTTIE), 2.35, null).draw(220, { talk: 0.5, phase: 1, roll: -0.05, yaw: -3, eyeX: -2.4, eyeY: -1, brow: 4, breathe: 0 });
+  ctx.save(); sh(true, 1.6); ctx.drawImage(hc, 1010 - 194 * 2.35, 745 - 246 * 2.35); ctx.restore();
+  const L = v === "2" ? [["3,000", 250, C.yellow], ["FAKE PLAYERS", 150, "#FFFFFF"], ["10 FRAUDS EXPLAINED", 100, C.yellow]] : [["10 WAYS", 235, "#FFFFFF"], ["CASINOS", 205, "#FFFFFF"], ["GET ROBBED", 200, C.yellow]];
+  let y = 40; L.forEach(([s, px, col], i) => { ctx.font = T(px); let p = px; while (ctx.measureText(s).width > 690) { p -= 2; ctx.font = T(p); } y += p * 0.98; if (i === 2) { const w = ctx.measureText(s).width; ctx.save(); ctx.translate(54, y - p * 0.4); ctx.rotate(-0.02); sh(true); ctx.fillStyle = C.red; ctx.fillRect(-16, -p * 0.56, w + 34, p * 1.12); sh(false); ctx.restore(); } title(s, 54, y, p, col, 690); y += p * 0.06; });
+  if (v === "2") { ctx.save(); ctx.translate(620, 70); ctx.rotate(0.06); ctx.fillStyle = C.ink; ctx.fillRect(-90, -28, 180, 56); ctx.fillStyle = "#fff"; ctx.font = T(38); ctx.textAlign = "center"; ctx.fillText("ALLEGED", 0, 15); ctx.restore(); }
+  window.READY = true;
+})();
+</script></body></html>

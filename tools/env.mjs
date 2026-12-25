@@ -17,5 +17,5 @@ export const FFMPEG = process.env.FFMPEG ||
 
 export const launch = () => chromium.launch({
   executablePath: CHROME, headless: true,
-  args: ["--allow-file-access-from-files", "--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+  args: ["--allow-file-access-from-files", "--no-sandbox", ...(process.env.CPU_RASTER ? ["--disable-gpu", "--disable-accelerated-2d-canvas"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])]
 });

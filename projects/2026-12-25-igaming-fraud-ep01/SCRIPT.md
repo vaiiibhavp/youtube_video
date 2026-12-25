@@ -1,6 +1,6 @@
 # iGaming Fraud Files, Episode 1: The 10 Frauds Hitting Online Casinos
 
-**Status:** draft script for your review. Nothing has been built or recorded. Sources and open checks are in `FACTS.md`.
+**Status:** built. The recorded wording is in `film/script.js`; this is the reviewed draft plus the series plan. Sources: `FACTS.md`.
 **Format:** YouTube, 16:9, paper-cut look with your host. **Length:** about 9 minutes (1221 spoken words).
 **Title:** 10 Ways Fraudsters Rob Online Casinos (And How They Get Caught)
 **Other titles:** The 10 Biggest iGaming Frauds, Explained · How Online Casinos Really Get Robbed
