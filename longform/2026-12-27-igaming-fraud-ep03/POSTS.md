@@ -13,7 +13,16 @@ Five men in Tennessee got paid to sign up for sportsbooks, again and again, with
 Notes: the 50-account maths, the bets and the messages on screen are made-up examples. The 49 million accounts in the Europol case were online accounts of all kinds, not only gambling. The Pennsylvania figure is our total of the regulator's monthly reports for 2025.
 
 Chapters:
-CHAPTERS
+0:00 Five men and the free bets
+0:34 Why companies give bonuses
+1:09 How one person becomes 50
+2:01 The math, and taking away the luck
+2:39 Smart customer or fraud?
+2:58 Why it's hard to block
+3:15 5 signs that 50 accounts are one person
+3:55 Being fair, and fixing the offer
+4:33 Never rent out your name
+5:00 Next: stolen cards
 
 Sources:
 US Attorney, Western District of Tennessee: https://www.justice.gov/usao-wdtn/pr/fifth-defendant-sports-betting-fraud-ring-sentenced

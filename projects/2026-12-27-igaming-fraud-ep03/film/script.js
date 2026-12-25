@@ -15,7 +15,7 @@ const S = [
   // ---- How one becomes fifty ----
   ["b1", "So how does one person become *fifty?* They need three *things.*"],
   ["b2", "First, *names.* Some people buy stolen ones, like the men in Tennessee. Others borrow from friends and family, or pay people to hand over their *details.*"],
-  ["b3", "The industry has a funny word for *it.* It's called *gnoming.* Like the little men in the garden."],
+  ["b3", "The industry has a funny word for *it.* It's called *gnoming.* Like the little gnomes in the garden."],
   ["b4", "Second, phone *numbers.* Most sites send you a code by *text.* So criminals rent numbers by the *thousand.*"],
   ["b5", "In 2025, Europol helped shut down one of those *services.* Police seized 40,000 active SIM *cards.* Europol says it was used to create more than 49 million online *accounts.*"],
   ["b6", "And third, a way to collect the *money.* Every account wins a little. And it all flows back to the same *place.*"],
@@ -63,6 +63,6 @@ window.LINES = S.map((x) => x[1]);
 window.WORDS = null;
 window.SAY = [
   [/\$281 million/g, "two hundred and eighty-one million dollars"], [/January 2026/g, "January twenty twenty-six"], [/in 2025/gi, "in twenty twenty-five"],
-  [/40,000/g, "forty thousand"], [/\b49 million\b/g, "forty-nine million"], [/2,500/g, "two thousand five hundred"], [/\b36\b/g, "thirty-six"], [/\b50\b/g, "fifty"], [/\b100\b/g, "a hundred"], [/gnoming/g, "noming"], [/\bSIM\b/g, "sim"]
+  [/40,000/g, "forty thousand"], [/\b49 million\b/g, "forty-nine million"], [/2,500/g, "two thousand five hundred"], [/\b36\b/g, "thirty-six"], [/\b50\b/g, "fifty"], [/\b100\b/g, "a hundred"], [/gnoming/g, "gnoaming"], [/\bSIM\b/g, "sim"]
 ];
 window.PAUSE_BEFORE = Object.fromEntries([["a1", 1], ["b1", 1], ["c1", 1], ["d1", 1], ["e1", 1.2], ["f1", 1], ["g1", 0.8], ["h1", 1], ["h3", 0.8], ["z1", 1]].map(([id, s]) => [window.IDS.indexOf(id), s]));
