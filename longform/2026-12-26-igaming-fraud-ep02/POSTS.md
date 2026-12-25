@@ -13,7 +13,15 @@ A man joins a video ID check wearing someone else's face. Then his software lags
 Notes on the cases: the Spanish suspect was allegedly trying to get digital certificates, not a betting account, and there is no verdict yet. The Hong Kong case is an arrest, based on police statements. iProov, whose test is quoted, sells identity checks. Face and call scenes are drawn reconstructions.
 
 Chapters:
-CHAPTERS
+0:00 The video call that slipped
+0:36 Why fake a face, and the 3 checks
+1:23 Beating the document check
+1:57 Beating the face check
+2:34 Going around the camera
+3:08 Does it work in real life?
+3:31 5 things that catch a deepfake
+4:25 So, can it pass?
+4:50 Next: the welcome bonus
 
 Sources:
 Policía Nacional, Spain: https://www.interior.gob.es/opencms/es/detalle/articulo/La-Policia-Nacional-detiene-a-un-ciberdelincuente-que-utilizaba-una-tecnica-pionera-mediante-IA-para-obtener-certificados-de-firma-electronica/
