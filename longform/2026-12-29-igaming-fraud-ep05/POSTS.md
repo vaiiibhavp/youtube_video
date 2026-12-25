@@ -13,7 +13,15 @@ A player loses 500 on Friday, and on Monday tells the bank: it wasn't me. Is tha
 Notes: the 500 story is a made-up example, not a real case. Many disputes are genuine: if a payment really wasn't yours, contact your bank straight away. The survey figure comes from Sift, a company that sells fraud tools. The Visa rule shown is a simplified summary. If gambling is causing you harm, free support is available in most countries.
 
 Chapters:
-CHAPTERS
+0:00 "It wasn't me"
+0:29 What is a chargeback?
+1:02 How the money travels back
+1:41 What friendly fraud means
+2:33 Why many calls are true
+2:57 5 pieces of evidence
+4:09 Stopping it before it starts
+4:33 If you are the player
+4:50 The answer
 
 Sources:
 Visa on friendly fraud: https://corporate.visa.com/en/solutions/visa-protect/insights/friendly-fraud.html
