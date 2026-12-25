@@ -1,0 +1,15 @@
+# Facts: episode 7, collusion and chip dumping
+
+| # | Claim in the video | Sources | Wording / working |
+|---|---|---|---|
+| 1 | 2010: 38 online poker accounts closed for playing as a secret team; profit $494,000; $2.1 million paid back to players. | PokerStars statement, reported by Poker News Daily (Aug 2010; read via a full reprint): https://www.pokernewsdaily.com/pokerstars-responds-to-chinese-collusion-ring-scandal-14892/ · Casino City Times (search): https://www.casinocitytimes.com/aaron-todd/article/pokerstars-pays-$2-million-to-players-affected-by-chinese-collusion-ring-58955 | "Overall, PokerStars closed 38 accounts in this case." "The colluders net profit was $494,000, and despite this, PokerStars has paid a total of $2,100,000 in compensation." These are the site's own figures; forum users counted 46 accounts. |
+| 2 | The "whipsaw" move came up in the same case. | Poker News Daily (same) | A player wrote that their account was closed for alleged collusion "through the use of the whipsaw technique". |
+| 3 | Canada's financial intelligence agency has warned about chip dumping with stolen credit cards. | FINTRAC special bulletin, Jan 2024, reported by Casino.org (read): https://www.casino.org/news/black-market-gambling-sites-fertile-ground-for-money-laundering-intelligence-agency-warns/ · McCarthy Tétrault (search) | "used in conjunction with credit card fraud, where stolen credit cards are used to deposit funds into one gambling account and are transferred..." |
+| 4 | Summer 2025, Las Vegas: about a 9 to 1 chip lead reversed; a $1 million bonus that only one finalist could win; no winner, no bracelet, remaining prize split. | ESPN (read): https://www.espn.com/espn/betting/story/_/id/45591344/wsop-investigating-potential-collusion-millionaire-maker-event · PokerNews, 30 Jun 2025 (read): https://www.pokernews.com/news/2025/06/wsop-hands-out-punishment-48978.htm · Casino.org (read; says 10 to 1) | Organizers: "no winner will be recognized and no bracelet will be awarded... The remaining prize pool will be split". PokerNews: "It's unclear what deal, if any, was arranged". The players aren't named, and the video doesn't say they cheated. |
+| 5 | Oct to Dec 2019: one site counted 2,848 cases of collusion in tournaments, and found about 80% itself; the rest came from player reports. | PokerStars Game Integrity report 2019, via World Poker Deals (read): https://worldpokerdeals.com/blog/pokerstars-returned-1-870-000-to-players-in-2019 | "2,848 cases of collusion in tournaments, of which Game Integrity detected 80%, and the rest based on reports from players". **One outlet only**, so the video says "one big website counted" and "it said". |
+
+**Explained, not claimed as figures:** sharing hands, the squeeze, soft play and the five signs are standard poker-security ideas.
+
+**Examples, labelled on screen:** the hands, chat messages, €2,000 transfer, tables and times.
+
+**How each source was checked:** "(read)" means the page was opened and the wording confirmed. "(search)" means it was only seen in search results; open those again before publishing.
