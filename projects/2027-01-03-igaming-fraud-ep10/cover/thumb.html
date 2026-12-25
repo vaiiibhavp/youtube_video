@@ -25,7 +25,7 @@
   bill(960, 120, 330, 0.09, "#5BA97A"); bill(850, 200, 350, -0.1, "#B5533F");
   const hc = Host3D(LottieMini(window.HOST_LOTTIE), 2.35, null).draw(220, { talk: 0.5, phase: 1, roll: -0.05, yaw: -3, eyeX: -2.4, eyeY: -1, brow: 4, breathe: 0 });
   ctx.save(); sh(true, 1.6); ctx.drawImage(hc, 1080 - 194 * 2.35, 745 - 246 * 2.35); ctx.restore();
-  const L = v === "2" ? [["HOW DIRTY", 190, "#FFFFFF"], ["MONEY GETS", 180, "#FFFFFF"], ["CAUGHT", 200, C.yellow]] : [["17 PLAYERS.", 200, "#FFFFFF"], ["$152 MILLION.", 190, "#FFFFFF"], ["FROM WHERE?", 200, C.yellow]];
+  const L = v === "2" ? [["HOW DIRTY", 190, "#FFFFFF"], ["MONEY GETS", 180, "#FFFFFF"], ["CAUGHT", 200, C.yellow]] : [["17 PLAYERS.", 200, "#FFFFFF"], ["A$152 MILLION.", 190, "#FFFFFF"], ["FROM WHERE?", 200, C.yellow]];
   let y = 100; L.forEach(([s, px, col], i) => { ctx.font = T(px); let p = px; while (ctx.measureText(s).width > 600) { p -= 2; ctx.font = T(p); } y += p * 0.98; if (i === 2) { const w = ctx.measureText(s).width; ctx.save(); ctx.translate(54, y - p * 0.4); ctx.rotate(-0.02); sh(true); ctx.fillStyle = C.red; ctx.fillRect(-16, -p * 0.56, w + 34, p * 1.12); sh(false); ctx.restore(); } title(s, 54, y, p, col, 600); y += p * 0.06; });
   window.READY = true;
 })();

@@ -24,7 +24,7 @@
   ctx.save(); ctx.translate(880, 165); ctx.rotate(-0.04); RR(-170, -135, 340, 270, 24, "#4A5560"); RR(-142, -108, 284, 156, 12, C.ink); ctx.strokeStyle = v === "1" ? "#FF6A4A" : "#5BD08F"; ctx.lineWidth = 10; ctx.beginPath(); for (let i = 0; i <= 24; i++) { const x = -122 + i * 10.2, y = -30 + Math.sin(i * 0.9) * 30; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ["#5BD08F", "#FFD21F", "#5BD08F", "#5BD08F"].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(-120 + i * 42, 92, 12, 0, 7); ctx.fill(); }); ctx.restore();
   const hc = Host3D(LottieMini(window.HOST_LOTTIE), 2.35, null).draw(220, { talk: 0.5, phase: 1, roll: -0.05, yaw: -3, eyeX: -2.4, eyeY: -1, brow: 4, breathe: 0 });
   ctx.save(); sh(true, 1.6); ctx.drawImage(hc, 1080 - 194 * 2.35, 745 - 246 * 2.35); ctx.restore();
-  const L = v === "2" ? [["161 ACCOUNTS.", 200, "#FFFFFF"], ["ALL CAUGHT.", 190, "#FFFFFF"], ["HOW?", 230, C.yellow]] : [["SEAT 4", 200, "#FFFFFF"], ["NEVER", 190, "#FFFFFF"], ["SLEEPS", 220, C.yellow]];
+  const L = v === "2" ? [["161 ACCOUNTS.", 200, "#FFFFFF"], ["ALL CAUGHT.", 190, "#FFFFFF"], ["HOW?", 230, C.yellow]] : [["SEAT 4", 170, "#FFFFFF"], ["NEVER", 170, "#FFFFFF"], ["SLEEPS", 190, C.yellow]];
   let y = 100; L.forEach(([s, px, col], i) => { ctx.font = T(px); let p = px; while (ctx.measureText(s).width > 600) { p -= 2; ctx.font = T(p); } y += p * 0.98; if (i === 2) { const w = ctx.measureText(s).width; ctx.save(); ctx.translate(54, y - p * 0.4); ctx.rotate(-0.02); sh(true); ctx.fillStyle = C.red; ctx.fillRect(-16, -p * 0.56, w + 34, p * 1.12); sh(false); ctx.restore(); } title(s, 54, y, p, col, 600); y += p * 0.06; });
   window.READY = true;
 })();
