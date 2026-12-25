@@ -13,7 +13,16 @@ Nine minutes. That's how long it took thieves to go after leaked payment details
 Notes: the Connecticut case is about charges, not convictions, and no one is named. The card-market figures are one security company's count for 2025. Card numbers, names and amounts on screen are made-up examples unless a source is shown.
 
 Chapters:
-CHAPTERS
+0:00 Nine minutes
+0:34 How a card number gets stolen
+1:06 The $1 test
+1:48 Why take it to a casino
+2:11 A real case: Connecticut
+2:48 5 places it gets caught
+3:53 Being fair to honest players
+4:21 What you can do
+4:39 The answer
+4:48 Next: chargebacks
 
 Sources:
 US Federal Trade Commission test (2017): https://www.militaryconsumer.gov/node/75190
