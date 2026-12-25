@@ -584,7 +584,7 @@
 
   // ================= 8 VERDICT =================
   OP({ at: "h1", sec: 8, bg: "rose", mood: 12, head: ["WORDS CAN HIDE.", "MONEY CAN'T."], sfx: () => [[wt("h1", "while"), "pop"], [wt("h1", "words"), "pop"], [wt("h1", "money"), "hit"]],
-    draw: (t, S) => { const m = P(t, "h1", "money"); table(755, 580, 900, t, 1, { t0: S.t0 - 0.5, team: [0, 2, 4], link: m ? seg(t, cu("h1", "money"), cu("h1", "money") + 0.6) : 0 }); if (!m && on(t, "h1", "words")) bubble("...", 480, 420, 90, P(t, "h1", "words")); if (m) block("FOLLOW THE MONEY", 755, 580, 72, C.green, m); } });
+    draw: (t, S) => { const m = P(t, "h1", "money"); table(755, 580, 900, t, 1, { t0: S.t0 - 0.5, team: [0, 2, 4], link: m ? seg(t, cu("h1", "money"), cu("h1", "money") + 0.6) : 0 }); if (!m && on(t, "h1", "words")) bubble("...", 480, 420, 90, P(t, "h1", "words")); if (m) block("FOLLOW THE MONEY", 755, 580, 72, C.red, m); } });
 
   // ================= 9 NEXT =================
   OP({ at: "z1", sec: 9, mood: 13, head: ["EPISODE 8:", "THE PLAYER WHO NEVER SLEEPS."], sfx: () => [[wt("z1", "sleeps"), "pop"], [wt("z1", "person"), "alert"]],
