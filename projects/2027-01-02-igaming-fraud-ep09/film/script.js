@@ -12,7 +12,7 @@ const S = [
   ["a5", "In tennis, most of the alerts in 2025 came from the lower *levels.* That's where the prize money can barely cover the *travel.*"],
   ["b1", "Here's a real *case.* In May 2026, a court in Hong Kong sent three men to *prison.* Two football players, and a betting *agent.*"],
   ["b2", "The first attempt had *failed.* One of the players offered his teammates money, to lose by a bigger *score.* They said *no.* And they reported it to their *club.*"],
-  ["b3", "The next season, at another club, it *worked.* The three men bet on more than 30 *matches,* where the outcome was already *arranged.*"],
+  ["b3", "The next season, they went *ahead.* The three men bet on more than 30 *matches,* where the outcome was already *arranged.*"],
   ["b4", "The longest sentence was 17 *months.* And how much did they *bet?* Tens of thousands of Hong Kong *dollars.* Not *millions.*"],
   ["b5", "That's the sad part of match *fixing.* A whole career, for very little *money.*"],
   ["c1", "So how does betting data *notice?* Start with a normal *match.*"],

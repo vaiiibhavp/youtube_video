@@ -10,7 +10,7 @@ iGaming Fraud Files, episode 9. Facts and sources: `projects/2027-01-02-igaming-
 Some matches are decided before the kick-off, and sometimes the betting data knows first. Here's how a fix works, who gets asked, the five signs in the data, and why an alert is never proof. Episode 9 of the iGaming Fraud Files.
 18+ · educational, not gambling advice.
 
-Notes: the 300 alerts and the 54 proven matches are two separate figures. An alert is a question, not evidence of wrongdoing. The Hong Kong case ended in convictions. Scores, prices and stakes on screen are examples unless a source is shown.
+Notes: the 300 alerts and the 54 proven matches are two separate figures. An alert is a question, not evidence of wrongdoing. The Hong Kong case ended in convictions. In tennis, the integrity agency warns against reading too much into where alerts come from, because there are many more matches at the lower levels than at the top. Scores, prices and stakes on screen are examples unless a source is shown.
 
 Chapters:
 0:00 Decided before kick-off

@@ -19,7 +19,8 @@
 ## Check before publishing
 - Keep the 300 alerts and the 54 proven matches separate everywhere, including replies to comments.
 - No accused person is named. The Hong Kong men were convicted; they aren't named either.
-- The tennis line rests on the integrity agency's quarterly lists, seen in search results only.
+- The tennis line rests on the integrity agency's four quarterly lists (read). The agency cautions that there are many more matches at the lower levels, so don't call lower-level tennis corrupt.
+- The Hong Kong sources say the three men bet on arranged matches. They don't say the bets paid off, so don't claim that.
 - Sources marked "(search)" in `FACTS.md` were only seen in search results. Open them on the day.
 
 ## Checks
