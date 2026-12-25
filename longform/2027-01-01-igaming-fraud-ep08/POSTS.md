@@ -13,7 +13,16 @@ The player across from you never gets tired and never sleeps, because it's a mac
 Notes: the Siberian company's story comes from Bloomberg Businessweek's 2024 investigation, as reported by Card Player and PokerNews. Refund and detection figures are the poker sites' own. Schedules, timings and chat lines on screen are made-up examples.
 
 Chapters:
-CHAPTERS
+0:00 The player who never sleeps
+0:31 Can a machine beat good players?
+1:02 The bot farm business
+1:43 How bots hide
+2:07 5 things that give them away
+3:32 When bots work for the house
+3:54 Refunds and being fair
+4:31 What you can do
+4:56 The answer
+5:04 Next: the fixed match
 
 Sources:
 Pokerfuse on 888poker's refunds: https://pokerfuse.com/news/poker-room-news/220510-888poker-refunded-350k-players-affected-bots-2023/
