@@ -9,7 +9,7 @@ const S = [
   // ---- The story ----
   ["a1", "First, what is money *laundering?* It means making money from crime look like *honest* money."],
   ["a2", "Say a criminal has a bag full of *cash.* They can't just put it in a bank, and buy a *house.* Somebody will ask where it came *from.*"],
-  ["a3", "So they need a *story.* I sold my *business.* I had a very good *year.* Or, I won it *gambling.*"],
+  ["a3", "So they need a *story.* I sold my *business.* I had a very good *year.* Or maybe, I got *lucky* at a casino."],
   ["a4", "And that's why gambling matters *here.* A big win is one of the few normal reasons to suddenly have a lot of *money.*"],
   // ---- In, around, out ----
   ["b1", "The idea has three *steps.* Money goes *in.* It moves *around.* And it comes *out,* with a better story."],
@@ -26,7 +26,7 @@ const S = [
   // ---- Five warning signs ----
   ["d1", "So what are the warning *signs?* Here are *five.*"],
   ["d2", "One. Money that doesn't *fit.* The account says student. The deposits say *millionaire.*"],
-  ["d3", "Two. Almost no *play.* A large deposit, one or two safe bets, and then straight back *out.*"],
+  ["d3", "Two. Almost no *play.* A large deposit, a little safe *gambling,* and then straight back *out.*"],
   ["d4", "Three. Going in *circles.* The same money leaves, and then it comes back to the same site, again and *again.*"],
   ["d5", "Four. Other people's *names.* Britain's regulator says that criminal groups look for students, and vulnerable people, to open accounts for *them.*"],
   ["d6", "And five. Many small *pieces.* Instead of one big payment, there are lots of little *ones.* Each one is too small to look *strange.*"],
@@ -40,11 +40,11 @@ const S = [
   ["e4", "So here's a simple *rule.* The person who earns money from a player should never be the person who decides if that money is *clean.*"],
   // ---- The question ----
   ["f1", "And here's the question that changes *everything.* Where did this money come *from?*"],
-  ["f2", "An honest player can usually *answer.* Here's my payslip. I sold my *flat.* My grandmother left me some *money.*"],
+  ["f2", "An honest player can usually *answer.* This is my *salary.* I sold my *house.* My grandmother left me some *money.*"],
   ["f3", "Yes, it feels a little *rude.* And sometimes, a good customer gets *annoyed.* So ask early, explain *why,* and only ask when the money doesn't *fit.*"],
   ["f4", "And if the answer makes *sense?* Then say thank *you.* And don't ask the same question again next *week.*"],
   // ---- Your side ----
-  ["g1", "And what about *you?* If a site asks for a payslip, it isn't calling you a *criminal.* In many countries, the law says it has to *check.*"],
+  ["g1", "And what about *you?* If a site asks for proof of your *income,* it isn't calling you a *criminal.* In many countries, the law says it has to *check.*"],
   ["g2", "Just make sure you're on the real *site.* Log in yourself, and upload it *there.* Never send documents through a link in a *message.*"],
   ["g3", "And if somebody offers to pay you, to move money through your *account,* say *no.* It isn't a *favour.* It makes you part of the *crime.*"],
   // ---- Verdict ----
