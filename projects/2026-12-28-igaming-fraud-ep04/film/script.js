@@ -17,6 +17,7 @@ const S = [
   ["b3", "It's called card *testing.* You make a tiny payment, and see if it goes *through.* In that government test, most of the charges they tried were under ten *dollars.*"],
   ["b4", "Why so *small?* Because most people don't look twice at one dollar on their *statement.*"],
   ["b5", "And nobody does this by *hand.* Software tries one number after *another.* Visa says attacks like this lead to more than a billion dollars in fraud every *year.*"],
+  ["b6", "It's even a *business.* That same security company says testing services checked at least 27 million *cards* in 2025."],
   // ---- Why a casino ----
   ["c1", "Now the thief has a number that *works.* So why take it to a betting *site?*"],
   ["c2", "Because a stolen number is not *money.* If you buy a television with it, you still have to ship it, and *sell* it."],
@@ -33,7 +34,8 @@ const S = [
   ["e2", "One. *Speed.* A normal player uses one or two *cards.* A thief may try ten, in a few *minutes.* So limit the number of tries, and the test slows *down.*"],
   ["e3", "Two. The *name.* Does the name on the card match the name on the *account?* If it doesn't, stop, and *ask.*"],
   ["e4", "Three. The bank's own *check.* That's the message on your phone, asking if it's really *you.* The thief has your number. But usually, not your *phone.*"],
-  ["e5", "And it *helps.* European officials found that card fraud was 17 times *higher,* when the money went outside the region, where that check often isn't *used.*"],
+  ["e8", "That's why some thieves *call* you. They pretend to be the bank, and ask you to read out a *code.* Your bank will never ask for *that.* So never share *it.*"],
+  ["e5", "European officials found that card fraud was 17 times *higher,* when the money went outside the region, where that check often isn't *used.*"],
   ["e6", "Four. The way they *play.* A big deposit. Two tiny *bets.* Then straight to the *exit.* Real players don't usually do that."],
   ["e7", "And five. The way *out.* Pay the money back to the same card it came *from.* Britain's regulator strongly *recommends* it. Then there's no second *door.*"],
   // ---- Being fair ----
@@ -56,7 +58,7 @@ window.LINES = S.map((x) => x[1]);
 window.WORDS = null;
 window.SAY = [
   [/in 2017/gi, "in twenty seventeen"], [/\b2024\b/g, "twenty twenty-four"], [/\b2025\b/g, "twenty twenty-five"],
-  [/1,200/g, "twelve hundred"], [/10,500/g, "ten thousand five hundred"], [/\b23 million\b/g, "twenty-three million"], [/\b142 million\b/g, "one hundred and forty-two million"],
+  [/1,200/g, "twelve hundred"], [/10,500/g, "ten thousand five hundred"], [/\b23 million\b/g, "twenty-three million"], [/\b27 million\b/g, "twenty-seven million"], [/\b142 million\b/g, "one hundred and forty-two million"],
   [/\$190,000/g, "a hundred and ninety thousand dollars"], [/\b20 people\b/g, "twenty people"], [/\b17 times\b/g, "seventeen times"]
 ];
 window.PAUSE_BEFORE = Object.fromEntries([["a1", 1], ["b1", 1], ["c1", 1], ["d1", 1.2], ["e1", 1], ["f1", 0.8], ["g1", 1], ["h1", 1], ["z1", 1]].map(([id, s]) => [window.IDS.indexOf(id), s]));
