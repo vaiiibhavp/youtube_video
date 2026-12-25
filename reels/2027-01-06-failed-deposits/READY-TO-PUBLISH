@@ -1,0 +1,13 @@
+reel: 2027-01-06-failed-deposits (topic-sheet day, row 15)
+facts: PASS - every factual claim has 2+ sources; no statistics used; fraud-rule tuning is general practice explained from one vendor's docs
+voice: PASS - am_michael; asr.py heard every line correctly
+hook: PASS - 10 words, ends 3.14 s (first sentence ends 1.18 s); promise ends 9.84 s
+duration: PASS - 109.1 s, 1.2 s after the last word
+loudness: PASS - -15.6 LUFS integrated; music bed -30.0 dBFS
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 275 words (voice alone: 275)
+stills: PASS - two passes (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - hook inside the 3:4 crop, readable at 120 px
+post copy: PASS (by hand) - IG line 1 66 chars, 5 hashtags; YT title 46 chars, no angle brackets; X 237 chars
+dry runs: NOT RUN here - publishing secrets aren't set in this session; the publish workflow dry-runs before posting

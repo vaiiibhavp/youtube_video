@@ -43,7 +43,7 @@ Voice: **am_michael** at 1.0×, gap 0.6 s, tail 1.0 s. SAY rule: "ID" as "I D".
   2. *Counter-intuitive truth:* "Declined is one word for four different failures."
   3. *Failure moment:* "One timeout, one retry, and the player pays twice."
 - **Chosen:** #1. First sentence 3 words, ends at **1.18 s**; the whole hook is 10 words and ends at **3.1 s**.
-- **Lines 1–2:** "Your deposit failed. The bank may never have seen it." / "Four places a deposit dies, the retry that makes it worse, and a fix that keeps fraud out." The promise ends at **PROMISE s**.
+- **Lines 1–2:** "Your deposit failed. The bank may never have seen it." / "Four places a deposit dies, the retry that makes it worse, and a fix that keeps fraud out." The promise ends at **9.84 s**.
 - **Frame 0:** headline "YOUR DEPOSIT FAILED. / DID THE BANK EVEN SEE IT?", a phone showing FAILED, and deposit slips falling through a hole before they reach the bank.
 
 ### Ending check
@@ -63,6 +63,6 @@ See `projects/2027-01-06-failed-deposits/FACTS.md`. Stripe, Adyen, PayPal, Check
 
 ## Review
 - **Stills, two passes** (45 frames each, three per scene). Pass 1 fixes: the hole in the hook was hidden, labels overlapped on the card form, the BLOCKED stamp was hard to read, the first half of the risk scene was thin, and crosses covered box names. Pass 2 fixes: one overlapping label in the hook, the fraud-rule switches briefly showed OFF (they now start ON), and the cover hook was made bigger. Changed frames were checked again.
-- RENDERLINE
+- **Render:** **109.1 s** (last word 107.9 s); **−15.6 LUFS**; **no black frames**; 3,272 frames (about 90 minutes to render). Frames around the three joins match. Whisper recovers **275 words** on the final mix and 275 on the voice alone. The script is 275 words, a little over the ~260 guide, but the length is inside 60–120 s.
 - **Contact sheet and cover:** reviewed. The cover hook "Deposit / failed. / Who said / no?" is inside the 3:4 crop and reads at 120 px wide.
 - **Publish dry runs:** the Instagram and YouTube secrets aren't set in this session, so nothing could be tested against the platforms. Checked by hand: IG line 1 66 chars, 5 hashtags; YT title 46 chars, no angle brackets; X post 237 chars. The real dry run happens in the 11:07 IST workflow.
