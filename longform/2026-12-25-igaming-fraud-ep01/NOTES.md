@@ -7,9 +7,11 @@
 **Files:** `2026-12-25-igaming-fraud-ep01.mp4`, `thumbnail.png`, `thumbnail-alt-3000-fake-players.png`, `contact-sheet.jpg`, `POSTS.md` (title options, description, chapters, sources). Code: `projects/2026-12-25-igaming-fraud-ep01/`.
 
 ## Voice
-- **`am_michael` at 1.06×**, 0.45 s between lines, 1 s before each fraud. The creator asked for their own cloned voice; it wasn't in the repo or on the build machine, so this is the stock voice.
-- **To swap the voice:** put the new line recordings in place of `voice/<voice>/line_XX.wav`, run `asr.py`, `mouth.py`, `events.mjs` and `mix.py`, then render. Every scene is timed from the spoken words.
-- Whisper heard every line correctly after three fixes: "betting" has a phoneme override, "AI-made documents" became "documents made by AI", and "isn't proof" became "is not proof".
+- **The creator's own cloned voice** (their request and their sample, 25 Dec 2026), made with Chatterbox running on the build machine. The sample and the line recordings are **not in this repo** (`voice/` is git-ignored).
+- To rebuild: make one `line_XX.wav` per line, then run `tools/assemble_lines.py`, `mouth.py`, `asr.py`, `events.mjs` and `mix.py`. Every scene is timed from the spoken words.
+- 31 lines were recorded in up to three takes and the clearest was kept. The whole read was slowed by 6% without changing the pitch. Gap between lines 0.4 s, and 1 s before each fraud.
+- Whisper still hears "bots" as "boats" in a few places (accent); the captions show the word.
+- The clone was made from a sample under 10 seconds long. A clean 30–60 s recording should sound more natural.
 
 ## Changes from the reviewed script
 - The script was shortened slightly for voice; the order, cases and figures are unchanged.

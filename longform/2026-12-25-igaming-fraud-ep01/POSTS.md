@@ -21,19 +21,19 @@ Notes on the cases: the opening case is a US indictment. The two men are charged
 
 Chapters:
 0:00 Intro: 3,000 stolen identities
-0:31 1. Fake and stolen identities
-1:07 2. Bonus abuse
-1:41 3. Stolen cards
-2:11 4. Chargeback fraud
-2:43 5. Account takeover
-3:24 6. Collusion and chip dumping
-3:52 7. Bots
-4:27 8. Match-fixing
-5:02 9. Money laundering
-5:39 10. Affiliate fraud
-6:19 The mistake: treating them separately
-6:54 The fix: one shared picture
-7:25 What's next
+0:28 1. Fake and stolen identities
+1:03 2. Bonus abuse
+1:33 3. Stolen cards
+2:00 4. Chargeback fraud
+2:30 5. Account takeover
+3:06 6. Collusion and chip dumping
+3:31 7. Bots
+4:03 8. Match-fixing
+4:32 9. Money laundering
+5:07 10. Affiliate fraud
+5:44 The mistake: treating them separately
+6:16 The fix: one shared picture
+6:45 What's next
 
 Sources:
 IRS Criminal Investigation (3,000 identities case): https://www.irs.gov/compliance/criminal-investigation/glastonbury-men-charged-with-using-thousands-of-stolen-identities-to-defraud-fanduel-and-other-online-gambling-sites-of-3-million
