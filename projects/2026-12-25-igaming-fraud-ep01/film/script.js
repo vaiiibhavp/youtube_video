@@ -113,7 +113,7 @@ window.WORDS = null;
 window.SAY = [
   [/888poker/g, "triple eight poker"], [/\bIBIA\b/g, "I B I A"], [/\bID\b/g, "I D"], [/\bAI\b/g, "A I"], [/\bbetting\b/g, "[betting](/bˈɛtɪŋ/)"], [/\bWi-Fi\b/g, "wifi"], [/\beBay\b/g, "e-bay"],
   [/November 2022/g, "November twenty twenty-two"], [/In 2023/g, "In twenty twenty-three"], [/In 2025/g, "In twenty twenty-five"],
-  [/60,000/g, "sixty thousand"], [/\$600,000/g, "six hundred thousand dollars"], [/1,600/g, "sixteen hundred"], [/\$360,000/g, "three hundred and sixty thousand dollars"],
+  [/\b60,000/g, "sixty thousand"], [/\$600,000/g, "six hundred thousand dollars"], [/1,600/g, "sixteen hundred"], [/\$360,000/g, "three hundred and sixty thousand dollars"],
   [/£600,000/g, "six hundred thousand pounds"], [/\$28 million/g, "twenty-eight million dollars"], [/\b161\b/g, "one hundred and sixty-one"], [/29%/g, "twenty-nine percent"], [/\b300\b/g, "three hundred"], [/\b54\b/g, "fifty-four"]
 ];
 // silence before each fraud, the turn (1.3 s), the fix and the verdict
