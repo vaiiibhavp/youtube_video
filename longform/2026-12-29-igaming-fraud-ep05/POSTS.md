@@ -10,7 +10,7 @@ iGaming Fraud Files, episode 5. Facts and sources: `projects/2026-12-29-igaming-
 A player loses 500 on Friday, and on Monday tells the bank: it wasn't me. Is that a lie, a mistake, or a real theft? Here's how a chargeback works, why the industry calls it friendly fraud, and the five pieces of evidence that can tell the truth apart. Episode 5 of the iGaming Fraud Files.
 18+ · educational, not gambling advice.
 
-Notes: the 500 story is a made-up example, not a real case. Many disputes are genuine: if a payment really wasn't yours, contact your bank straight away. The survey figure comes from Sift, a company that sells fraud tools. The Visa rule shown is a simplified summary. If gambling is causing you harm, free support is available in most countries.
+Notes: the 500 story is a made-up example, not a real case. Many disputes are genuine: if a payment really wasn't yours, contact your bank straight away. The survey figure comes from Sift, a company that sells fraud tools (1,075 US adults, October 2025). The Visa rule shown is a simplified summary. If gambling is causing you harm, free support is available in most countries.
 
 Chapters:
 0:00 "It wasn't me"
