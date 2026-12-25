@@ -20,4 +20,4 @@
 - Several sources were seen in search results only (marked in `FACTS.md`).
 
 ## Checks
-CHECKS
+5:09 (308.7 s), 1920×1080, 30 fps, 68 MB. Loudness −15.5 LUFS, peak −0.7 dBFS. No black frames. Two stills passes and the final contact sheet reviewed. Whisper follows the whole script on the final mix (864 words); it mishears a few ("swapped" as "swag", "clues" as "blues", "passport" as "passcode"), and the captions show the right word.
