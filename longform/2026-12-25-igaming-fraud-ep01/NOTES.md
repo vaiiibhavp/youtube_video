@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 1: ten kinds of fraud, each with how it works and the clue that gives it away. YouTube long-form, 1920×1080, 30 fps. The later episodes each take one fraud (plan in `projects/2026-12-25-igaming-fraud-ep01/SCRIPT.md`).
 
-**Not published.** There's no `READY-TO-PUBLISH`, and the daily workflow only looks in `reels/`.
+**Published 25 Dec 2026** at the creator's request: YouTube https://www.youtube.com/watch?v=hWYM1fS9om8 and Instagram https://www.instagram.com/reel/DhXZaCIBUX3/. The opening case was re-checked the same day: still charged, no plea or verdict found.
 
 **Files:** `2026-12-25-igaming-fraud-ep01.mp4`, `thumbnail.png`, `thumbnail-alt-3000-fake-players.png`, `contact-sheet.jpg`, `POSTS.md` (title options, description, chapters, sources). Code: `projects/2026-12-25-igaming-fraud-ep01/`.
 

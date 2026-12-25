@@ -1,6 +1,6 @@
 # POSTS: 2026-12-25-igaming-fraud-ep01 (YouTube long-form, 1920×1080)
 
-iGaming Fraud Files, episode 1. Facts and sources: `projects/2026-12-25-igaming-fraud-ep01/FACTS.md`. **Not published.**
+iGaming Fraud Files, episode 1. Facts and sources: `projects/2026-12-25-igaming-fraud-ep01/FACTS.md`. 
 
 ## YouTube
 
@@ -44,6 +44,36 @@ MarTech (eBay affiliate sentenced): https://martech.org/top-ebay-affiliate-sente
 
 #iGaming #OnlineCasino #FraudPrevention
 
+## YouTube extras
+
 **Pinned comment:** Which fraud should get the next deep dive after fake identities? Drop a number from 2 to 10.
 
 **Tags:** igaming fraud, online casino fraud, bonus abuse, multi accounting, account takeover, card testing, chargeback fraud, chip dumping, poker bots, match fixing, money laundering casino, affiliate fraud
+
+## Instagram
+
+**Caption**
+
+Online casinos lose money in ten different ways. Each one leaves a clue. 🔎
+
+1. Fake identities: new people, same device.
+2. Bonus abuse: one person, fifty accounts.
+3. Stolen cards: many cards, minutes apart.
+4. Chargebacks: "that wasn't me".
+5. Account takeover: new device, new payment method, fast withdrawal.
+6. Collusion: folding winning hands to the same player.
+7. Bots: too consistent to be human.
+8. Match-fixing: big money on a small match.
+9. Money laundering: large deposits, very little play.
+10. Affiliate fraud: huge traffic, no real players.
+
+The mistake is treating them as ten separate problems. One ring can use several at once.
+
+Save this for your next fraud review, and send it to whoever runs risk or payments.
+Which number should get its own episode? Tell me below.
+
+18+ · educational, not gambling advice
+
+#igaming #fraudprevention #onlinecasino #payments
+
+**Cover:** `cover.png` (same as the YouTube thumbnail).
