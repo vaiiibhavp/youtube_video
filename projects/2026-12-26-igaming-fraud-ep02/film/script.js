@@ -23,7 +23,7 @@ const S = [
   // ---- The face ----
   ["c1", "Next, the *face.* Holding a printed photo up to the camera is the *old* way. Good systems usually spot *that.*"],
   ["c2", "A swapped face is much *harder.* The criminal moves his own head, and the software paints another person on *top.* So it can blink, and turn, on *command.*"],
-  ["c3", "And don't rely on your own *eyes.* A company called iProov tested 2,000 people with real and fake *videos.*"],
+  ["c3", "And don't rely on your own *eyes.* A company called iProov tested 2,000 people with real and fake pictures and *videos.*"],
   ["c4", "Only one person in a thousand got every answer *right.* iProov sells these checks, so keep that in *mind.*"],
   // ---- Around the camera ----
   ["d1", "But the sneakiest attack doesn't fool the camera at all. It goes *around* it."],
