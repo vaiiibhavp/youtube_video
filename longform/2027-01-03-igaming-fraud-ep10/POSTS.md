@@ -13,7 +13,16 @@ Seventeen customers put 152 million Australian dollars into their betting accoun
 Notes: the Australian case is a civil penalty for weak checks. It doesn't mean the company laundered money, and the A$11 billion figure is all deposits in the period, not dirty money. Bank notes, accounts and small amounts on screen are made-up examples.
 
 Chapters:
-CHAPTERS
+0:00 17 customers, 152 million
+0:33 What is money laundering?
+1:00 In, around, out
+1:38 When stolen money is just spent
+2:12 5 warning signs
+3:05 What went wrong
+3:45 The question that changes everything
+4:12 What it means for you
+4:36 The answer
+4:42 Next: the final episode
 
 Sources:
 iGaming Business on the Australian case: https://igamingbusiness.com/legal-compliance/entain-officially-au185m-penalty-over-years-anti-money-laundering/
