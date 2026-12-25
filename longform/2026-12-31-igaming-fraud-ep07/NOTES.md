@@ -22,4 +22,4 @@
 - Sources marked "(search)" in `FACTS.md` were only seen in search results. Open them on the day.
 
 ## Checks
-CHECKS
+5:18 (318.7 s), 1920×1080, 30 fps, 69 MB. Loudness −15.5 LUFS, peak −0.7 dBFS. Black frames: 0. Scenes checked twice (the second time with the real voice timing), and the final contact sheet reviewed. Whisper counts 887 words on the final mix, against 888 in the script; the captions always show the script's own words.

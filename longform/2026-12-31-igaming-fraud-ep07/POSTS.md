@@ -13,7 +13,15 @@ iGaming Fraud Files, episode 7. Facts and sources: `projects/2026-12-31-igaming-
 Notes: the 2010 and 2019 figures come from the poker site's own statements. In the 2025 tournament, the organizers named no winner; what was agreed between the players, if anything, was never made public. Hands, chats and amounts on screen are examples unless a source is shown.
 
 Chapters:
-CHAPTERS
+0:00 38 accounts, one team
+0:34 A normal table
+1:04 What a secret team does
+1:48 Chip dumping: losing on purpose
+2:32 The biggest argument of 2025
+3:06 5 signs of a secret team
+4:11 Friends who are just friends
+4:35 What to do if you play
+4:51 The answer
 
 Sources:
 Poker News Daily, the 2010 case: https://www.pokernewsdaily.com/pokerstars-responds-to-chinese-collusion-ring-scandal-14892/
