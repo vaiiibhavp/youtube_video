@@ -33,4 +33,4 @@ Synthesised score, A minor, 84 BPM, bed −30.0 dBFS RMS after ducking.
 - A few sources were seen in search results, not opened; they're marked in `FACTS.md`.
 
 ## Checks
-CHECKS
+7:10 (430.1 s), 1920×1080, 30 fps, 90 MB. Loudness −15.4 LUFS, peak −0.7 dBFS. No black frames. Two stills passes on all 65 scenes (with the earlier voice timing), and the contact sheet of the final video was reviewed. Whisper hears 1160 words on the final mix (script: 1,161).
