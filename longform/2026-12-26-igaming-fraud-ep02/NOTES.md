@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 2: "Can a Deepfake Pass a Casino ID Check?" YouTube long-form, 1920×1080, 30 fps. It follows episode 1 (fraud 1, fake identities).
 
-**Not published.** Waiting for the creator's OK.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Files:** the mp4, `thumbnail.png` (also `cover.png` for Instagram), `thumbnail-alt-one-glitch.png`, `contact-sheet.jpg`, `POSTS.md` (YouTube and Instagram text). Code, script and sources: `projects/2026-12-26-igaming-fraud-ep02/`.
 

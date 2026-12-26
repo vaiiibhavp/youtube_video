@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 8: "How Poker Sites Catch Bots (And Why It's So Hard)". YouTube long-form, 1920×1080, 30 fps.
 
-**Not published.** Waiting for the creator's OK.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Market:** global (888poker, CoinPoker, PokerStars, a Siberian company).
 

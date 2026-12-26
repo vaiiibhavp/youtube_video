@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 7: "Friends at the Same Table: How Poker Collusion Works". YouTube long-form, 1920×1080, 30 fps.
 
-**Not published.** Waiting for the creator's OK. Publish the series in order.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Market:** Global (online poker), with US and Canada proof points.
 

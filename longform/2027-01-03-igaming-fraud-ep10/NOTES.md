@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 10: "Money Laundering in Online Betting: How It's Caught". YouTube long-form, 1920×1080, 30 fps.
 
-**Not published.** Waiting for the creator's OK.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Market:** Australia (the main case), with UK and Canadian proof points.
 

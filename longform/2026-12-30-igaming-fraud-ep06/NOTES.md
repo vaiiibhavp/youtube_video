@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 6: "How Betting Accounts Get Emptied, Step by Step". YouTube long-form, 1920×1080, 30 fps.
 
-**Not published.** Waiting for the creator's OK.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Market:** US.
 

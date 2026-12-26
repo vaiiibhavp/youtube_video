@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 9: "Match-Fixing: How Betting Data Catches a Fixed Game". YouTube long-form, 1920×1080, 30 fps.
 
-**Not published.** Waiting for the creator's OK. Publish the series in order.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Market:** Global, with Hong Kong as the case.
 
@@ -17,6 +17,7 @@
 **Music:** the series' synthesised bed, about −30 dBFS under the voice, with a mood per scene.
 
 ## Check before publishing
+- **Hong Kong: appeals pending** (rechecked 26 December 2026: HCMA247/2026, bail granted 31 July 2026, HK01 and Sing Tao). The source strips and the description say so. Update both if a result comes in.
 - Keep the 300 alerts and the 54 proven matches separate everywhere, including replies to comments.
 - No accused person is named. The Hong Kong men were convicted; they aren't named either.
 - The tennis line rests on the integrity agency's four quarterly lists (read). The agency cautions that there are many more matches at the lower levels, so don't call lower-level tennis corrupt.

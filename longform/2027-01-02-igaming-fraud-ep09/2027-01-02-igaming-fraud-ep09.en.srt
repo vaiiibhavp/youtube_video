@@ -1,0 +1,506 @@
+1
+00:00:00,200 --> 00:00:02,450
+Some matches are decided
+before the kick-off.
+
+2
+00:00:02,720 --> 00:00:05,150
+And sometimes, the
+betting data knows first.
+
+3
+00:00:05,600 --> 00:00:10,340
+In 2025, a watchdog run by betting
+companies raised 300 alerts about
+
+4
+00:00:10,380 --> 00:00:14,500
+suspicious bets. And 54 matches were
+proven corrupt, with the help of its
+
+5
+00:00:14,540 --> 00:00:15,460
+data.
+
+6
+00:00:15,500 --> 00:00:17,330
+Those are two very different numbers.
+
+7
+00:00:17,760 --> 00:00:19,070
+An alert is a question.
+
+8
+00:00:19,320 --> 00:00:20,450
+Proof can take years.
+
+9
+00:00:20,880 --> 00:00:23,590
+So in this video, how
+does a fix really work?
+
+10
+00:00:23,660 --> 00:00:28,000
+Who do they ask? And how can a few
+strange bets expose a secret that only a
+
+11
+00:00:28,040 --> 00:00:29,350
+handful of people know?
+
+12
+00:00:30,780 --> 00:00:32,090
+First, forget the movies.
+
+13
+00:00:32,500 --> 00:00:34,870
+Fixers don't usually go
+for the biggest stars.
+
+14
+00:00:35,340 --> 00:00:37,470
+They look for players who earn little.
+
+15
+00:00:37,640 --> 00:00:39,690
+Small leagues. Small tournaments.
+
+16
+00:00:39,940 --> 00:00:41,910
+Matches that almost nobody is watching.
+
+17
+00:00:42,360 --> 00:00:44,250
+And nobody has to lose the whole match.
+
+18
+00:00:44,360 --> 00:00:45,710
+Sometimes the deal is smaller.
+
+19
+00:00:45,820 --> 00:00:47,690
+How many goals. One bad set.
+
+20
+00:00:47,780 --> 00:00:48,780
+One extra corner.
+
+21
+00:00:49,120 --> 00:00:50,570
+That's easier to sell.
+
+22
+00:00:50,640 --> 00:00:53,370
+A player can tell themselves
+the result was real.
+
+23
+00:00:53,540 --> 00:00:57,090
+But somebody already knew,
+and somebody already bet.
+
+24
+00:00:57,540 --> 00:01:01,890
+In tennis, most of the alerts in
+2025 came from the lower levels.
+
+25
+00:01:02,220 --> 00:01:04,970
+That's where the prize money
+can barely cover the travel.
+
+26
+00:01:06,700 --> 00:01:11,500
+Here's a real case. In May 2026, a
+court in Hong Kong sent three men to
+
+27
+00:01:11,540 --> 00:01:14,290
+prison. Two football
+players, and a betting agent.
+
+28
+00:01:14,780 --> 00:01:16,370
+The first attempt had failed.
+
+29
+00:01:16,600 --> 00:01:20,170
+One of the players offered his teammates
+money, to lose by a bigger score.
+
+30
+00:01:20,340 --> 00:01:22,850
+They said no. And they
+reported it to their club.
+
+31
+00:01:23,260 --> 00:01:25,110
+The next season, they went ahead.
+
+32
+00:01:25,380 --> 00:01:29,200
+The three men bet on more than 30
+matches, where the outcome was already
+
+33
+00:01:29,240 --> 00:01:30,240
+arranged.
+
+34
+00:01:30,280 --> 00:01:32,670
+The longest sentence was 17 months.
+
+35
+00:01:32,960 --> 00:01:34,040
+And how much did they bet?
+
+36
+00:01:34,080 --> 00:01:37,370
+Tens of thousands of Hong
+Kong dollars. Not millions.
+
+37
+00:01:37,940 --> 00:01:39,930
+That's the sad part of match fixing.
+
+38
+00:01:40,120 --> 00:01:42,590
+A whole career, for very little money.
+
+39
+00:01:44,080 --> 00:01:46,030
+So how does betting data notice?
+
+40
+00:01:46,600 --> 00:01:47,910
+Start with a normal match.
+
+41
+00:01:48,340 --> 00:01:49,870
+Every price tells a story.
+
+42
+00:01:50,140 --> 00:01:53,110
+If a team is likely to
+lose, the price says so.
+
+43
+00:01:53,440 --> 00:01:56,370
+And when there's news, like
+an injury, the price moves.
+
+44
+00:01:56,860 --> 00:01:59,790
+Now imagine the price
+moves, and there is no news.
+
+45
+00:01:59,860 --> 00:02:01,850
+Nobody is injured. The weather is fine.
+
+46
+00:02:02,120 --> 00:02:04,670
+But somebody, somewhere, is very sure.
+
+47
+00:02:05,120 --> 00:02:06,590
+Think of a crowded street.
+
+48
+00:02:06,920 --> 00:02:08,470
+Everybody is walking one way.
+
+49
+00:02:08,640 --> 00:02:10,790
+And one person is running
+in the other direction.
+
+50
+00:02:10,840 --> 00:02:12,750
+You don't know why. But you look.
+
+51
+00:02:13,200 --> 00:02:14,370
+That's the first warning.
+
+52
+00:02:14,580 --> 00:02:16,630
+Money that knows something
+the world doesn't.
+
+53
+00:02:16,940 --> 00:02:19,610
+But one company only
+sees its own customers.
+
+54
+00:02:19,920 --> 00:02:21,890
+So betting companies share what they see.
+
+55
+00:02:22,140 --> 00:02:23,570
+One strange bet is nothing.
+
+56
+00:02:23,760 --> 00:02:26,810
+The same strange bet, at
+five companies, is an alert.
+
+57
+00:02:27,260 --> 00:02:30,550
+And computers watch this all day long.
+
+58
+00:02:30,740 --> 00:02:33,110
+Thousands of matches.
+Hundreds of betting sites.
+
+59
+00:02:33,460 --> 00:02:34,910
+Every little price change.
+
+60
+00:02:34,980 --> 00:02:36,430
+No human could keep up.
+
+61
+00:02:37,760 --> 00:02:39,930
+So what are they looking for? Five things.
+
+62
+00:02:40,460 --> 00:02:43,190
+One. A small match, with big money.
+
+63
+00:02:43,540 --> 00:02:45,850
+Far more than a game like
+that should ever see.
+
+64
+00:02:46,240 --> 00:02:49,000
+Two. New accounts. Opened this week.
+
+65
+00:02:49,040 --> 00:02:51,910
+And the very first bet is
+the biggest one allowed.
+
+66
+00:02:52,340 --> 00:02:54,970
+Three. They all want
+the same strange thing.
+
+67
+00:02:55,120 --> 00:02:58,430
+Not, who will win. But,
+lose by three goals or more.
+
+68
+00:02:58,760 --> 00:03:01,110
+Four. The bets come from one place.
+
+69
+00:03:01,540 --> 00:03:04,950
+Same town. Same hour.
+Sometimes, the same shop.
+
+70
+00:03:05,400 --> 00:03:10,030
+And five. No fear. Normal people
+stop when the price gets worse.
+
+71
+00:03:10,340 --> 00:03:11,990
+These accounts just keep betting.
+
+72
+00:03:12,420 --> 00:03:15,330
+One of these, on its own, means little.
+
+73
+00:03:15,600 --> 00:03:19,190
+But three of them together, on a
+match that nobody else is watching?
+
+74
+00:03:19,560 --> 00:03:21,210
+Then somebody picks up the phone.
+
+75
+00:03:22,480 --> 00:03:24,190
+But an alert is not a crime.
+
+76
+00:03:24,280 --> 00:03:27,290
+Sometimes a lot of people
+simply have the same good idea.
+
+77
+00:03:27,700 --> 00:03:31,550
+Another company watched more than
+a million sports events in 2025.
+
+78
+00:03:31,920 --> 00:03:35,110
+It marked 1,116 matches as suspicious.
+
+79
+00:03:35,600 --> 00:03:38,190
+More than 99 percent of
+everything looked clean.
+
+80
+00:03:38,580 --> 00:03:40,390
+And the data can't convict anyone.
+
+81
+00:03:40,480 --> 00:03:41,970
+It can only say, look here.
+
+82
+00:03:42,380 --> 00:03:43,910
+Then people do the slow work.
+
+83
+00:03:44,240 --> 00:03:46,450
+Phones. Bank accounts. Witnesses.
+
+84
+00:03:47,140 --> 00:03:50,250
+That's why naming a player because
+of a strange price is dangerous.
+
+85
+00:03:50,540 --> 00:03:52,430
+A false rumor can end a career too.
+
+86
+00:03:52,860 --> 00:03:57,340
+Players already get angry messages,
+from people who lost a bet, after a
+
+87
+00:03:57,380 --> 00:03:58,870
+completely honest mistake.
+
+88
+00:03:59,260 --> 00:04:01,330
+A wrong accusation makes that much worse.
+
+89
+00:04:02,860 --> 00:04:04,890
+So what stops it? Three things.
+
+90
+00:04:05,400 --> 00:04:08,030
+Pay players properly, and on time.
+
+91
+00:04:08,760 --> 00:04:11,130
+Someone who can pay the
+rent is harder to buy.
+
+92
+00:04:11,500 --> 00:04:12,850
+Make it easy to report.
+
+93
+00:04:13,160 --> 00:04:16,040
+In Hong Kong, two players
+said no, and told their club.
+
+94
+00:04:16,080 --> 00:04:17,490
+No computer can do that.
+
+95
+00:04:17,840 --> 00:04:19,950
+And if you run a betting site, be brave.
+
+96
+00:04:20,200 --> 00:04:22,080
+Lower the limit. Close the market.
+
+97
+00:04:22,120 --> 00:04:24,330
+Send the alert, even if
+it costs you business.
+
+98
+00:04:24,820 --> 00:04:26,050
+And keep the evidence.
+
+99
+00:04:26,480 --> 00:04:29,430
+Who bet, when, from
+where, and on which phone.
+
+100
+00:04:29,820 --> 00:04:33,010
+When the police finally ask,
+it may be two years later.
+
+101
+00:04:34,160 --> 00:04:38,630
+And what if you bet? Be very careful
+with anyone who sells a fixed match.
+
+102
+00:04:39,060 --> 00:04:42,140
+Think about it. If they really knew
+the result, why would they need your
+
+103
+00:04:42,180 --> 00:04:44,650
+fifty dollars? Usually, it's just a scam.
+
+104
+00:04:45,000 --> 00:04:46,630
+And if it's real, it's a crime.
+
+105
+00:04:48,080 --> 00:04:50,230
+So, can the data really know first?
+
+106
+00:04:50,500 --> 00:04:55,430
+Yes. Because a secret like this is only
+worth money, if someone bets on it.
+
+107
+00:04:55,520 --> 00:04:57,870
+And the moment they bet,
+it isn't a secret anymore.
+
+108
+00:04:59,280 --> 00:05:01,150
+Next episode, money laundering.
+
+109
+00:05:01,300 --> 00:05:02,930
+Dirty money walks into a casino.
+
+110
+00:05:03,220 --> 00:05:04,550
+And it walks out with a receipt.
+
+111
+00:05:04,940 --> 00:05:07,080
+What's the strangest
+result you've ever seen?
+
+112
+00:05:07,120 --> 00:05:08,120
+Tell me in the comments.
+
+113
+00:05:08,480 --> 00:05:10,345
+And subscribe for episode ten.
+
+114
+00:05:10,560 --> 00:05:11,990
+The match hasn't started.
+
+115
+00:05:12,140 --> 00:05:13,290
+Somebody already knows.
