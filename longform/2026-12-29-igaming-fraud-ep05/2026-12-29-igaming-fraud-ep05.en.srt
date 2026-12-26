@@ -1,0 +1,483 @@
+1
+00:00:00,200 --> 00:00:02,470
+A player loses 500 on Friday.
+
+2
+00:00:02,880 --> 00:00:06,670
+On Monday, they call the
+bank, and say, it wasn't me.
+
+3
+00:00:07,100 --> 00:00:08,890
+The bank gives the money back.
+
+4
+00:00:09,240 --> 00:00:12,850
+The casino loses it. And the
+player keeps quiet about Friday.
+
+5
+00:00:13,320 --> 00:00:15,240
+But sometimes, it really wasn't them.
+
+6
+00:00:15,280 --> 00:00:19,230
+And from the outside, both phone
+calls sound exactly the same.
+
+7
+00:00:19,640 --> 00:00:24,180
+In this video, you'll see how a payment
+gets reversed, why honest people and
+
+8
+00:00:24,220 --> 00:00:28,290
+liars look alike, and the five pieces
+of evidence that can tell them apart.
+
+9
+00:00:29,680 --> 00:00:31,830
+First, what is a chargeback?
+
+10
+00:00:32,280 --> 00:00:34,130
+It's a safety net for card payments.
+
+11
+00:00:34,480 --> 00:00:38,380
+If someone steals your number, or a
+shop never sends your order, your bank
+
+12
+00:00:38,420 --> 00:00:39,670
+can pull the money back.
+
+13
+00:00:40,000 --> 00:00:41,270
+And that's a good thing.
+
+14
+00:00:41,680 --> 00:00:45,690
+Without it, you'd be alone against
+every thief, and every fake shop.
+
+15
+00:00:46,100 --> 00:00:48,690
+It's the reason people
+feel safe paying online.
+
+16
+00:00:49,040 --> 00:00:52,310
+If something goes wrong, your bank
+stands between you and the shop.
+
+17
+00:00:52,740 --> 00:00:57,810
+Around the world, there were an estimated
+261 million chargebacks in 2025.
+
+18
+00:00:58,320 --> 00:01:01,270
+That number comes from a
+study paid for by Mastercard.
+
+19
+00:01:02,460 --> 00:01:05,810
+So let's follow one. You tell your
+bank, I didn't make this payment.
+
+20
+00:01:06,300 --> 00:01:08,290
+Your bank tells the card network.
+
+21
+00:01:08,520 --> 00:01:10,280
+The network tells the casino's bank.
+
+22
+00:01:10,320 --> 00:01:13,730
+And that bank takes the money
+back out of the casino's account.
+
+23
+00:01:14,060 --> 00:01:17,320
+So one phone call passes through three
+other companies, before anyone at the
+
+24
+00:01:17,360 --> 00:01:18,850
+casino even hears about it.
+
+25
+00:01:19,180 --> 00:01:20,650
+Now the casino has a choice.
+
+26
+00:01:21,240 --> 00:01:23,220
+Accept it. Or fight it, with proof.
+
+27
+00:01:23,260 --> 00:01:25,330
+And the clock is already running.
+
+28
+00:01:25,760 --> 00:01:31,020
+If it loses, it can lose the deposit,
+any winnings it already paid out, and
+
+29
+00:01:31,060 --> 00:01:32,410
+often a fee on top.
+
+30
+00:01:32,800 --> 00:01:37,030
+And if a company gets too many of
+these, the card networks step in.
+
+31
+00:01:37,080 --> 00:01:40,450
+That can mean fines. In the worst
+case, no more card payments.
+
+32
+00:01:41,980 --> 00:01:44,550
+The industry has a strange
+name for a false claim.
+
+33
+00:01:44,880 --> 00:01:46,110
+It's called friendly fraud.
+
+34
+00:01:46,560 --> 00:01:49,210
+Friendly, because it comes
+from a real customer.
+
+35
+00:01:49,480 --> 00:01:52,010
+Real name. Real card. Real phone.
+
+36
+00:01:52,320 --> 00:01:53,320
+Nothing was stolen.
+
+37
+00:01:53,760 --> 00:01:55,910
+Visa calls it first-party misuse.
+
+38
+00:01:56,180 --> 00:01:58,130
+And it doesn't always start with a lie.
+
+39
+00:01:58,500 --> 00:01:59,770
+Sometimes it's a mistake.
+
+40
+00:01:59,820 --> 00:02:01,950
+You don't recognize the
+name on your statement.
+
+41
+00:02:02,140 --> 00:02:04,990
+The website is called one thing,
+and the payment says another.
+
+42
+00:02:05,440 --> 00:02:06,460
+Sometimes it's family.
+
+43
+00:02:06,500 --> 00:02:10,350
+Someone at home used your
+saved card, and never told you.
+
+44
+00:02:10,760 --> 00:02:12,730
+And sometimes, yes, it's a lie.
+
+45
+00:02:13,040 --> 00:02:16,920
+In one company's survey, 16 percent
+of people admitted to a false fraud
+
+46
+00:02:16,960 --> 00:02:19,130
+claim, on something they were happy with.
+
+47
+00:02:19,500 --> 00:02:21,360
+That's about one person in six.
+
+48
+00:02:21,400 --> 00:02:23,490
+And those are only the
+ones who admitted it.
+
+49
+00:02:23,760 --> 00:02:26,170
+Why do people do it? Because it's easy.
+
+50
+00:02:26,280 --> 00:02:29,090
+A few taps in a banking
+app, and the money is back.
+
+51
+00:02:29,160 --> 00:02:30,430
+It doesn't feel like stealing.
+
+52
+00:02:30,540 --> 00:02:31,730
+But somebody still pays.
+
+53
+00:02:33,440 --> 00:02:37,150
+But be careful. A lot of these
+phone calls are completely true.
+
+54
+00:02:37,540 --> 00:02:41,000
+In Britain alone, there were 3.2
+million cases of fraud with stolen card
+
+55
+00:02:41,040 --> 00:02:45,910
+details, in 2025. The losses came
+to more than 420 million pounds.
+
+56
+00:02:46,480 --> 00:02:49,730
+Those people also call the
+bank and say, it wasn't me.
+
+57
+00:02:49,980 --> 00:02:50,980
+And they're right.
+
+58
+00:02:51,360 --> 00:02:54,710
+So a casino can't treat
+every customer like a liar.
+
+59
+00:02:54,920 --> 00:02:55,920
+It needs evidence.
+
+60
+00:02:57,400 --> 00:02:59,690
+So what counts as evidence? Five things.
+
+61
+00:03:00,180 --> 00:03:04,368
+One. The device. Was it the same
+phone this player uses every day?
+
+62
+00:03:04,560 --> 00:03:06,670
+Two. The place. Same city.
+
+63
+00:03:06,780 --> 00:03:08,690
+Same home internet. Same time of night.
+
+64
+00:03:08,900 --> 00:03:10,990
+A thief usually comes from somewhere else.
+
+65
+00:03:11,480 --> 00:03:15,340
+Three. The login. Did they use their
+own password, or their fingerprint?
+
+66
+00:03:15,380 --> 00:03:17,850
+And did the bank's own check say yes?
+
+67
+00:03:18,340 --> 00:03:23,110
+Four. The play. Did they bet on their
+usual team, the way they always do?
+
+68
+00:03:23,320 --> 00:03:24,930
+A thief doesn't know your habits.
+
+69
+00:03:25,480 --> 00:03:27,010
+And five. The history.
+
+70
+00:03:27,120 --> 00:03:28,210
+This is the strongest one.
+
+71
+00:03:28,600 --> 00:03:32,780
+Under Visa's rules, a company can
+point to two older payments on the same
+
+72
+00:03:32,820 --> 00:03:34,610
+card, that nobody disputed.
+
+73
+00:03:34,920 --> 00:03:39,060
+If the device or the internet address
+matches, plus one more detail, the
+
+74
+00:03:39,100 --> 00:03:40,870
+loss moves to the customer's bank.
+
+75
+00:03:41,200 --> 00:03:45,340
+In plain words. You paid us twice
+before, from this same phone, and you
+
+76
+00:03:45,380 --> 00:03:48,350
+never complained. So this
+one was probably you too.
+
+77
+00:03:48,680 --> 00:03:50,590
+But even that isn't perfect.
+
+78
+00:03:50,840 --> 00:03:54,790
+A son or a daughter at home can use
+the same phone, and the same internet.
+
+79
+00:03:55,100 --> 00:03:57,090
+Evidence shows what probably happened.
+
+80
+00:03:57,180 --> 00:03:58,390
+It can't read minds.
+
+81
+00:03:58,920 --> 00:04:01,250
+That's why you never
+look at just one piece.
+
+82
+00:04:01,500 --> 00:04:03,610
+A new phone, on its own, means nothing.
+
+83
+00:04:03,840 --> 00:04:06,470
+A new phone, a new
+city, and a strange bet?
+
+84
+00:04:06,680 --> 00:04:08,210
+Now it looks like a real theft.
+
+85
+00:04:09,620 --> 00:04:12,310
+But the best chargeback is
+the one that never happens.
+
+86
+00:04:12,860 --> 00:04:14,500
+Put a clear name on the statement.
+
+87
+00:04:14,540 --> 00:04:16,410
+Send a message after every deposit.
+
+88
+00:04:16,540 --> 00:04:18,770
+And make it easy to reach a real person.
+
+89
+00:04:19,260 --> 00:04:23,370
+Because a customer who gets help from
+you, doesn't need to call the bank.
+
+90
+00:04:23,840 --> 00:04:25,270
+And look at who is asking.
+
+91
+00:04:25,620 --> 00:04:29,330
+Someone who disputes every deposit
+after a bad night may not be a criminal.
+
+92
+00:04:29,640 --> 00:04:30,640
+They may be in trouble.
+
+93
+00:04:30,760 --> 00:04:33,010
+So offer limits, a break, and real help.
+
+94
+00:04:34,180 --> 00:04:35,550
+And what if you're the player?
+
+95
+00:04:36,020 --> 00:04:38,950
+If it really wasn't you,
+call your bank today.
+
+96
+00:04:39,100 --> 00:04:40,470
+That's what the system is for.
+
+97
+00:04:40,860 --> 00:04:43,900
+But if it was you, don't say it wasn't.
+
+98
+00:04:43,940 --> 00:04:45,630
+A false claim can be fraud.
+
+99
+00:04:45,940 --> 00:04:49,170
+The casino can close your account,
+and come after you for the money.
+
+100
+00:04:50,600 --> 00:04:52,410
+So, can you tell the truth from a lie?
+
+101
+00:04:52,580 --> 00:04:55,890
+Not from the words. It wasn't
+me sounds the same both ways.
+
+102
+00:04:56,040 --> 00:04:57,170
+The evidence doesn't.
+
+103
+00:04:58,480 --> 00:05:00,430
+Next episode, account takeover.
+
+104
+00:05:00,780 --> 00:05:02,650
+This time, it really wasn't you.
+
+105
+00:05:02,720 --> 00:05:04,790
+Someone else is already
+inside your account.
+
+106
+00:05:05,180 --> 00:05:07,650
+Have you ever seen a strange
+name on your bank statement?
+
+107
+00:05:08,000 --> 00:05:09,440
+Tell me what it said, in the comments.
+
+108
+00:05:09,480 --> 00:05:12,557
+And subscribe for episode six.
+
+109
+00:05:12,780 --> 00:05:14,610
+It wasn't me. Or was it?

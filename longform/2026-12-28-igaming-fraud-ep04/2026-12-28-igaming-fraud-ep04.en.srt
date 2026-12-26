@@ -1,0 +1,498 @@
+1
+00:00:00,200 --> 00:00:03,940
+Nine minutes. That's how long it took
+thieves to go after leaked payment
+
+2
+00:00:03,980 --> 00:00:04,980
+details.
+
+3
+00:00:05,160 --> 00:00:09,790
+It was a test, by America's
+Federal Trade Commission, in 2017.
+
+4
+00:00:10,280 --> 00:00:14,780
+They invented a hundred people, gave
+each one a way to pay, and posted it
+
+5
+00:00:14,820 --> 00:00:16,690
+all online. Twice.
+
+6
+00:00:17,340 --> 00:00:19,480
+The first time, it took
+an hour and a half.
+
+7
+00:00:19,520 --> 00:00:21,400
+The second time, nine minutes.
+
+8
+00:00:21,440 --> 00:00:24,070
+In total, more than 1,200 attempts.
+
+9
+00:00:24,560 --> 00:00:27,270
+So what happens to a stolen
+card number after that?
+
+10
+00:00:27,400 --> 00:00:30,920
+Let's follow one. From the leak,
+to the test, to the casino cashier.
+
+11
+00:00:30,960 --> 00:00:33,350
+And you'll see the five
+places it gets caught.
+
+12
+00:00:34,760 --> 00:00:37,210
+First, how does a card number get stolen?
+
+13
+00:00:37,720 --> 00:00:39,790
+Often, nobody touches your card.
+
+14
+00:00:40,020 --> 00:00:43,210
+Criminals hide a few lines of
+code on a normal online shop.
+
+15
+00:00:43,540 --> 00:00:46,370
+You type in your number,
+and a copy goes to them.
+
+16
+00:00:46,780 --> 00:00:52,790
+One security company counted more than
+10,500 of these infections in 2025.
+
+17
+00:00:53,220 --> 00:00:56,630
+It says they likely exposed
+more than 23 million payments.
+
+18
+00:00:57,200 --> 00:00:58,850
+Then the numbers go up for sale.
+
+19
+00:00:59,020 --> 00:01:03,720
+The same company counted more than 142
+million stolen card records, on dark
+
+20
+00:01:03,760 --> 00:01:05,650
+web markets, in a single year.
+
+21
+00:01:07,000 --> 00:01:09,450
+But a list of stolen
+numbers has a problem.
+
+22
+00:01:09,520 --> 00:01:11,070
+Many of them are already dead.
+
+23
+00:01:11,420 --> 00:01:13,790
+The bank has blocked
+them, or they've expired.
+
+24
+00:01:14,200 --> 00:01:16,850
+So the thief has to find
+out which ones still work.
+
+25
+00:01:17,200 --> 00:01:18,690
+It's called card testing.
+
+26
+00:01:19,040 --> 00:01:21,730
+You make a tiny payment,
+and see if it goes through.
+
+27
+00:01:21,980 --> 00:01:25,004
+In that government test, most of the
+charges they tried were under ten
+
+28
+00:01:25,044 --> 00:01:26,040
+dollars.
+
+29
+00:01:26,080 --> 00:01:30,580
+Why so small? Because most people
+don't look twice at one dollar on their
+
+30
+00:01:30,620 --> 00:01:31,620
+statement.
+
+31
+00:01:31,740 --> 00:01:33,390
+And nobody does this by hand.
+
+32
+00:01:33,780 --> 00:01:35,790
+Software tries one number after another.
+
+33
+00:01:35,940 --> 00:01:39,320
+Visa says attacks like this lead to
+more than a billion dollars in fraud
+
+34
+00:01:39,360 --> 00:01:40,360
+every year.
+
+35
+00:01:40,440 --> 00:01:44,720
+It's even a business. That same
+security company says testing services
+
+36
+00:01:44,760 --> 00:01:47,450
+checked at least 27 million cards in 2025.
+
+37
+00:01:49,160 --> 00:01:51,770
+Now the thief has a number that works.
+
+38
+00:01:52,040 --> 00:01:53,890
+So why take it to a betting site?
+
+39
+00:01:54,320 --> 00:01:56,500
+Because a stolen number is not money.
+
+40
+00:01:56,540 --> 00:01:59,950
+If you buy a television with it, you
+still have to ship it, and sell it.
+
+41
+00:02:00,240 --> 00:02:02,090
+But a betting account has two doors.
+
+42
+00:02:02,220 --> 00:02:03,260
+Money goes in from a card.
+
+43
+00:02:03,300 --> 00:02:05,550
+And money comes out to a bank account.
+
+44
+00:02:05,860 --> 00:02:09,540
+If those two doors belong to different
+people, a stolen number just became
+
+45
+00:02:09,580 --> 00:02:10,580
+cash.
+
+46
+00:02:11,880 --> 00:02:13,350
+And this is not a theory.
+
+47
+00:02:13,860 --> 00:02:18,010
+Officials in Connecticut say it
+happened there, in the summer of 2024.
+
+48
+00:02:18,640 --> 00:02:20,470
+People were promised easy money.
+
+49
+00:02:20,740 --> 00:02:22,530
+All they needed was a betting account.
+
+50
+00:02:22,820 --> 00:02:25,740
+Officials say they were given a
+credit card, and told to make a large
+
+51
+00:02:25,780 --> 00:02:26,780
+deposit.
+
+52
+00:02:26,820 --> 00:02:29,010
+The cards were linked
+to stolen identities.
+
+53
+00:02:29,320 --> 00:02:31,040
+They played a little.
+They took the money out.
+
+54
+00:02:31,080 --> 00:02:33,150
+And they passed most of it on.
+
+55
+00:02:33,540 --> 00:02:38,150
+Court papers describe more than
+$190,000 in about six weeks.
+
+56
+00:02:38,380 --> 00:02:40,350
+And at least 20 people were charged.
+
+57
+00:02:40,840 --> 00:02:43,970
+Many of them had simply lent
+their account to someone else.
+
+58
+00:02:44,120 --> 00:02:45,630
+The promise was easy money.
+
+59
+00:02:45,920 --> 00:02:47,170
+The result was an arrest.
+
+60
+00:02:48,740 --> 00:02:50,990
+So where does a stolen card get caught?
+
+61
+00:02:51,200 --> 00:02:52,430
+There are five good places.
+
+62
+00:02:52,960 --> 00:02:56,810
+One. Speed. A normal player
+uses one or two cards.
+
+63
+00:02:57,060 --> 00:02:59,130
+A thief may try ten, in a few minutes.
+
+64
+00:02:59,280 --> 00:03:01,770
+So limit the number of tries,
+and the test slows down.
+
+65
+00:03:02,160 --> 00:03:06,270
+Two. The name. Does the name on the
+card match the name on the account?
+
+66
+00:03:06,660 --> 00:03:08,670
+If it doesn't, stop, and ask.
+
+67
+00:03:09,060 --> 00:03:11,500
+Three. The bank's own check.
+
+68
+00:03:11,540 --> 00:03:14,710
+That's the message on your
+phone, asking if it's really you.
+
+69
+00:03:15,000 --> 00:03:16,270
+The thief has your number.
+
+70
+00:03:16,520 --> 00:03:18,390
+But usually, not your phone.
+
+71
+00:03:18,800 --> 00:03:21,290
+That's why some thieves call you.
+
+72
+00:03:21,480 --> 00:03:24,550
+They pretend to be the bank,
+and ask you to read out a code.
+
+73
+00:03:24,880 --> 00:03:26,570
+Your bank will never ask for that.
+
+74
+00:03:26,960 --> 00:03:28,030
+So never share it.
+
+75
+00:03:28,320 --> 00:03:32,480
+European officials found that card fraud
+was 17 times higher, when the money
+
+76
+00:03:32,520 --> 00:03:36,030
+went outside the region, where
+that check often isn't used.
+
+77
+00:03:36,400 --> 00:03:38,210
+Four. The way they play.
+
+78
+00:03:38,340 --> 00:03:40,490
+A big deposit. Two tiny bets.
+
+79
+00:03:40,900 --> 00:03:42,070
+Then straight to the exit.
+
+80
+00:03:42,300 --> 00:03:44,110
+Real players don't usually do that.
+
+81
+00:03:44,460 --> 00:03:46,290
+And five. The way out.
+
+82
+00:03:46,360 --> 00:03:48,690
+Pay the money back to the
+same card it came from.
+
+83
+00:03:48,760 --> 00:03:50,950
+Britain's regulator
+strongly recommends it.
+
+84
+00:03:51,280 --> 00:03:52,570
+Then there's no second door.
+
+85
+00:03:53,760 --> 00:03:55,910
+But every extra check has a cost.
+
+86
+00:03:56,260 --> 00:03:58,270
+A new phone. A trip abroad.
+
+87
+00:03:58,720 --> 00:04:00,830
+A husband and wife sharing one card.
+
+88
+00:04:01,060 --> 00:04:03,110
+Honest people can look strange too.
+
+89
+00:04:03,540 --> 00:04:05,430
+So don't check everyone the same way.
+
+90
+00:04:05,640 --> 00:04:07,180
+Small deposit, known phone?
+
+91
+00:04:07,220 --> 00:04:11,250
+Let it through. New account,
+third card, big amount? Now ask.
+
+92
+00:04:11,600 --> 00:04:13,960
+Because there's a real
+person at the other end.
+
+93
+00:04:14,000 --> 00:04:17,060
+They open their banking app, and see
+a payment to a casino they've never
+
+94
+00:04:17,100 --> 00:04:19,150
+visited. The bank can reverse it.
+
+95
+00:04:19,320 --> 00:04:20,810
+And the casino can lose the money.
+
+96
+00:04:22,180 --> 00:04:24,570
+So, what can you do? Three things.
+
+97
+00:04:24,760 --> 00:04:25,760
+They take five minutes.
+
+98
+00:04:26,220 --> 00:04:27,610
+Turn on payment alerts.
+
+99
+00:04:28,100 --> 00:04:30,090
+Never ignore a small
+charge you don't know.
+
+100
+00:04:30,240 --> 00:04:33,370
+And if you see one, call your
+bank, and block the card.
+
+101
+00:04:33,840 --> 00:04:37,860
+And if anyone hands you a card, and
+asks to use your betting account, walk
+
+102
+00:04:37,900 --> 00:04:38,900
+away.
+
+103
+00:04:39,820 --> 00:04:42,910
+So, nine minutes is all
+a thief needs to start.
+
+104
+00:04:43,200 --> 00:04:46,820
+But a stolen number is only worth
+something, if somebody lets the money back
+
+105
+00:04:46,860 --> 00:04:47,860
+out.
+
+106
+00:04:48,640 --> 00:04:50,470
+Next episode, chargebacks.
+
+107
+00:04:50,780 --> 00:04:52,070
+This time the card is real.
+
+108
+00:04:52,120 --> 00:04:54,370
+The player is real. But
+the story isn't true.
+
+109
+00:04:54,740 --> 00:04:56,780
+Have you ever found a
+payment you didn't make?
+
+110
+00:04:56,820 --> 00:04:58,770
+Tell me how much it was, in the comments.
+
+111
+00:04:59,060 --> 00:05:01,024
+And subscribe for episode five.
+
+112
+00:05:01,240 --> 00:05:02,750
+Your card number leaks.
+
+113
+00:05:03,140 --> 00:05:04,190
+And the clock starts.

@@ -1,0 +1,694 @@
+1
+00:00:00,200 --> 00:00:01,800
+Three thousand stolen identities.
+
+2
+00:00:01,840 --> 00:00:03,380
+Three million dollars.
+
+3
+00:00:03,420 --> 00:00:05,030
+And no hacking needed.
+
+4
+00:00:05,500 --> 00:00:06,610
+Just a welcome bonus.
+
+5
+00:00:07,160 --> 00:00:10,620
+That's what prosecutors in the United
+States say two men pulled off, opening
+
+6
+00:00:10,660 --> 00:00:12,430
+betting accounts in other people's names.
+
+7
+00:00:12,940 --> 00:00:14,710
+They're charged, not convicted.
+
+8
+00:00:15,180 --> 00:00:16,860
+And that's just one kind of fraud.
+
+9
+00:00:16,900 --> 00:00:18,270
+There are ten you need to know.
+
+10
+00:00:18,640 --> 00:00:22,410
+You'll see how each one works,
+and the clue that gives it away.
+
+11
+00:00:22,800 --> 00:00:26,180
+Stay for the end, because the biggest
+mistake is treating them as ten
+
+12
+00:00:26,220 --> 00:00:27,230
+separate problems.
+
+13
+00:00:28,740 --> 00:00:30,450
+Number one. The fake player.
+
+14
+00:00:30,900 --> 00:00:34,810
+Some fraudsters use a real
+person's stolen details.
+
+15
+00:00:35,320 --> 00:00:37,470
+Others build a synthetic identity.
+
+16
+00:00:37,880 --> 00:00:42,240
+A real detail here, an invented name
+there, stitched into someone who
+
+17
+00:00:42,280 --> 00:00:43,280
+doesn't exist.
+
+18
+00:00:43,660 --> 00:00:47,170
+And now there are documents
+made by AI, and face swaps too.
+
+19
+00:00:47,420 --> 00:00:49,970
+Britain's regulator has
+warned about exactly that.
+
+20
+00:00:50,280 --> 00:00:53,460
+The clue? The person looks
+new, but the device doesn't.
+
+21
+00:00:53,500 --> 00:00:55,690
+One phone keeps signing
+up as different people.
+
+22
+00:00:56,140 --> 00:00:57,370
+This is the master key.
+
+23
+00:00:57,860 --> 00:01:01,180
+Nearly every fraud on this list gets
+easier with an account in someone
+
+24
+00:01:01,220 --> 00:01:02,220
+else's name.
+
+25
+00:01:03,400 --> 00:01:05,030
+Number two. Bonus abuse.
+
+26
+00:01:05,420 --> 00:01:07,440
+A welcome bonus is meant
+for one new player.
+
+27
+00:01:07,480 --> 00:01:09,390
+So one person becomes fifty new players.
+
+28
+00:01:09,840 --> 00:01:13,720
+Every account claims the offer, and
+the winnings flow back to the same
+
+29
+00:01:13,760 --> 00:01:14,740
+place.
+
+30
+00:01:14,780 --> 00:01:16,730
+No single account looks wrong.
+
+31
+00:01:17,040 --> 00:01:18,040
+That's the trick.
+
+32
+00:01:18,400 --> 00:01:19,950
+The clue is in the links.
+
+33
+00:01:20,440 --> 00:01:24,410
+The same device, the same card,
+the same bets, minutes apart.
+
+34
+00:01:24,860 --> 00:01:28,580
+But be careful. A family sharing one
+Wi-Fi network can look like a fraud
+
+35
+00:01:28,620 --> 00:01:29,400
+ring.
+
+36
+00:01:29,440 --> 00:01:32,450
+Good systems weigh several
+signals before they block anyone.
+
+37
+00:01:33,880 --> 00:01:35,630
+Number three. Stolen cards.
+
+38
+00:01:36,240 --> 00:01:38,850
+A criminal buys a list
+of stolen card numbers.
+
+39
+00:01:39,040 --> 00:01:40,390
+But which ones still work?
+
+40
+00:01:40,760 --> 00:01:44,110
+So they test them, with small
+payments, one after another.
+
+41
+00:01:44,340 --> 00:01:45,370
+It's called card testing.
+
+42
+00:01:45,760 --> 00:01:47,950
+A card that goes through
+can fund an account.
+
+43
+00:01:48,120 --> 00:01:50,470
+Then they try to withdraw
+the balance somewhere clean.
+
+44
+00:01:50,840 --> 00:01:54,840
+The clue is speed. Lots of cards,
+small amounts, plenty of declines, all
+
+45
+00:01:54,880 --> 00:01:55,880
+from one place.
+
+46
+00:01:56,260 --> 00:01:58,910
+No normal player tries
+nine cards in four minutes.
+
+47
+00:02:00,400 --> 00:02:03,690
+Number four. And this time,
+the card isn't stolen.
+
+48
+00:02:04,100 --> 00:02:07,070
+A real customer deposits,
+plays, and loses.
+
+49
+00:02:07,600 --> 00:02:10,470
+Then they call the bank
+and say, that wasn't me.
+
+50
+00:02:10,860 --> 00:02:12,370
+The bank can reverse the payment.
+
+51
+00:02:12,600 --> 00:02:15,010
+The casino can lose the
+money, and pay a fee on top.
+
+52
+00:02:15,280 --> 00:02:17,130
+The industry calls it friendly fraud.
+
+53
+00:02:17,300 --> 00:02:19,250
+Visa also calls it first-party misuse.
+
+54
+00:02:19,740 --> 00:02:21,410
+Some of those claims are genuine.
+
+55
+00:02:21,600 --> 00:02:23,610
+So the clue is in the evidence.
+
+56
+00:02:24,100 --> 00:02:27,890
+Same device, same address, same
+login as the last twenty sessions?
+
+57
+00:02:28,020 --> 00:02:29,363
+That's hard to argue with.
+
+58
+00:02:30,540 --> 00:02:33,930
+Number five. Why create an
+account, when you can steal one?
+
+59
+00:02:34,240 --> 00:02:35,810
+People reuse passwords.
+
+60
+00:02:36,120 --> 00:02:40,380
+So attackers take logins leaked from
+one website, and let bots try them on
+
+61
+00:02:40,420 --> 00:02:41,360
+another.
+
+62
+00:02:41,400 --> 00:02:42,570
+That's credential stuffing.
+
+63
+00:02:42,960 --> 00:02:47,340
+In November 2022, a group got into
+about 60,000 accounts at one betting
+
+64
+00:02:47,380 --> 00:02:48,380
+website.
+
+65
+00:02:48,480 --> 00:02:53,370
+Prosecutors say around $600,000 was
+taken, from roughly 1,600 of them.
+
+66
+00:02:53,660 --> 00:02:55,950
+The clue is a sudden change of habits.
+
+67
+00:02:56,280 --> 00:02:59,970
+New device, new payment method,
+then a withdrawal straight away.
+
+68
+00:03:00,340 --> 00:03:03,660
+If you're a player, use a password
+you don't use anywhere else.
+
+69
+00:03:03,700 --> 00:03:05,270
+And turn on two-step login.
+
+70
+00:03:06,660 --> 00:03:08,750
+Number six moves to the poker table.
+
+71
+00:03:09,120 --> 00:03:10,360
+Here you're not playing the house.
+
+72
+00:03:10,400 --> 00:03:11,690
+You're playing each other.
+
+73
+00:03:12,060 --> 00:03:14,540
+So what if three of the
+players are secretly one team?
+
+74
+00:03:14,580 --> 00:03:16,770
+They share their cards,
+and squeeze everyone else.
+
+75
+00:03:17,100 --> 00:03:19,230
+There's a second version,
+called chip dumping.
+
+76
+00:03:19,400 --> 00:03:21,470
+One player loses to another on purpose.
+
+77
+00:03:22,020 --> 00:03:23,350
+It looks like bad luck.
+
+78
+00:03:23,500 --> 00:03:24,910
+Really, it's a money transfer.
+
+79
+00:03:25,380 --> 00:03:26,790
+The clue is in the history.
+
+80
+00:03:27,000 --> 00:03:30,350
+Nobody folds winning hands to the
+same person, night after night.
+
+81
+00:03:31,700 --> 00:03:34,010
+Number seven. The player who never sleeps.
+
+82
+00:03:34,560 --> 00:03:36,630
+Bots can play poker around the clock.
+
+83
+00:03:37,080 --> 00:03:41,170
+Other cheats use live software that
+tells a real person the best move.
+
+84
+00:03:41,580 --> 00:03:42,990
+It's called real-time assistance.
+
+85
+00:03:43,600 --> 00:03:49,630
+In 2023, the poker site 888poker took
+action against 161 accounts for this.
+
+86
+00:03:50,060 --> 00:03:55,650
+It says it refunded more than $360,000,
+to about four thousand players.
+
+87
+00:03:56,100 --> 00:03:58,450
+The clue is rhythm. People hesitate.
+
+88
+00:03:58,620 --> 00:04:00,320
+They get tired, and they make mistakes.
+
+89
+00:04:00,360 --> 00:04:01,990
+Bots are too consistent.
+
+90
+00:04:03,460 --> 00:04:05,620
+Number eight isn't in the casino at all.
+
+91
+00:04:05,660 --> 00:04:06,660
+It's on the pitch.
+
+92
+00:04:06,920 --> 00:04:10,170
+Somebody knows the result, or one
+small part of it, before it happens.
+
+93
+00:04:10,320 --> 00:04:11,330
+So they bet on it.
+
+94
+00:04:11,600 --> 00:04:16,200
+In 2025, the betting industry's
+integrity body, IBIA, reported 300
+
+95
+00:04:16,240 --> 00:04:17,690
+suspicious betting alerts.
+
+96
+00:04:17,980 --> 00:04:19,670
+Up 29% in a year.
+
+97
+00:04:20,100 --> 00:04:21,410
+An alert is not proof.
+
+98
+00:04:21,680 --> 00:04:24,610
+But its data did help prove
+that 54 matches were corrupted.
+
+99
+00:04:25,100 --> 00:04:27,400
+The clue is money that knows too much.
+
+100
+00:04:27,440 --> 00:04:31,490
+Big bets, on a small match, from accounts
+that never cared about it before.
+
+101
+00:04:32,840 --> 00:04:35,470
+Number nine. The player who
+doesn't care about winning.
+
+102
+00:04:35,900 --> 00:04:37,470
+They have money they can't explain.
+
+103
+00:04:37,580 --> 00:04:40,070
+So they deposit it, play
+a little, and withdraw.
+
+104
+00:04:40,440 --> 00:04:42,630
+Now it looks like casino winnings.
+
+105
+00:04:43,020 --> 00:04:45,590
+And sometimes, stolen
+money is simply spent.
+
+106
+00:04:46,000 --> 00:04:50,520
+In Britain, a convicted fraudster put
+more than £600,000 of stolen money
+
+107
+00:04:50,560 --> 00:04:52,290
+through one online operator.
+
+108
+00:04:52,720 --> 00:04:56,340
+The operator returned it to the victims,
+and paid nearly a million more in a
+
+109
+00:04:56,380 --> 00:04:57,320
+settlement.
+
+110
+00:04:57,360 --> 00:04:59,870
+The clue is money that
+doesn't fit the player.
+
+111
+00:04:59,940 --> 00:05:03,970
+Large deposits, very little play,
+and no clear answer to one question.
+
+112
+00:05:04,420 --> 00:05:05,670
+Where did this come from?
+
+113
+00:05:07,100 --> 00:05:09,570
+And number ten happens before
+a player even signs up.
+
+114
+00:05:09,900 --> 00:05:13,850
+Casinos pay partners, called
+affiliates, to send them new players.
+
+115
+00:05:14,400 --> 00:05:15,660
+So some send fake ones.
+
+116
+00:05:15,700 --> 00:05:19,710
+Bots that register, deposit the
+minimum, and never come back.
+
+117
+00:05:20,120 --> 00:05:21,470
+Others steal the credit.
+
+118
+00:05:21,600 --> 00:05:25,220
+They quietly drop a tracking cookie
+in your browser, and get paid for a
+
+119
+00:05:25,260 --> 00:05:26,570
+customer they never sent.
+
+120
+00:05:26,960 --> 00:05:28,030
+That's cookie stuffing.
+
+121
+00:05:28,500 --> 00:05:30,210
+The famous case isn't a casino.
+
+122
+00:05:30,580 --> 00:05:34,670
+It's eBay. It paid one affiliate
+more than $28 million in commissions.
+
+123
+00:05:35,200 --> 00:05:37,750
+He was later sentenced
+to prison for wire fraud.
+
+124
+00:05:38,220 --> 00:05:42,310
+The clue? The traffic is
+huge, and the players vanish.
+
+125
+00:05:44,180 --> 00:05:47,130
+So that's ten frauds.
+Now here's the mistake.
+
+126
+00:05:47,560 --> 00:05:49,190
+These frauds can work together.
+
+127
+00:05:49,600 --> 00:05:53,150
+Picture one ring. It opens
+accounts with stolen identities.
+
+128
+00:05:53,400 --> 00:05:54,400
+That's number one.
+
+129
+00:05:54,740 --> 00:05:56,340
+It funds them with stolen cards.
+
+130
+00:05:56,380 --> 00:05:59,418
+Three. It claims every bonus. Two.
+
+131
+00:05:59,640 --> 00:06:01,630
+It dumps the chips into one account.
+
+132
+00:06:01,800 --> 00:06:03,710
+Six. And it cashes out. Nine.
+
+133
+00:06:04,100 --> 00:06:06,253
+Five frauds. One team.
+
+134
+00:06:06,440 --> 00:06:10,080
+If the identity check, the payments
+team and the poker team never compare
+
+135
+00:06:10,120 --> 00:06:13,630
+notes, each of them sees one
+small, slightly odd thing.
+
+136
+00:06:14,080 --> 00:06:15,550
+And lets it through.
+
+137
+00:06:16,980 --> 00:06:18,550
+So the fix isn't ten tools.
+
+138
+00:06:18,620 --> 00:06:19,650
+It's one shared picture.
+
+139
+00:06:20,100 --> 00:06:24,730
+One. Link everything. Accounts,
+devices, cards, and withdrawals.
+
+140
+00:06:25,320 --> 00:06:27,830
+Two. Score the risk at every step.
+
+141
+00:06:28,080 --> 00:06:29,130
+Not only at signup.
+
+142
+00:06:29,440 --> 00:06:31,910
+Three. Match the response to the risk.
+
+143
+00:06:32,180 --> 00:06:33,770
+Good players pass straight through.
+
+144
+00:06:34,040 --> 00:06:35,910
+Unclear ones get one more check.
+
+145
+00:06:36,160 --> 00:06:37,630
+Only the worst get stopped.
+
+146
+00:06:37,960 --> 00:06:40,610
+And four. Let a person
+review the hard cases.
+
+147
+00:06:40,980 --> 00:06:43,510
+Because blocking an honest
+player is a failure too.
+
+148
+00:06:45,140 --> 00:06:47,350
+The fraudsters already work as a team.
+
+149
+00:06:47,620 --> 00:06:49,010
+The defence has to as well.
+
+150
+00:06:49,440 --> 00:06:53,270
+This is episode one. From here, every
+fraud on this list gets its own video.
+
+151
+00:06:53,620 --> 00:06:55,500
+Next up, the fake player.
+
+152
+00:06:55,540 --> 00:06:58,750
+And whether a deepfake can
+really pass a casino's ID check.
+
+153
+00:06:59,060 --> 00:07:00,910
+Which of the ten do you want after that?
+
+154
+00:07:01,180 --> 00:07:02,530
+Tell me the number in the comments.
+
+155
+00:07:03,020 --> 00:07:05,030
+And subscribe, so you
+don't miss your number.
+
+156
+00:07:05,540 --> 00:07:07,040
+Ten frauds. Ten clues.
+
+157
+00:07:07,080 --> 00:07:08,730
+Now you know where to look.

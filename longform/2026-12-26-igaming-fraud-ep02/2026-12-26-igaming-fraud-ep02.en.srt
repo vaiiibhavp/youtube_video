@@ -1,0 +1,482 @@
+1
+00:00:00,200 --> 00:00:03,080
+A man joins a video
+call to prove who he is.
+
+2
+00:00:03,120 --> 00:00:05,490
+On screen, he's wearing
+someone else's face.
+
+3
+00:00:06,000 --> 00:00:07,430
+Then the software lags.
+
+4
+00:00:07,520 --> 00:00:10,090
+For about one second, the mask disappears.
+
+5
+00:00:10,380 --> 00:00:12,570
+And the camera records his real face.
+
+6
+00:00:13,040 --> 00:00:17,180
+That's how Spanish police say they
+caught a suspect in Murcia, after 38
+
+7
+00:00:17,220 --> 00:00:19,930
+attempts, using more
+than 30 real identities.
+
+8
+00:00:20,440 --> 00:00:22,930
+He's a suspect. There's no verdict yet.
+
+9
+00:00:23,300 --> 00:00:24,870
+But it raises a big question.
+
+10
+00:00:24,940 --> 00:00:27,170
+Can a deepfake pass a casino's ID check?
+
+11
+00:00:27,340 --> 00:00:29,150
+The honest answer is, sometimes.
+
+12
+00:00:29,740 --> 00:00:33,860
+I'll show you the three checks every
+fake has to beat, where they break, and
+
+13
+00:00:33,900 --> 00:00:35,150
+what catches them anyway.
+
+14
+00:00:36,620 --> 00:00:39,190
+But why would anyone fake
+their way into a casino?
+
+15
+00:00:39,720 --> 00:00:43,050
+Because an account in someone
+else's name is useful.
+
+16
+00:00:43,380 --> 00:00:45,470
+It can claim the bonus again and again.
+
+17
+00:00:45,780 --> 00:00:47,170
+It can move stolen money.
+
+18
+00:00:47,600 --> 00:00:50,550
+And when it all goes wrong,
+the trail leads to the victim.
+
+19
+00:00:52,040 --> 00:00:55,140
+When you open a betting account,
+the platform needs to answer three
+
+20
+00:00:55,180 --> 00:00:56,180
+questions.
+
+21
+00:00:56,440 --> 00:00:58,610
+First. Is this document real?
+
+22
+00:00:58,900 --> 00:01:02,720
+You photograph your passport or your
+ID card, and software looks for signs
+
+23
+00:01:02,760 --> 00:01:03,760
+of editing.
+
+24
+00:01:03,960 --> 00:01:06,110
+Second. Is it the same person?
+
+25
+00:01:06,600 --> 00:01:09,860
+You take a selfie, and the system
+compares it with the photo on the
+
+26
+00:01:09,900 --> 00:01:10,900
+document.
+
+27
+00:01:10,940 --> 00:01:14,010
+Third. Is there a live human
+in front of the camera?
+
+28
+00:01:14,400 --> 00:01:15,770
+That's called a liveness check.
+
+29
+00:01:15,980 --> 00:01:18,230
+Turn your head. Blink. Move closer.
+
+30
+00:01:18,760 --> 00:01:19,950
+Three simple questions.
+
+31
+00:01:20,320 --> 00:01:22,708
+And criminals have an
+answer for every one.
+
+32
+00:01:23,900 --> 00:01:25,290
+Let's start with the document.
+
+33
+00:01:25,600 --> 00:01:28,750
+A fake ID used to need a
+printer, and some real skill.
+
+34
+00:01:29,120 --> 00:01:31,470
+Then came a website called OnlyFake.
+
+35
+00:01:31,800 --> 00:01:36,010
+It sold ID images made with
+AI, for around $15 each.
+
+36
+00:01:36,440 --> 00:01:42,320
+In 2024, reporters at 404 Media used
+one of them to pass the ID check at a
+
+37
+00:01:42,360 --> 00:01:43,360
+crypto exchange.
+
+38
+00:01:43,760 --> 00:01:46,690
+The man who ran it has
+pleaded guilty in New York.
+
+39
+00:01:47,000 --> 00:01:50,290
+Prosecutors say it produced
+about 10,000 fake documents.
+
+40
+00:01:50,800 --> 00:01:54,220
+So why did it work? Because many
+checks only ever see a picture.
+
+41
+00:01:54,260 --> 00:01:56,170
+And a picture can be made.
+
+42
+00:01:57,520 --> 00:02:02,150
+Next, the face. Holding a printed
+photo up to the camera is the old way.
+
+43
+00:02:02,440 --> 00:02:04,390
+Good systems usually spot that.
+
+44
+00:02:04,740 --> 00:02:06,550
+A swapped face is much harder.
+
+45
+00:02:06,880 --> 00:02:10,360
+The criminal moves his own head, and
+the software paints another person on
+
+46
+00:02:10,400 --> 00:02:13,050
+top. So it can blink,
+and turn, on command.
+
+47
+00:02:13,480 --> 00:02:15,210
+And don't rely on your own eyes.
+
+48
+00:02:15,440 --> 00:02:19,360
+A company called iProov tested 2,000
+people with real and fake pictures and
+
+49
+00:02:19,400 --> 00:02:20,400
+videos.
+
+50
+00:02:20,460 --> 00:02:23,240
+Only one person in a thousand
+got every answer right.
+
+51
+00:02:23,280 --> 00:02:26,270
+iProov sells these checks,
+so keep that in mind.
+
+52
+00:02:26,700 --> 00:02:29,190
+That's why software
+looks for clues we miss.
+
+53
+00:02:29,480 --> 00:02:31,430
+Odd edges. Strange light.
+
+54
+00:02:31,600 --> 00:02:33,090
+Skin that's a little too smooth.
+
+55
+00:02:34,560 --> 00:02:37,540
+But the sneakiest attack
+doesn't fool the camera at all.
+
+56
+00:02:37,580 --> 00:02:38,930
+It goes around it.
+
+57
+00:02:39,280 --> 00:02:41,010
+It's called an injection attack.
+
+58
+00:02:41,440 --> 00:02:45,200
+The criminal swaps the camera feed
+for a fake one, before it ever reaches
+
+59
+00:02:45,240 --> 00:02:46,180
+the app.
+
+60
+00:02:46,220 --> 00:02:49,250
+The system thinks it's watching
+a live person on a phone.
+
+61
+00:02:49,500 --> 00:02:51,870
+But nobody is standing
+in front of any camera.
+
+62
+00:02:52,540 --> 00:02:56,580
+And a normal liveness test can miss it,
+because it was built to judge what's
+
+63
+00:02:56,620 --> 00:02:57,620
+in front of the lens.
+
+64
+00:02:58,120 --> 00:03:00,360
+So there are now two kinds of test.
+
+65
+00:03:00,400 --> 00:03:02,130
+One for fakes in front of the camera.
+
+66
+00:03:02,320 --> 00:03:04,350
+And one for fakes that go around it.
+
+67
+00:03:04,520 --> 00:03:06,750
+If you buy these checks, ask for both.
+
+68
+00:03:08,380 --> 00:03:10,490
+So, does this work in real life?
+
+69
+00:03:11,040 --> 00:03:14,490
+In 2025, police in Hong
+Kong arrested eight people.
+
+70
+00:03:14,920 --> 00:03:18,560
+Police say they took lost identity
+cards, changed the photos with AI, and
+
+71
+00:03:18,600 --> 00:03:20,350
+applied for 44 bank accounts.
+
+72
+00:03:20,900 --> 00:03:22,230
+30 of them were approved.
+
+73
+00:03:22,680 --> 00:03:26,580
+Those were banks. But Britain's gambling
+regulator says it's seeing more of
+
+74
+00:03:26,620 --> 00:03:30,210
+these attempts, and better ones,
+against gambling companies too.
+
+75
+00:03:31,660 --> 00:03:33,470
+So how do you catch a perfect face?
+
+76
+00:03:33,720 --> 00:03:35,450
+You stop looking only at the face.
+
+77
+00:03:35,900 --> 00:03:40,560
+One. Read the chip. Many passports
+have one, and it's signed by the
+
+78
+00:03:40,600 --> 00:03:42,260
+government that issued it.
+
+79
+00:03:42,300 --> 00:03:44,310
+That's far harder to fake than a picture.
+
+80
+00:03:44,800 --> 00:03:46,130
+Two. Check the camera.
+
+81
+00:03:46,460 --> 00:03:49,350
+Is this a real phone, or
+software pretending to be one?
+
+82
+00:03:49,800 --> 00:03:51,330
+Three. Check the device.
+
+83
+00:03:51,700 --> 00:03:54,510
+Has the same phone already opened
+five other accounts this week?
+
+84
+00:03:54,980 --> 00:03:56,770
+Four. Ask for a surprise.
+
+85
+00:03:57,100 --> 00:04:00,390
+A random movement, or a flash
+of coloured light on the skin.
+
+86
+00:04:00,520 --> 00:04:02,470
+A video made in advance can't react.
+
+87
+00:04:02,860 --> 00:04:04,960
+And five. Keep checking after day one.
+
+88
+00:04:05,000 --> 00:04:08,090
+New device, new card, sudden
+withdrawal? Ask again.
+
+89
+00:04:09,100 --> 00:04:10,810
+There's one more thing to get right.
+
+90
+00:04:11,100 --> 00:04:13,000
+Real people fail these checks too.
+
+91
+00:04:13,040 --> 00:04:15,130
+Bad light. An old photo.
+
+92
+00:04:15,600 --> 00:04:16,600
+A cracked camera.
+
+93
+00:04:17,060 --> 00:04:19,200
+So a good system doesn't just say no.
+
+94
+00:04:19,240 --> 00:04:20,650
+It offers another way.
+
+95
+00:04:20,880 --> 00:04:23,910
+A second try, the passport
+chip, or a human reviewer.
+
+96
+00:04:25,640 --> 00:04:28,660
+So, can a deepfake pass
+a casino's ID check?
+
+97
+00:04:28,700 --> 00:04:32,130
+If there's only one check, yes. It can.
+
+98
+00:04:32,500 --> 00:04:34,630
+But five checks that share what they see?
+
+99
+00:04:34,920 --> 00:04:35,970
+That's a very different fight.
+
+100
+00:04:36,840 --> 00:04:39,370
+And if you're a player,
+protect your ID photos.
+
+101
+00:04:39,860 --> 00:04:42,930
+Never send your passport and a
+selfie to a site you don't trust.
+
+102
+00:04:43,280 --> 00:04:47,200
+If your card is lost or
+stolen, report it the same day.
+
+103
+00:04:47,240 --> 00:04:49,550
+In Hong Kong, lost cards were the way in.
+
+104
+00:04:50,880 --> 00:04:52,820
+Next episode, the welcome bonus.
+
+105
+00:04:52,860 --> 00:04:57,230
+How one person becomes fifty new
+players, and what gives them away.
+
+106
+00:04:57,680 --> 00:04:58,820
+Would you spot a deepfake?
+
+107
+00:04:58,860 --> 00:05:00,380
+Tell me yes or no in the comments.
+
+108
+00:05:00,420 --> 00:05:02,907
+And subscribe for episode three.
+
+109
+00:05:03,120 --> 00:05:07,270
+One second. One slip.
+Sometimes, that's all it takes.

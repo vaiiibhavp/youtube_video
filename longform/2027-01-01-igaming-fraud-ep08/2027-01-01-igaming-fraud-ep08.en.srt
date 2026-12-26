@@ -1,0 +1,489 @@
+1
+00:00:00,200 --> 00:00:02,430
+The player across from
+you never gets tired.
+
+2
+00:00:02,620 --> 00:00:04,730
+Never gets angry. And never sleeps.
+
+3
+00:00:05,220 --> 00:00:07,230
+That's because it isn't a person.
+
+4
+00:00:07,560 --> 00:00:10,870
+It's a robot, playing
+online poker for real money.
+
+5
+00:00:11,280 --> 00:00:16,360
+In 2023, one poker site took action
+against 161 accounts, for using robots,
+
+6
+00:00:16,400 --> 00:00:18,490
+or software that tells you what to play.
+
+7
+00:00:18,680 --> 00:00:23,170
+It says it paid back more than
+$360,000, to about 4,000 players.
+
+8
+00:00:23,720 --> 00:00:25,370
+So how good are these machines?
+
+9
+00:00:25,500 --> 00:00:29,080
+Who runs them? And how does a site
+catch a player that was built to look
+
+10
+00:00:29,120 --> 00:00:30,890
+human? Let's find out.
+
+11
+00:00:32,180 --> 00:00:36,150
+First, the machine. Can a computer
+really beat good poker players?
+
+12
+00:00:36,720 --> 00:00:40,830
+Yes. In 2019, researchers
+built one called Pluribus.
+
+13
+00:00:41,160 --> 00:00:45,540
+It played six-player poker against top
+professionals, for 10,000 hands. And
+
+14
+00:00:45,580 --> 00:00:46,480
+it won.
+
+15
+00:00:46,520 --> 00:00:48,970
+And the surprising part is the price.
+
+16
+00:00:49,760 --> 00:00:51,310
+Training it took eight days.
+
+17
+00:00:51,740 --> 00:00:56,110
+The researchers said the computer
+time would cost less than $150.
+
+18
+00:00:57,040 --> 00:00:58,490
+That was a research project.
+
+19
+00:00:58,800 --> 00:01:01,590
+Nobody was cheated. But it
+proved that it could be done.
+
+20
+00:01:03,040 --> 00:01:05,610
+And some people had already
+turned it into a business.
+
+21
+00:01:06,160 --> 00:01:09,970
+In 2024, Bloomberg told the
+story of a group from Siberia.
+
+22
+00:01:10,400 --> 00:01:13,450
+It started with a few students,
+who liked games and math.
+
+23
+00:01:13,900 --> 00:01:16,830
+It grew into a real
+company, with a hiring team.
+
+24
+00:01:16,960 --> 00:01:18,910
+Partners rented offices and computers.
+
+25
+00:01:19,420 --> 00:01:20,910
+The company supplied the brain.
+
+26
+00:01:21,280 --> 00:01:23,230
+It worked like a fast food franchise.
+
+27
+00:01:23,760 --> 00:01:27,810
+And the accounts? They needed
+hundreds of real people to open them.
+
+28
+00:01:28,120 --> 00:01:30,390
+So on paper, every player was human.
+
+29
+00:01:30,880 --> 00:01:35,040
+Internal emails, reported by Bloomberg,
+put the income at about ten million
+
+30
+00:01:35,080 --> 00:01:36,080
+dollars a year.
+
+31
+00:01:36,400 --> 00:01:39,020
+That's a lot of money, taken
+a few dollars at a time.
+
+32
+00:01:39,060 --> 00:01:42,170
+And most of the people who
+lost it probably never knew.
+
+33
+00:01:43,640 --> 00:01:46,150
+But a robot that wins
+too much gets noticed.
+
+34
+00:01:46,240 --> 00:01:47,610
+So they taught it to hide.
+
+35
+00:01:48,080 --> 00:01:50,070
+It moved the mouse like a person.
+
+36
+00:01:50,520 --> 00:01:53,070
+It waited a different
+time before each decision.
+
+37
+00:01:53,400 --> 00:01:54,530
+It could even chat.
+
+38
+00:01:54,960 --> 00:01:56,340
+And it only won a little.
+
+39
+00:01:56,380 --> 00:01:59,770
+Never too much. The best robot
+isn't the one that plays perfectly.
+
+40
+00:01:59,940 --> 00:02:01,370
+It's the one nobody reports.
+
+41
+00:02:01,820 --> 00:02:03,390
+So you don't lose to a genius.
+
+42
+00:02:03,560 --> 00:02:06,710
+You lose a little, every night,
+to somebody very patient.
+
+43
+00:02:08,140 --> 00:02:10,930
+So how do you catch a machine
+that's pretending to be you?
+
+44
+00:02:10,980 --> 00:02:13,010
+You look for the things
+that are hard to fake.
+
+45
+00:02:13,400 --> 00:02:18,130
+One. The hours. People stop to
+eat, and sleep, and go to work.
+
+46
+00:02:18,400 --> 00:02:21,920
+An account that plays the same hours
+every day, and never has a bad night,
+
+47
+00:02:21,960 --> 00:02:22,990
+stands out.
+
+48
+00:02:23,340 --> 00:02:28,250
+Two. The rhythm. People answer easy
+questions fast, and hard ones slowly.
+
+49
+00:02:28,520 --> 00:02:30,570
+A machine may take the same time for both.
+
+50
+00:02:30,960 --> 00:02:34,870
+Three. The choices. In one
+evening, anyone can look lucky.
+
+51
+00:02:35,040 --> 00:02:38,580
+But if two accounts make the same choices
+for a hundred thousand hands, they
+
+52
+00:02:38,620 --> 00:02:39,950
+probably share one brain.
+
+53
+00:02:40,440 --> 00:02:42,740
+Four. The computer. Ten new accounts.
+
+54
+00:02:42,780 --> 00:02:44,180
+The same kind of machine.
+
+55
+00:02:44,220 --> 00:02:45,720
+The same internet address.
+
+56
+00:02:45,760 --> 00:02:48,210
+And all of them were
+opened in the same month.
+
+57
+00:02:48,560 --> 00:02:52,770
+And five. Just ask. Send a small
+puzzle in the middle of a game.
+
+58
+00:02:53,120 --> 00:02:55,150
+A person solves it in two seconds.
+
+59
+00:02:55,220 --> 00:02:56,710
+A machine often just stops.
+
+60
+00:02:57,220 --> 00:02:59,090
+There's a second kind of cheating too.
+
+61
+00:02:59,200 --> 00:03:02,630
+A real person sits there, but
+software tells them the best move.
+
+62
+00:03:02,880 --> 00:03:04,470
+It's called real-time assistance.
+
+63
+00:03:04,660 --> 00:03:06,890
+The hands look human. The choices don't.
+
+64
+00:03:07,180 --> 00:03:08,730
+No single sign is proof.
+
+65
+00:03:09,100 --> 00:03:10,590
+So good teams add them up.
+
+66
+00:03:10,880 --> 00:03:12,770
+The same hours? Interesting.
+
+67
+00:03:13,400 --> 00:03:16,130
+The same hours, rhythm,
+choices, and computer?
+
+68
+00:03:16,680 --> 00:03:18,250
+Now it's time to freeze the account.
+
+69
+00:03:18,660 --> 00:03:21,210
+And most of this happens
+before anyone complains.
+
+70
+00:03:21,620 --> 00:03:27,260
+In 2020, PokerStars said that 95 percent
+of the robots it catches are found
+
+71
+00:03:27,300 --> 00:03:30,890
+by its own team. Only 5 percent
+come from player reports.
+
+72
+00:03:32,480 --> 00:03:34,210
+But here's the strange part.
+
+73
+00:03:34,380 --> 00:03:36,770
+Sometimes, the robots work for the house.
+
+74
+00:03:37,180 --> 00:03:40,590
+PokerNews reported that the same
+group started a second company.
+
+75
+00:03:40,960 --> 00:03:44,230
+It sold robots to poker
+operators, to fill empty tables.
+
+76
+00:03:44,560 --> 00:03:46,110
+And they looked like real players.
+
+77
+00:03:46,560 --> 00:03:48,450
+So ask your site one question.
+
+78
+00:03:48,620 --> 00:03:50,970
+Do you ever put your
+own robots at the table?
+
+79
+00:03:51,180 --> 00:03:53,030
+A good site will answer that in writing.
+
+80
+00:03:54,300 --> 00:03:56,180
+And what happens when one gets caught?
+
+81
+00:03:56,220 --> 00:03:57,310
+The account is closed.
+
+82
+00:03:57,420 --> 00:04:01,410
+The money is frozen. And a good site
+gives it back to the players who lost.
+
+83
+00:04:01,900 --> 00:04:06,800
+Another site, CoinPoker, says it
+banned 98 linked accounts, and returned
+
+84
+00:04:06,840 --> 00:04:11,030
+more than $156,000 to 1,360 players.
+
+85
+00:04:11,480 --> 00:04:14,310
+That's about $115 each, on average.
+
+86
+00:04:14,820 --> 00:04:18,310
+Some players say these refunds
+are too small, or too late.
+
+87
+00:04:18,540 --> 00:04:21,880
+That's fair. The longer a robot plays,
+the harder it is to pay everybody
+
+88
+00:04:21,920 --> 00:04:22,760
+back.
+
+89
+00:04:22,800 --> 00:04:26,330
+But be careful. Slow, quiet,
+patient players exist too.
+
+90
+00:04:26,480 --> 00:04:28,430
+So a good team checks before it bans.
+
+91
+00:04:28,760 --> 00:04:30,150
+And it lets people explain.
+
+92
+00:04:31,580 --> 00:04:34,130
+So what can you do? Here are three things.
+
+93
+00:04:34,640 --> 00:04:37,030
+Play where the site publishes its numbers.
+
+94
+00:04:37,460 --> 00:04:38,870
+How many accounts it closed.
+
+95
+00:04:39,260 --> 00:04:41,050
+And how much money it gave back.
+
+96
+00:04:41,480 --> 00:04:45,740
+If a player never chats, never stops,
+and always takes the same time, report
+
+97
+00:04:45,780 --> 00:04:47,510
+it. It costs you nothing.
+
+98
+00:04:48,020 --> 00:04:49,750
+And never rent out your account.
+
+99
+00:04:50,020 --> 00:04:52,030
+Somebody has to open the
+accounts for these farms.
+
+100
+00:04:52,440 --> 00:04:55,070
+If your name is on one, you
+could lose your money too.
+
+101
+00:04:56,520 --> 00:04:58,530
+So, can a robot look human?
+
+102
+00:04:58,840 --> 00:05:03,130
+For one evening, yes. But it's very
+hard to act human for a million hands.
+
+103
+00:05:04,640 --> 00:05:06,990
+Next episode, a football match.
+
+104
+00:05:07,360 --> 00:05:09,340
+The result was decided
+before the kick-off.
+
+105
+00:05:09,380 --> 00:05:11,690
+And the betting data knew it first.
+
+106
+00:05:12,180 --> 00:05:14,370
+Do you think you've ever
+played against a robot?
+
+107
+00:05:14,520 --> 00:05:16,290
+Yes, or no? Tell me in the comments.
+
+108
+00:05:16,500 --> 00:05:18,308
+And subscribe for episode nine.
+
+109
+00:05:18,520 --> 00:05:20,050
+The player across from you.
+
+110
+00:05:20,260 --> 00:05:21,550
+When did it last sleep?
