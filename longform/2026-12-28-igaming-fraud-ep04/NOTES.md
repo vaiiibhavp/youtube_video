@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 4: "What Happens After Your Card Number Is Stolen?" YouTube long-form, 1920×1080, 30 fps.
 
-**Not published.** Waiting for the creator's OK.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Market:** US (FTC test, Connecticut), with EU and UK proof points.
 

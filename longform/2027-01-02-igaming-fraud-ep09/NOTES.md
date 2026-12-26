@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 9: "Match-Fixing: How Betting Data Catches a Fixed Game". YouTube long-form, 1920×1080, 30 fps.
 
-**Not published.** Waiting for the creator's OK. Publish the series in order.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Market:** Global, with Hong Kong as the case.
 

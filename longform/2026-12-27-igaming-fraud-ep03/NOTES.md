@@ -2,7 +2,7 @@
 
 **What:** iGaming Fraud Files, episode 3: "How 1 Person Becomes 50 Players: Casino Bonus Abuse". YouTube long-form, 1920×1080, 30 fps. It follows episode 1 (fraud 2, bonus abuse).
 
-**Not published.** Waiting for the creator's OK. Episode 2 is also waiting, and should go out first.
+**Published** on YouTube (see `PUBLISHED-youtube-series.json`).
 
 **Market:** US (Tennessee, Pennsylvania), with Europol and UK proof points.
 
