@@ -11,7 +11,7 @@ Key rules (repeated from CLAUDE.md):
 - Topics alternate by day. One day it's a story from the last 24–48 hours (iGaming, AI, cybersecurity) not already in reels/. The next day it's the next "Not done" row of the topic sheet: https://docs.google.com/spreadsheets/d/19zWrGK8kcZmB4t5PeWYDo3Xkeh71-OIM9OMeUTlJOWM/edit?usp=sharing. Check the last reel's NOTES.md to see which kind is due. The sheet is read-only from here, so tell the creator which row to mark Done. On news days, follow CLAUDE.md's market rotation.
 - Confirm every claim in at least 2 independent reputable sources and log it in projects/<name>/FACTS.md. If a detail has only one source, cut it. Never invent numbers, addresses, IDs or quotes; label illustrative values "example".
 - Write an original script in your own words. Never re-voice another creator's script.
-- Use templates/paper-cut with the **v2 look** (CLAUDE.md step 5): the creator's Lottie host is the only character, lit and moved in 2.5D by `film/host3d.js` (shading, rim light, glints, depth shadow, head turns, glances, blinks, a viseme mouth, a lean-in on the turn and a nod on the verdict). Never redraw or replace him. Copy the latest v2 reel's craft, not its story. Draw every scene in code, with no brand logos.
+- Use templates/paper-cut with the **v2 look** (CLAUDE.md step 5). **No cartoon character, host, presenter or drawn people anywhere, in the video or on the cover: explainer visuals only.** Start from the template, not from an older reel (those still draw the host). Draw every scene in code, with no brand logos.
 
 Music (new): a subtle, warm bed under the whole reel
 - Keep the synthesised score in `tools/mix.py`. Never use downloaded, sampled or copyrighted music. Tune it per reel so it feels like a calm, modern explainer bed: soft pad + gentle mallet/piano motif + light low pulse, around 80–95 BPM, in one key, with one mood per scene (tense on the turn, a lift on the fix or payoff, one resolving chord on the end card).
@@ -23,7 +23,7 @@ Animation and style (v2, required)
 - The camera pushes in slowly in every scene; scenes on the same paper colour change with a camera-pan slide, and colour changes (turn, verdict, end card) stamp in.
 - Headlines build word by word. Props grow in and squash as they land. Every scene opens with its hero element at full strength; later elements appear on their spoken word, never as faint placeholders.
 - Paper fibres, tape on notes and panels, a warm grade and a soft vignette. Captions stay on top, untouched.
-- In the stills review, check the host close up once: lit face, glints on the glasses, no seam at the neck, mouth moving with the words.
+- In the stills review, check that no character or drawn person appears, and that the diagrams fill the stage (y 350–1400) with no large empty area.
 
 Quality bar: take each reel up a level
 - Every scene has a clear hero visual, motion within the first 0.3 s, and nothing static for more than ~1 s. Props pop in on the exact spoken word.

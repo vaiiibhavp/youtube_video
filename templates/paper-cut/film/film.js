@@ -1,8 +1,8 @@
-// Paper Cut explainer (vertical 1080x1920). Pure Canvas 2D. A cut-paper, stop-motion collage look with the creator's Lottie host.
+// Paper Cut explainer (vertical 1080x1920). Pure Canvas 2D. A cut-paper, stop-motion collage look. No character or presenter: the diagrams and props carry the story.
 // Contract: window.render(t), window.DUR, window.READY, window.EV (sound events for tools/mix.py), window.SCENES.
 // Layout: paper badge + kicker strip (y 40-110) · two-line Anton headline (y 150-330; line 1 white, line 2 yellow, black outline)
-// · stage (y 350-1080): one machine diagram that builds up across the reel · paper-strip captions (y ~1215)
-// · the host (the creator's Lottie character, bottom centre, from y ~1380 down). Backgrounds per scene: "cream", "rose" (turn + verdict), "terra" (end card).
+// · stage (y 350-1400): the diagrams and props · paper-strip captions (y ~1510) · y 1600-1920 stays clear for the app's own buttons.
+// Backgrounds per scene: "cream", "rose" (turn + verdict), "terra" (end card).
 // This reel: why every iGaming operator should run an AI support agent (creator request, 2026-12-22): front door, identity, read-only tools, handoff, the turn (answers from memory), the fix (live tool calls), the responsible-gambling rule.
 (function () {
   const W = 1080, H = 1920;
@@ -127,8 +127,6 @@
   window.EV = EV.sort((a, b) => a.t - b.t);
   window.SCENES = SCN.map((k) => ({ k, t0: +sceneStart(k).toFixed(3), t1: +sceneEnd(k).toFixed(3) }));
 
-  const SURPRISE = [Q.guesses, Q.invent, Q.pay7];   // red "surprise" ticks around the host's head
-  const QUESTION = [[0, 1.2], [lines[11].t0 - 0.1, Q.save - 0.2], [Q.which - 0.1, lines[11].t1 + 0.2]];   // "Where's my withdrawal?" / "Running support?" / "Which question…?"
   // ---------- paper kit ----------
   const GRAIN_C = (function () {
     const g = document.createElement("canvas"); g.width = g.height = 256;
@@ -283,12 +281,12 @@
   // ---------- backgrounds ----------
   function bgMode(mode, t) {
     if (mode === "terra") {
-      const g = ctx.createRadialGradient(540, 760, 60, 540, 860, 1200);
+      const g = ctx.createRadialGradient(540, 900, 60, 540, 960, 1250);
       g.addColorStop(0, "#D27A57"); g.addColorStop(0.45, "#A44E35"); g.addColorStop(1, C.terraDk);
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     } else if (mode === "rose") {
       ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
-      const pts = [[0, 0], [W, 0], ...tornPts(W, 1330, 0, 1330, 40, 14, 5)];
+      const pts = [[0, 0], [W, 0], ...tornPts(W, 1690, 0, 1690, 40, 14, 5)];
       poly(pts); pfill(C.rose, 1.4, 0.12);
     } else {
       ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
@@ -339,7 +337,7 @@
 
 
   // ---------- captions: each word on its own paper strip, popping in when spoken; one red keyword ----------
-  const CAP = { y: 1215, maxW: 940 };
+  const CAP = { y: 1510, maxW: 940 };
   function captions(t) {
     let L = null;
     for (const l of lines) if (t >= l.t0 - 0.12 && t <= l.t1 + 0.5) L = l;
@@ -365,59 +363,6 @@
       });
     });
   }
-
-  // ---------- the host: the creator's Lottie character, played by lottie-mini ----------
-  // Frames 0-100 play the "?" pop (question lines); otherwise frames 100-580 loop (brows, eyes, idle).
-  // On top: lip-sync from window.MOUTH, blinks, breathing bob, paper grain + drop shadow, surprise ticks.
-  const HOST = LottieMini(window.HOST_LOTTIE);
-  const HS = 2.75, HSKIN = "#E4AE7C";
-  const EYES = [[174, 117], [212, 117]], MOUTHP = [194, 149], HEADC = [194, 105], FOOT = [194, 246];
-  function mouthAt(t) {
-    const M = window.MOUTH; if (!M) { const on = lines.some((l) => t >= l.t0 && t <= l.t1); return on ? 0.35 + 0.3 * Math.sin(t * 22) : 0; }
-    const f = t * (window.MOUTH_FPS || 30), i = Math.floor(f), k = f - i;
-    return lerp(M[i] || 0, M[i + 1] || 0, k);
-  }
-  const H3 = Host3D(HOST, HS, GRAIN_C);
-  const PB = Object.keys(window.PAUSE_BEFORE || {}).map(Number).sort((a, b) => a - b);
-  const TURN_L = PB[0], VERD_L = PB[1];
-  function host(t, n = 0, S = { t0: 0 }) {
-    let f = 100 + ((t * 60) % 480), showQ = false, qk = 0;
-    for (const [a, b] of QUESTION) if (t >= a && t <= b) { f = Math.min(99, (t - a) * 60); showQ = true; qk = seg(t, a, a + 0.3) * (1 - seg(t, b - 0.2, b)); }
-    let sp = 0; for (const s of SURPRISE) sp = Math.max(sp, seg(t, s, s + 0.12) * (1 - seg(t, s + 0.9, s + 1.2)));
-    // glance toward the stage when a new scene lands, alternating sides
-    const dir = n % 2 ? 1 : -1, look = n ? seg(t, S.t0, S.t0 + 0.25) * (1 - seg(t, S.t0 + 1.0, S.t0 + 1.4)) : 0;
-    const b = (t + 0.7) % 3.4, blink = b < 0.16 ? Math.sin((b / 0.16) * Math.PI) : 0;
-    const vt = VERD_L !== undefined ? t - lines[VERD_L].t0 : -1, nod = vt > 0 && vt < 1.3 ? 3.2 * Math.sin(vt * Math.PI * 2 * 1.5) * (1 - vt / 1.3) : 0;
-    const talk = mouthAt(t);
-    const st = {
-      talk, phase: t * 9.5, blink, brow: 4.5 * sp + 2 * qk, breathe: 0.009 * Math.sin(t * 2.1), showQ,
-      roll: 0.02 * Math.sin(t * 0.9) + 0.07 * qk * dir + 0.035 * look * dir,
-      yaw: 2.4 * Math.sin(t * 0.55) + 3.2 * look * dir + 0.8 * talk * Math.sin(t * 3.1),
-      nod, eyeX: 2.4 * look * dir + 0.5 * Math.sin(t * 0.7), eyeY: -1.6 * look
-    };
-    const cv = H3.draw(f, st);
-    const lean = TURN_L !== undefined ? seg(t, lines[TURN_L].t0 - 0.2, lines[TURN_L].t0 + 0.3) * (1 - seg(t, lines[TURN_L].t1, lines[TURN_L].t1 + 0.5)) : 0;
-    const [bx, by] = boil(t, 9, 2);
-    const ox = 540 + bx, oy = 1940 + Math.sin(t * 2.1) * 4 + by - 14 * lean;
-    const pulse = (1 + 0.03 * sp) * (1 + 0.035 * lean);
-    ctx.save(); ctx.translate(ox, oy); ctx.scale(pulse, pulse);
-    // two shadows: a wide soft one (depth) and a close one (contact)
-    ctx.save(); ctx.shadowColor = "rgba(45,22,10,0.28)"; ctx.shadowBlur = 46; ctx.shadowOffsetY = 22; ctx.shadowOffsetX = 16; ctx.globalAlpha = 0.9;
-    ctx.drawImage(cv, -FOOT[0] * HS, -FOOT[1] * HS); ctx.restore();
-    ctx.shadowColor = "rgba(45,22,10,0.35)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; ctx.shadowOffsetX = 2;
-    ctx.drawImage(cv, -FOOT[0] * HS, -FOOT[1] * HS);
-    ctx.shadowColor = "transparent";
-    if (sp > 0) {
-      const cx = (HEADC[0] - FOOT[0]) * HS, cy = (HEADC[1] - FOOT[1]) * HS;
-      for (let i = 0; i < 8; i++) {
-        const a = -Math.PI / 2 + (i - 3.5) * 0.36 + (i > 3 ? 0.3 : -0.3), r0 = 215 + 8 * Math.sin(Math.floor(t * 12) + i), r1 = r0 + 42 * sp;
-        ctx.save(); ctx.translate(cx + Math.cos(a) * (r0 + r1) / 2, cy + Math.sin(a) * (r0 + r1) / 2); ctx.rotate(a);
-        rr(-(r1 - r0) / 2, -5, r1 - r0, 10, 4); pfill(C.red, 0.3, 0.05); ctx.restore();
-      }
-    }
-    ctx.restore();
-  }
-
 
   // ---------- story props ----------
   // red seal badge (like a sticker): big text + small text
@@ -938,6 +883,9 @@
       strip("Follow for one of these every day", 540, 1000, 40, C.ink, C.card, -0.015, seg(t, S.t0 + 0.4, S.t0 + 0.8), F.ui(700, 40));
     }
   ];
+  // The example scenes above were drawn for a shorter stage (y 350-1080), so they are shifted down to sit mid-stage.
+  // In a new reel, draw scenes for the full stage (y 350-1400) and set STAGE_DY to 0.
+  const STAGE_DY = 160, MID = 875;
   const VIG = (function () { const g = ctx.createRadialGradient(540, 860, 420, 540, 900, 1250); g.addColorStop(0, "rgba(40,20,10,0)"); g.addColorStop(1, "rgba(40,20,10,0.30)"); return g; })();
   function render(time) {
     const t = clamp(time, 0, DUR);
@@ -948,7 +896,7 @@
     bg(t, n);
     header(t);
     // stop-motion entrance: the stage content drops in with a small overshoot
-    const cam = (k, S0) => { const z = lerp(1, 1.04, inOut(seg(t, S0.t0, S0.t1))); ctx.translate(540, 715); ctx.scale(z, z); ctx.translate(-540, -715); };
+    const cam = (k, S0) => { const z = lerp(1, 1.04, inOut(seg(t, S0.t0, S0.t1))); ctx.translate(540, MID); ctx.scale(z, z); ctx.translate(-540, -MID + STAGE_DY); };
     const slide = n > 0 && BGS[n] === BGS[n - 1] ? inOut(seg(t, S.t0, S.t0 + 0.45)) : 1;
     if (slide < 1) {
       // camera pans from the last step to the next: the old stage slides out left, the new one in from the right
@@ -957,12 +905,11 @@
       ctx.save(); ctx.translate(W * (1 - slide), 0); cam(n, S); scenes[n](t, S); ctx.restore();
     } else {
       const e = n === 0 ? 1 : backOut(seg(t, S.t0, S.t0 + 0.35), 1.6);
-      ctx.save(); ctx.translate(540, 700); ctx.scale(lerp(1.18, 1, e), lerp(1.18, 1, e)); ctx.translate(-540, -700); ctx.globalAlpha = clamp(e * 2.5);
+      ctx.save(); ctx.translate(540, MID); ctx.scale(lerp(1.18, 1, e), lerp(1.18, 1, e)); ctx.translate(-540, -MID); ctx.globalAlpha = clamp(e * 2.5);
       cam(n, S); scenes[n](t, S);
       ctx.restore();
     }
     headline(t, n, S.t0);
-    host(t, n, S);
     // warm grade + soft vignette (captions stay on top, untouched)
     ctx.save(); ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = "rgba(255,196,140,0.18)"; ctx.fillRect(0, 0, W, H); ctx.restore();
     ctx.fillStyle = VIG; ctx.fillRect(0, 0, W, H);
