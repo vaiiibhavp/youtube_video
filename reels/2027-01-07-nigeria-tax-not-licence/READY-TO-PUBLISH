@@ -1,0 +1,13 @@
+reel: 2027-01-07-nigeria-tax-not-licence (news day, Nigeria)
+facts: PASS - every claim has 2+ sources; Lagos regulator and Finance Ministry pages read directly; the Abuja notice is quoted via iGB and Focus Gaming News
+voice: PASS - am_michael; names and numbers heard correctly by asr.py (one "Lagas" for Lagos)
+hook: PASS - 8 words, ends 2.46 s; promise ends 9.6 s
+duration: PASS - 108.6 s, about 1 s after the last word
+loudness: PASS - -15.5 LUFS integrated; music bed -30.1 dBFS
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 266 words (voice alone: 266)
+stills: PASS - two passes (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - hook inside the 3:4 crop, readable at 120 px
+post copy: PASS (by hand) - IG line 1 86 chars, 5 hashtags; YT title 49 chars, no angle brackets; X 206 chars
+dry runs: NOT RUN here - publishing secrets aren't set in this session; the publish workflow dry-runs before posting
