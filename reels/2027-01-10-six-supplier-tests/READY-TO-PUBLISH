@@ -1,0 +1,13 @@
+reel: 2027-01-10-six-supplier-tests (topic-sheet row 17)
+facts: PASS - every claim has 2+ sources (FACTS.md); the 3.5-hour figure is our own sum, labelled "example"
+voice: PASS - am_michael; every line heard correctly by asr.py
+hook: PASS - first sentence ends 1.82 s; promise ends 9.59 s
+duration: PASS - 117.1 s, 1.25 s after the last word
+loudness: PASS - -15.7 LUFS integrated; music bed -30.2 dBFS
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 284 words (voice alone: 284)
+stills: PASS - two passes (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - hook inside the 3:4 crop, readable at 120 px
+post copy: PASS (by hand) - IG line 1 82 chars, 5 hashtags; YT title 48 chars, no angle brackets; X 240 chars
+dry runs: NOT RUN here - publishing secrets aren't set in this session; the publish workflow dry-runs before posting
