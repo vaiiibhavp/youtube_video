@@ -1,0 +1,5 @@
+{
+  "kicker": "Poker shuffle",
+  "hook": ["Poker site", "dealt", "too few", "clubs"],
+  "source": "Source: WPT Global, 29 Dec 2026 (tournaments only; “slightly less often”)"
+}

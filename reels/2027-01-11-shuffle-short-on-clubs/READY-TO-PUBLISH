@@ -1,0 +1,13 @@
+reel: 2027-01-11-shuffle-short-on-clubs (news, online poker)
+facts: PASS - every claim has 2+ sources or is our own arithmetic (FACTS.md); the 3,800-hand figure is labelled "example"
+voice: PASS - am_michael; names and numbers heard correctly by asr.py
+hook: PASS - first sentence ends about 2.1 s; promise ends about 9.5 s
+duration: PASS - 115.3 s, about 1 s after the last word
+loudness: PASS - -15.6 LUFS integrated; music bed -30.2 dBFS
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1)
+whisper on mix: PASS - 291 words (voice alone: 291)
+stills: PASS - two passes (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - hook inside the 3:4 crop, readable at 120 px
+post copy: PASS (by hand) - IG line 1 107 chars, 5 hashtags; YT title 45 chars, no angle brackets; X 278 chars
+dry runs: NOT RUN - publishing secrets aren't set in this session, and were empty in the publish workflow's 29 Dec run, so it will skip this reel until they are added
