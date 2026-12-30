@@ -6,7 +6,7 @@
 
 **File:** `reels/2027-01-12-nobody-could-log-in/2027-01-12-nobody-could-log-in.mp4`, plus `contact-sheet.jpg`, `cover.png`, `cover-grid-3x4.png` and `POSTS.md`.
 
-**Topic source:** a **topic-sheet day** (the last scheduled reel, 11 Jan, was news). **Please mark row 18 Done** ("Why platform migrations fail, and how to reduce the risk"). The next scheduled run is a news day; the next sheet day is row 19. This reel is dated 12 Jan 2027 because the dates up to 11 Jan are taken (this run fired 30 Dec, 22:31 UTC = 31 Dec in the schedule's time zone).
+**Topic source:** a **topic-sheet day** (the last scheduled reel, 11 Jan, was news). **Please mark row 18 Done** ("Why platform migrations fail, and how to reduce the risk"). The next scheduled run is a news day; **row 18 is the last row on the sheet**, so the sheet day after that (the run after next) needs new topics; without them, use a news story. This reel is dated 12 Jan 2027 because the dates up to 11 Jan are taken (this run fired 30 Dec, 22:31 UTC = 31 Dec in the schedule's time zone).
 
 **Overlap check:** 1 Jan covered many brands on one core, 4 Jan supplier keys, 10 Jan testing a supplier. None covers moving from one platform to another.
 
@@ -62,6 +62,6 @@ See `projects/2027-01-12-nobody-could-log-in/FACTS.md`. FCA, Bank of England, IT
 
 ## Review
 - **Stills, two passes** (50 frames, then 20 with 20 spot checks between). Fixes: a stamp covering the balance list, the 2018 seal touching the headline, an unlabelled chart replaced by TSB's four named services, a pale TRAP stamp, the percentage jumping ahead of the grid, an empty moment at the start of the copy scene, and "PASSWORDS DON'T TRAVEL" (too strong) changed to "SAME SCRAMBLE?".
-- **Render:** **102.5 s** (about 1.5 s after the last word); **-15.6 LUFS**; **no black frames**; no still stretch over 1 s; 3,076 frames. Frames around the three joins match. Whisper recovers **262 words** on the final mix and 262 on the voice alone.
+- **Render:** **102.5 s** (about 1.1 s after the last word); **-15.6 LUFS**; **no black frames**; no still stretch over 1 s; 3,076 frames. Frames around the three joins match. Whisper recovers **262 words** on the final mix and 262 on the voice alone.
 - **Contact sheet and cover:** reviewed. The hook is inside the 3:4 crop and reads at 120 px wide.
 - **Publish dry runs:** the Instagram and YouTube secrets aren't set in this session, so both scripts stop before checking anything. Checked by hand: IG line 1 95 chars, 5 hashtags; YT title 38 chars, no angle brackets; X post 245 chars. **The publish workflow's secrets were also empty in its 30 Dec run, so the 11:07 IST run will skip this reel unless they are added** (Settings -> Secrets and variables -> Actions).
