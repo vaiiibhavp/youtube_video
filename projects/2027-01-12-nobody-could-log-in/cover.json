@@ -1,0 +1,5 @@
+{
+  "kicker": "Platform move",
+  "hook": ["Every", "balance", "moved.", "No logins."],
+  "source": "Example scenario · Inside iGaming Tech"
+}
