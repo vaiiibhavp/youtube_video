@@ -1,0 +1,13 @@
+reel: 2027-01-13-coinbase-fake-deposits (news, crypto security)
+facts: PASS - every claim reported by 2+ outlets (FACTS.md); Coinbase's own post blocked automated access, so it is quoted via outlets; the $409,000 figure originates from SlowMist alone and is attributed to it
+voice: PASS - am_michael; names and numbers heard correctly by asr.py
+hook: PASS - first sentence ends 1.4 s; promise ends 9.8 s
+duration: PASS - 104.4 s, about 1.2 s after the last word
+loudness: PASS - -15.4 LUFS integrated; music bed -30.1 dBFS
+black frames: PASS - none (blackdetect d=0.1 pix_th=0.1); no freeze over 1 s
+whisper on mix: PASS - 247 words (voice alone: 247)
+stills: PASS - two passes (see NOTES.md)
+contact sheet: PASS - reviewed
+cover: PASS - hook inside the 3:4 crop, readable at 120 px
+post copy: PASS (by hand) - lengths, hashtags and characters checked
+dry runs: NOT RUN - publishing secrets aren't set in this session, and were empty in the publish workflow's 31 Dec runs, so it will skip this reel until they are added

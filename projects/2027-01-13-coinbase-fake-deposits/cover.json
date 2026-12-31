@@ -1,0 +1,5 @@
+{
+  "kicker": "Coinbase hack",
+  "hook": ["Coinbase", "got $0.", "Paid out", "$87.5M"],
+  "source": "Source: Coinbase, 29 Dec 2026 (fake deposits; company funds, not customers')"
+}
