@@ -2,7 +2,7 @@
 
 **What:** iGaming Myths vs Reality, episode 8 of 8: "More Vendors Mean a Better Casino?" YouTube long-form, 1920×1080, 30 fps, 5:35.
 
-**Not published.** Waiting for the creator's OK.
+**Published** on YouTube (creator request), 1 Jan 2027: see `PUBLISHED-youtube-series.json`.
 
 **Look:** paper-cut, landscape, **no characters** (the creator's request): diagrams, charts, cards and objects only.
 

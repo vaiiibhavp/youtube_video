@@ -2,7 +2,7 @@
 
 **What:** iGaming Myths vs Reality, episode 2 of 8: "More Bonuses = Better Player Retention?" YouTube long-form, 1920×1080, 30 fps, 5:29.
 
-**Not published.** Waiting for the creator's OK.
+**Published** on YouTube (creator request), 1 Jan 2027: see `PUBLISHED-youtube-series.json`.
 
 **Look:** paper-cut, landscape, **no characters** (the creator's request): diagrams, charts, cards and objects only.
 

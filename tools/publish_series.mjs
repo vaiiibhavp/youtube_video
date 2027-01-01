@@ -14,7 +14,9 @@ const arg = (k, d = "") => { const a = process.argv.find((x) => x.startsWith(`--
 const die = (m) => { console.error("publish_series: " + m); process.exit(1); };
 const CHANNEL = arg("channel"), PUBLISH = has("publish"), PRIV = has("private") ? "private" : "public", ONLY = arg("only").split(",").filter(Boolean).map(Number);
 if (!/^UC[\w-]{22}$/.test(CHANNEL)) die("--channel=UC... is required (the channel's ID)");
-const root = path.resolve("longform"), PL = JSON.parse(fs.readFileSync(path.join(root, "channel", "playlist.json"), "utf8")), plRec = path.join(root, "channel", "PUBLISHED-playlist.json");
+// --playlist=NAME uses longform/channel/playlist-NAME.json (default: playlist.json, the Fraud Files)
+const PLN = arg("playlist") ? "-" + arg("playlist") : "";
+const root = path.resolve("longform"), PL = JSON.parse(fs.readFileSync(path.join(root, "channel", `playlist${PLN}.json`), "utf8")), plRec = path.join(root, "channel", `PUBLISHED-playlist${PLN}.json`);
 const eps = fs.readdirSync(root).filter((d) => d.includes(arg("prefix", "igaming-fraud"))).sort().map((name, i) => {
   const dir = path.join(root, name), sec = (fs.readFileSync(path.join(dir, "POSTS.md"), "utf8").match(/## YouTube\s*\n([\s\S]*?)(\n## |$)/) || [])[1] || "";
   const md = fs.readFileSync(path.join(dir, "POSTS.md"), "utf8"), tags = ((md.match(/\*\*Tags:\*\*\s*(.+)/) || [])[1] || "").split(",").map((x) => x.trim()).filter(Boolean);
