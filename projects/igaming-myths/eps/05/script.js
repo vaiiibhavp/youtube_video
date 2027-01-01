@@ -49,4 +49,4 @@ window.EP = { n: 5, title: "AI Will Replace Every iGaming Employee?", next: "Mor
 window.LINES = window.EP.lines.map((l) => l[1]);
 window.PAUSE_BEFORE = Object.fromEntries(window.EP.lines.map((l, i) => [i, (l[4] || {}).pause || 0]).filter((x) => x[1]));
 window.WORDS = null;
-window.SAY = [[/\biGaming/g, "eye gaming"], [/\b700\b/g, "seven hundred"], [/\bAI\b/g, "A I"]];
+window.SAY = [[/\biGaming/g, "eye gaming"], [/\b700\b/g, "seven hundred"], [/\bAI\b/g, "[AI](/ˈeɪ ˈaɪ/)"]];

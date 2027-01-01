@@ -51,4 +51,4 @@ window.EP = { n: 8, title: "More Vendors Mean a Better Casino?", next: "",
 window.LINES = window.EP.lines.map((l) => l[1]);
 window.PAUSE_BEFORE = Object.fromEntries(window.EP.lines.map((l, i) => [i, (l[4] || {}).pause || 0]).filter((x) => x[1]));
 window.WORDS = null;
-window.SAY = [[/iGaming/g, "eye gaming"], [/99\.9 percent/g, "ninety-nine point nine percent"], [/\b2024\b/g, "twenty twenty-four"], [/\b2025\b/g, "twenty twenty-five"], [/\b30 percent/g, "thirty percent"], [/CrowdStrike/g, "Crowd Strike"], [/Merkur/g, "Mer-koor"], [/\bAI\b/g, "A I"]];
+window.SAY = [[/iGaming/g, "eye gaming"], [/99\.9 percent/g, "ninety-nine point nine percent"], [/\b2024\b/g, "twenty twenty-four"], [/\b2025\b/g, "twenty twenty-five"], [/\b30 percent/g, "thirty percent"], [/CrowdStrike/g, "Crowd Strike"], [/Merkur/g, "Mer-koor"], [/\bAI\b/g, "[AI](/ˈeɪ ˈaɪ/)"]];

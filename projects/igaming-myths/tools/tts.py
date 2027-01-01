@@ -56,6 +56,9 @@ def speak(sent):
 parts, layout, t, sr = [], [], LEAD, 24000
 for i, text in enumerate(lines):
     t += pauses[i]
+    wavf, key = f"{out_dir}/line_{i:02d}.wav", f"{out_dir}/line_{i:02d}.txt"   # unchanged lines are reused, so a fix only re-records its own line
+    if os.path.exists(wavf) and os.path.exists(key) and open(key).read() == f"{voice}|{speed}|{text}":
+        audio, sr = sf.read(wavf, dtype="float32"); d = len(audio) / sr; layout.append({"t0": round(t, 3), "t1": round(t + d, 3)}); parts.append((t, audio)); t += d + GAP; continue
     pieces = []
     for sent in [s for s in re.split(r"(?<=[.?!:])\s+", text) if s.strip()]:
         a, sr = speak(sent)
@@ -67,6 +70,7 @@ for i, text in enumerate(lines):
         pieces.append(a.astype(np.float32))
     audio = np.concatenate(pieces)
     sf.write(f"{out_dir}/line_{i:02d}.wav", audio, sr)
+    open(key, "w").write(f"{voice}|{speed}|{text}")
     d = len(audio) / sr
     layout.append({"t0": round(t, 3), "t1": round(t + d, 3)})
     parts.append((t, audio))
