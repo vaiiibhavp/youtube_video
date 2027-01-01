@@ -1,0 +1,488 @@
+1
+00:00:00,200 --> 00:00:05,310
+One company said its AI was doing
+the work of 700 support agents.
+
+2
+00:00:05,560 --> 00:00:08,110
+A year later, it was
+looking for people again.
+
+3
+00:00:08,546 --> 00:00:11,776
+So is AI coming for every job in iGaming?
+
+4
+00:00:12,046 --> 00:00:14,546
+Let's go through the
+building, desk by desk.
+
+5
+00:00:14,586 --> 00:00:17,516
+And I'll show you the
+one job AI can't take.
+
+6
+00:00:17,960 --> 00:00:20,870
+This is iGaming Myths versus Reality.
+
+7
+00:00:21,180 --> 00:00:25,250
+Myth number five. AI will
+replace every iGaming employee.
+
+8
+00:00:26,494 --> 00:00:27,904
+Why does it feel true?
+
+9
+00:00:28,314 --> 00:00:29,944
+Because AI already talks.
+
+10
+00:00:30,174 --> 00:00:34,124
+It writes. It draws. And it
+never asks for a holiday.
+
+11
+00:00:34,670 --> 00:00:37,420
+And an online casino looks perfect for it.
+
+12
+00:00:37,510 --> 00:00:38,960
+Everything is digital.
+
+13
+00:00:39,150 --> 00:00:40,600
+Every click leaves data.
+
+14
+00:00:40,730 --> 00:00:42,260
+And it's open all night.
+
+15
+00:00:42,731 --> 00:00:44,501
+So somebody draws a chart.
+
+16
+00:00:44,671 --> 00:00:47,361
+People going down. Profit going up.
+
+17
+00:00:47,491 --> 00:00:48,661
+It looks so simple.
+
+18
+00:00:49,223 --> 00:00:54,123
+And I won't lie. If your job is copying
+text from one box to another, this
+
+19
+00:00:54,163 --> 00:00:56,893
+should worry you. But
+that isn't every job.
+
+20
+00:00:57,143 --> 00:00:58,173
+Not even close.
+
+21
+00:00:59,449 --> 00:01:01,199
+Now, the company that tried.
+
+22
+00:01:01,589 --> 00:01:04,689
+Klarna. Not a casino, a payments company.
+
+23
+00:01:04,729 --> 00:01:07,479
+But its support desk
+gets the same questions.
+
+24
+00:01:07,849 --> 00:01:08,849
+Where's my money?
+
+25
+00:01:09,292 --> 00:01:13,372
+It went from about five thousand
+employees to almost three thousand.
+
+26
+00:01:13,412 --> 00:01:17,922
+Partly because of AI. Partly because
+people left, and weren't replaced.
+
+27
+00:01:18,529 --> 00:01:20,459
+Then its boss admitted something.
+
+28
+00:01:20,649 --> 00:01:24,859
+Going all in on AI support
+had led to lower quality work.
+
+29
+00:01:24,949 --> 00:01:28,059
+And the company started
+looking for human agents again.
+
+30
+00:01:28,465 --> 00:01:29,855
+And it may not be alone.
+
+31
+00:01:30,105 --> 00:01:33,965
+The research firm Gartner predicts that
+half the companies that cut service
+
+32
+00:01:34,005 --> 00:01:37,125
+staff because of AI will hire again.
+
+33
+00:01:37,165 --> 00:01:39,015
+For very similar work.
+
+34
+00:01:39,473 --> 00:01:40,803
+But don't get comfortable.
+
+35
+00:01:41,073 --> 00:01:43,663
+Klarna still uses AI. A lot.
+
+36
+00:01:43,973 --> 00:01:46,563
+They didn't go back. They found the line.
+
+37
+00:01:47,727 --> 00:01:49,157
+So where is that line?
+
+38
+00:01:49,367 --> 00:01:52,477
+Let's start with what AI
+does well in a casino.
+
+39
+00:01:53,074 --> 00:01:55,334
+Reading. Thousands of documents.
+
+40
+00:01:55,374 --> 00:01:57,134
+Is this passport blurry?
+
+41
+00:01:57,174 --> 00:02:01,204
+Does the name match? It can
+sort the easy ones in seconds.
+
+42
+00:02:01,758 --> 00:02:04,848
+Watching. A person can
+look at ten accounts.
+
+43
+00:02:05,058 --> 00:02:09,928
+A model can look at every account, all
+the time, and say, look at this one.
+
+44
+00:02:10,299 --> 00:02:12,569
+Answering. When's my withdrawal?
+
+45
+00:02:12,859 --> 00:02:14,509
+How do I change my email?
+
+46
+00:02:14,719 --> 00:02:17,549
+The same twenty questions,
+ten thousand times.
+
+47
+00:02:18,118 --> 00:02:21,648
+And drafting. A first version
+of a game description.
+
+48
+00:02:21,708 --> 00:02:25,248
+In nine languages. Before
+your coffee gets cold.
+
+49
+00:02:25,775 --> 00:02:28,325
+See the pattern? Lots of volume.
+
+50
+00:02:28,555 --> 00:02:32,885
+Clear rules. And if it makes a
+mistake, somebody can still fix it.
+
+51
+00:02:33,171 --> 00:02:35,881
+That's why I like to call
+it a very fast intern.
+
+52
+00:02:36,031 --> 00:02:38,681
+It works all night. It never complains.
+
+53
+00:02:38,951 --> 00:02:40,681
+And you still check its work.
+
+54
+00:02:41,848 --> 00:02:44,378
+Now turn it around. Few cases.
+
+55
+00:02:44,668 --> 00:02:47,878
+No clear rule. And a
+mistake you can't take back.
+
+56
+00:02:48,333 --> 00:02:51,283
+A player writes. I lost my rent money.
+
+57
+00:02:51,453 --> 00:02:52,943
+Please close my account.
+
+58
+00:02:53,133 --> 00:02:56,963
+To a bot, that can look like,
+close account, step one of four.
+
+59
+00:02:57,384 --> 00:03:00,614
+A person reads the same
+message and stops typing.
+
+60
+00:03:00,744 --> 00:03:02,254
+This isn't about an account.
+
+61
+00:03:02,524 --> 00:03:04,974
+This is someone who needs help. Now.
+
+62
+00:03:05,499 --> 00:03:08,369
+Or fraud. The model blocks an account.
+
+63
+00:03:08,579 --> 00:03:12,369
+It looks strange. New phone,
+new country, big deposit.
+
+64
+00:03:12,559 --> 00:03:15,089
+Or maybe, someone just went on holiday.
+
+65
+00:03:15,633 --> 00:03:17,563
+The data looks the same for both.
+
+66
+00:03:17,793 --> 00:03:20,363
+To know the difference,
+somebody has to ask.
+
+67
+00:03:20,493 --> 00:03:22,343
+And then, somebody has to listen.
+
+68
+00:03:22,871 --> 00:03:25,101
+And AI can be confidently wrong.
+
+69
+00:03:25,271 --> 00:03:29,111
+It can invent a rule. It can
+promise a bonus that doesn't exist.
+
+70
+00:03:29,151 --> 00:03:31,241
+In a very friendly voice.
+
+71
+00:03:32,763 --> 00:03:35,533
+So here's the question
+that decides everything.
+
+72
+00:03:35,883 --> 00:03:38,833
+Not, can AI do it. But,
+who answers for it?
+
+73
+00:03:39,161 --> 00:03:44,151
+If a casino treats a player badly, the
+regulator doesn't call the software.
+
+74
+00:03:44,281 --> 00:03:47,211
+It calls the company.
+And it asks for a person.
+
+75
+00:03:47,744 --> 00:03:50,464
+An algorithm can't lose its licence.
+
+76
+00:03:50,504 --> 00:03:51,934
+It can't sign its name.
+
+77
+00:03:52,004 --> 00:03:54,074
+And it can't say sorry, and mean it.
+
+78
+00:03:54,361 --> 00:03:56,471
+That's the job AI can't take.
+
+79
+00:03:56,541 --> 00:03:58,291
+Being the one who is responsible.
+
+80
+00:03:59,675 --> 00:04:01,585
+So jobs don't simply vanish.
+
+81
+00:04:01,915 --> 00:04:05,045
+They change. Some tasks
+really do disappear.
+
+82
+00:04:05,195 --> 00:04:06,805
+And some jobs will, too.
+
+83
+00:04:07,095 --> 00:04:08,765
+Let's be honest about that.
+
+84
+00:04:09,123 --> 00:04:11,983
+The support agent answers
+fewer simple questions.
+
+85
+00:04:12,023 --> 00:04:14,893
+And spends more time on the hard ones.
+
+86
+00:04:15,103 --> 00:04:17,513
+The angry player. The worried one.
+
+87
+00:04:17,930 --> 00:04:20,700
+The fraud analyst stops
+searching for the needle.
+
+88
+00:04:20,830 --> 00:04:22,540
+The machine brings the needle.
+
+89
+00:04:22,690 --> 00:04:25,080
+The analyst decides if it's really sharp.
+
+90
+00:04:25,587 --> 00:04:28,857
+And there's new work.
+Someone has to test the AI.
+
+91
+00:04:29,247 --> 00:04:30,637
+Feed it good examples.
+
+92
+00:04:30,887 --> 00:04:32,977
+And ask, is it treating people fairly?
+
+93
+00:04:33,548 --> 00:04:36,138
+If you run a team, here's a simple rule.
+
+94
+00:04:36,388 --> 00:04:41,168
+Let AI suggest. Let people decide,
+when it touches money, safety, or
+
+95
+00:04:41,208 --> 00:04:42,258
+someone's account.
+
+96
+00:04:42,797 --> 00:04:44,347
+And always leave a door.
+
+97
+00:04:44,577 --> 00:04:46,967
+One button that says, talk to a human.
+
+98
+00:04:47,157 --> 00:04:49,547
+If it's hard to find,
+you've already failed.
+
+99
+00:04:50,116 --> 00:04:51,506
+And if you're the employee?
+
+100
+00:04:51,876 --> 00:04:53,226
+Learn to use the tool.
+
+101
+00:04:53,476 --> 00:04:57,766
+The person who knows the players
+and the AI is very hard to replace.
+
+102
+00:04:59,338 --> 00:05:03,308
+So, will AI replace every
+iGaming employee? Myth.
+
+103
+00:05:03,876 --> 00:05:06,726
+Here's the reality. AI takes tasks.
+
+104
+00:05:06,976 --> 00:05:08,626
+People keep the responsibility.
+
+105
+00:05:08,996 --> 00:05:10,566
+And the best teams use both.
+
+106
+00:05:11,087 --> 00:05:14,037
+Send this to someone who's
+worried about their job.
+
+107
+00:05:14,367 --> 00:05:17,877
+And tell me below. Which task
+would you give to AI tomorrow?
+
+108
+00:05:18,463 --> 00:05:20,173
+Next time, myth number six.
+
+109
+00:05:20,443 --> 00:05:22,793
+More players always mean more profit.
+
+110
+00:05:22,903 --> 00:05:25,553
+There's a number in that
+one that surprised me.
+
+111
+00:05:25,886 --> 00:05:29,356
+AI can do the work.
+Somebody still has to sign.

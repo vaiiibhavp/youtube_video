@@ -1,0 +1,496 @@
+1
+00:00:00,200 --> 00:00:01,950
+The data moved perfectly.
+
+2
+00:00:02,140 --> 00:00:06,710
+And it still cost them more than
+48 million pounds. Just in fines.
+
+3
+00:00:07,301 --> 00:00:10,731
+That was a bank. But
+casinos make the same move.
+
+4
+00:00:10,861 --> 00:00:12,831
+And they often make the same mistake.
+
+5
+00:00:13,121 --> 00:00:14,971
+They send it to the IT team.
+
+6
+00:00:15,141 --> 00:00:17,571
+I'll show you who should
+be in the room instead.
+
+7
+00:00:18,091 --> 00:00:21,001
+This is iGaming Myths versus Reality.
+
+8
+00:00:21,291 --> 00:00:26,281
+Myth number seven. Switching casino
+platforms is just a technical decision.
+
+9
+00:00:27,499 --> 00:00:28,789
+First, what's a platform?
+
+10
+00:00:29,239 --> 00:00:33,639
+It's the engine room. It holds the
+accounts, the balances, the bonuses, and
+
+11
+00:00:33,679 --> 00:00:36,489
+the rules. The website is only the paint.
+
+12
+00:00:37,012 --> 00:00:39,042
+So changing it sounds technical.
+
+13
+00:00:39,432 --> 00:00:41,902
+Servers. Code. Databases.
+
+14
+00:00:42,412 --> 00:00:44,202
+Of course you call the engineers.
+
+15
+00:00:44,867 --> 00:00:46,377
+And the plan looks clean.
+
+16
+00:00:46,747 --> 00:00:48,637
+Copy the data. Test it.
+
+17
+00:00:48,827 --> 00:00:51,557
+Switch over on a quiet night. Go home.
+
+18
+00:00:52,085 --> 00:00:54,015
+I've heard this plan many times.
+
+19
+00:00:54,185 --> 00:00:56,135
+It always fits on one slide.
+
+20
+00:00:56,305 --> 00:00:57,715
+And that should make you nervous.
+
+21
+00:00:59,056 --> 00:01:01,456
+That's roughly what TSB hoped for.
+
+22
+00:01:01,496 --> 00:01:04,706
+A British bank, with more
+than five million customers.
+
+23
+00:01:05,016 --> 00:01:08,826
+In April 2018, it moved
+everyone to a new platform.
+
+24
+00:01:09,456 --> 00:01:11,146
+And the data arrived fine.
+
+25
+00:01:11,296 --> 00:01:14,066
+But the new platform
+started failing right away.
+
+26
+00:01:14,296 --> 00:01:17,966
+Branches. Phones. The website. The app.
+
+27
+00:01:18,448 --> 00:01:21,298
+It took until December
+to get back to normal.
+
+28
+00:01:21,468 --> 00:01:25,988
+About eight months. And the bank paid
+its customers more than 32 million
+
+29
+00:01:26,028 --> 00:01:27,778
+pounds to make up for it.
+
+30
+00:01:28,060 --> 00:01:29,710
+Now, what was the fine for?
+
+31
+00:01:29,860 --> 00:01:33,010
+Not for bad code. For bad risk management.
+
+32
+00:01:33,140 --> 00:01:35,090
+And for how it handled its suppliers.
+
+33
+00:01:35,797 --> 00:01:38,767
+So the regulators didn't
+see a technical problem.
+
+34
+00:01:38,937 --> 00:01:40,707
+They saw a leadership problem.
+
+35
+00:01:41,156 --> 00:01:44,526
+And I think that's the most
+useful sentence in this video.
+
+36
+00:01:44,656 --> 00:01:47,706
+The hard part of a move
+is never just the moving.
+
+37
+00:01:48,899 --> 00:01:50,409
+So let's fill that room.
+
+38
+00:01:50,659 --> 00:01:53,789
+If a casino moves its
+platform, who needs a chair?
+
+39
+00:01:54,295 --> 00:01:58,935
+Finance. Because on the morning after
+the move, somebody has to prove that
+
+40
+00:01:58,975 --> 00:02:02,259
+every single balance
+is right. To the cent.
+
+41
+00:02:02,555 --> 00:02:06,455
+Legal. The new platform may need
+approval from the regulator.
+
+42
+00:02:06,495 --> 00:02:09,175
+Player data may move to another country.
+
+43
+00:02:09,215 --> 00:02:11,765
+And the old contract has an end date.
+
+44
+00:02:12,102 --> 00:02:14,932
+Player safety. This one can't go wrong.
+
+45
+00:02:15,222 --> 00:02:17,472
+Somebody blocked themselves from gambling.
+
+46
+00:02:17,662 --> 00:02:21,452
+If that mark gets lost in the
+move, the door opens again.
+
+47
+00:02:21,894 --> 00:02:25,124
+Marketing. What happens
+to half-finished bonuses?
+
+48
+00:02:25,474 --> 00:02:29,484
+To loyalty points? To the free
+spins you promised until Sunday?
+
+49
+00:02:30,042 --> 00:02:33,992
+One forgotten promise can become
+a thousand angry messages.
+
+50
+00:02:34,222 --> 00:02:37,052
+So list them all. Before
+the move, not during.
+
+51
+00:02:37,506 --> 00:02:40,626
+And support. They'll hear
+about every problem first.
+
+52
+00:02:40,666 --> 00:02:42,566
+Ten times more messages.
+
+53
+00:02:42,606 --> 00:02:44,136
+In one morning.
+
+54
+00:02:45,296 --> 00:02:47,366
+Now look at it from the other side.
+
+55
+00:02:47,576 --> 00:02:50,526
+You're a player. You know
+nothing about platforms.
+
+56
+00:02:50,876 --> 00:02:52,286
+You just open the app.
+
+57
+00:02:52,718 --> 00:02:54,428
+Your password doesn't work.
+
+58
+00:02:54,638 --> 00:02:56,268
+Your favourite game is gone.
+
+59
+00:02:56,478 --> 00:02:57,718
+They ask for your passport.
+
+60
+00:02:57,758 --> 00:03:00,768
+Again. And your balance looks different.
+
+61
+00:03:01,293 --> 00:03:04,483
+What do you think? Not,
+oh, a platform migration.
+
+62
+00:03:04,853 --> 00:03:06,403
+You think, where's my money?
+
+63
+00:03:06,553 --> 00:03:07,963
+And you go somewhere else.
+
+64
+00:03:08,478 --> 00:03:10,628
+You can move a database in a night.
+
+65
+00:03:10,918 --> 00:03:12,488
+Trust doesn't come with the files.
+
+66
+00:03:14,035 --> 00:03:18,205
+So before anything, ask the question
+that isn't technical at all.
+
+67
+00:03:18,355 --> 00:03:19,385
+Why are we moving?
+
+68
+00:03:19,877 --> 00:03:21,707
+Sometimes the answer is good.
+
+69
+00:03:21,937 --> 00:03:24,397
+The old platform can't
+enter a new country.
+
+70
+00:03:24,437 --> 00:03:27,167
+Or it can't do the one
+thing you need to win.
+
+71
+00:03:27,552 --> 00:03:29,282
+DraftKings is an example.
+
+72
+00:03:29,512 --> 00:03:34,022
+The American betting company moved
+from a supplier's system to its own.
+
+73
+00:03:34,112 --> 00:03:38,202
+Afterwards, it launched its own
+version of a very popular bet.
+
+74
+00:03:38,551 --> 00:03:40,501
+And it didn't flip one big switch.
+
+75
+00:03:40,731 --> 00:03:43,921
+By August 2021, eleven states were done.
+
+76
+00:03:44,071 --> 00:03:45,301
+One was still waiting.
+
+77
+00:03:45,778 --> 00:03:49,868
+But sometimes the real reason is,
+we're annoyed with our supplier.
+
+78
+00:03:50,158 --> 00:03:53,548
+That's a feeling. A move
+is very expensive therapy.
+
+79
+00:03:54,124 --> 00:03:57,134
+So try this first. Fix the relationship.
+
+80
+00:03:57,384 --> 00:04:00,814
+Fix the contract. Ask for
+what you need, in writing.
+
+81
+00:04:01,004 --> 00:04:03,594
+If it still doesn't
+work, then start packing.
+
+82
+00:04:04,769 --> 00:04:08,739
+So if you have a good reason,
+how do you move well? Five rules.
+
+83
+00:04:09,368 --> 00:04:11,378
+One. Give it one owner.
+
+84
+00:04:11,708 --> 00:04:15,298
+Not from IT. Someone who
+can say no to everybody.
+
+85
+00:04:15,488 --> 00:04:16,898
+Even to the launch date.
+
+86
+00:04:17,384 --> 00:04:19,194
+Two. Tell the players.
+
+87
+00:04:19,464 --> 00:04:21,874
+Before, not after. What changes.
+
+88
+00:04:22,224 --> 00:04:24,554
+When. And that their money is safe.
+
+89
+00:04:25,092 --> 00:04:27,172
+Three. Move in small groups.
+
+90
+00:04:27,212 --> 00:04:30,232
+One percent first. Then ten.
+
+91
+00:04:30,272 --> 00:04:32,522
+If something breaks, it breaks for a few.
+
+92
+00:04:33,038 --> 00:04:34,628
+And after each group, count.
+
+93
+00:04:35,018 --> 00:04:37,008
+Every balance. Every bonus.
+
+94
+00:04:37,258 --> 00:04:41,228
+Every block. If the numbers
+don't match, nobody else moves.
+
+95
+00:04:41,858 --> 00:04:43,888
+Four. Keep a way back.
+
+96
+00:04:44,158 --> 00:04:46,518
+Run the old and the new
+together for a while.
+
+97
+00:04:46,558 --> 00:04:49,808
+And write down what makes
+you stop, before you start.
+
+98
+00:04:50,313 --> 00:04:53,363
+And five. Don't do it before a big final.
+
+99
+00:04:53,453 --> 00:04:56,023
+Or the holidays. Sounds obvious.
+
+100
+00:04:56,333 --> 00:04:59,103
+The calendar is where
+good plans go to die.
+
+101
+00:04:59,510 --> 00:05:01,420
+Do that, and the best thing happens.
+
+102
+00:05:01,710 --> 00:05:04,660
+On Tuesday morning,
+nobody notices anything.
+
+103
+00:05:06,186 --> 00:05:10,316
+So, switching platforms is just
+a technical decision? Myth.
+
+104
+00:05:10,886 --> 00:05:14,096
+Here's the reality.
+Engineers move the data.
+
+105
+00:05:14,306 --> 00:05:16,196
+The whole company moves the trust.
+
+106
+00:05:16,728 --> 00:05:18,978
+Save this for your next platform meeting.
+
+107
+00:05:19,208 --> 00:05:22,818
+And tell me below. Who was
+missing from the room, last time?
+
+108
+00:05:23,328 --> 00:05:24,698
+Finance, legal, or support?
+
+109
+00:05:25,115 --> 00:05:26,765
+Next time, the last one.
+
+110
+00:05:27,055 --> 00:05:30,585
+Myth number eight. More
+vendors mean a better casino.
+
+111
+00:05:30,835 --> 00:05:32,685
+We'll count the ways it can break.
+
+112
+00:05:33,207 --> 00:05:34,957
+The data moved perfectly.
+
+113
+00:05:35,187 --> 00:05:36,677
+Make sure the people do too.
