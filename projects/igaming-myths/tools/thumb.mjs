@@ -1,0 +1,4 @@
+// node tools/thumb.mjs <ep> <out.png> : 1280x720 YouTube thumbnail
+import path from "node:path"; import { pathToFileURL, fileURLToPath } from "node:url"; import fs from "node:fs"; import { launch } from "../../../tools/env.mjs";
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), [ep, out] = process.argv.slice(2), b = await launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); await p.goto(pathToFileURL(path.join(root, "film/index.html")).href + `?still=1&ep=${+ep}`); await p.waitForFunction(() => window.READY === true);
+const d = await p.evaluate(() => { window.renderThumb(); const g = document.createElement("canvas"); g.width = 1280; g.height = 720; const x = g.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(document.getElementById("c"), 0, 0, 1280, 720); return g.toDataURL("image/png").split(",")[1]; }); fs.writeFileSync(out, Buffer.from(d, "base64")); await b.close();

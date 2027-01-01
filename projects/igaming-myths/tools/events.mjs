@@ -1,0 +1,4 @@
+// node tools/events.mjs <ep> <out.json> : scene windows and sound events for mix.py, plus chapters
+import path from "node:path"; import { pathToFileURL, fileURLToPath } from "node:url"; import fs from "node:fs"; import { launch } from "../../../tools/env.mjs";
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), [ep, out] = process.argv.slice(2), b = await launch(), p = await b.newPage(); p.on("console", (m) => { if (/MISSING/.test(m.text())) console.error(m.text()); }); await p.goto(pathToFileURL(path.join(root, "film/index.html")).href + `?still=1&ep=${+ep}`); await p.waitForFunction(() => window.READY === true);
+const d = await p.evaluate(() => ({ dur: window.DUR, scenes: window.SCENES, events: window.EV, chapters: window.CHAPTERS })); fs.writeFileSync(out, JSON.stringify(d, null, 1)); console.log(ep, d.dur, d.events.length, "events"); await b.close();
